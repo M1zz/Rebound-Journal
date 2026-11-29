@@ -303,8 +303,9 @@ struct TypewriterText: View {
         guard isTyping else { return shown }
 
         // 자리는 늘 차지하고 색만 바꾼다. 커서가 나타났다 사라지면 글자가 흔들린다.
-        return shown + Text("|")
+        let caret = Text("|")
             .foregroundStyle(caretOn ? PebbleTheme.key : Color.clear)
+        return Text("\(shown)\(caret)")
     }
 
     private func reveal() async {

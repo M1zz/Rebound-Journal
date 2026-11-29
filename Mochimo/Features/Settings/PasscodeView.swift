@@ -104,12 +104,20 @@ struct PasscodeView: View {
         return 64
         #else
         let fold = FoldState.current
-        guard fold.isUnfolded else { return UIScreen.main.bounds.width / 3 - 50 }
+        guard fold.isUnfolded else { return screenWidth / 3 - 50 }
         let pane = fold.choosePaneSize
         // 제목 · 점 · 사이 간격 · 위 여백이 차지하는 높이를 빼고 네 줄로 나눈다.
         return max(44, min(pane.width / 3 - 50, (pane.height - 260) / 4))
         #endif
     }
+
+    #if !os(macOS)
+    /// 앱 창이 놓인 화면의 폭. 지원 종료된 `UIScreen.main` 대신 창 장면의 화면을 읽는다.
+    private static var screenWidth: CGFloat {
+        let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
+        return scene?.screen.bounds.width ?? FoldState.current.windowSize.width
+    }
+    #endif
 
     /// Verify setup passcode
     private func verifySetupPasscode() {
