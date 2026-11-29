@@ -364,18 +364,18 @@ struct GoalsView: View {
                 lifeGoalRow(life)
             }
 
-            let reached = lifeGoals.filter(\.isReached)
+            // 이룬 목표는 '지나온 길'에 있다. 여기에는 잠시 내려놓은 것만 둔다.
             let resting = lifeGoals.filter(\.isResting)
-            if !reached.isEmpty || !resting.isEmpty {
+            if !resting.isEmpty {
                 ScrollView(.horizontal) {
                     HStack(spacing: 8) {
-                        ForEach(reached + resting, id: \.persistentModelID) { life in
+                        ForEach(resting, id: \.persistentModelID) { life in
                             Button {
                                 openLifeGoal = life
                             } label: {
-                                Label(life.titleUnwrapped, systemImage: life.isReached ? "sparkles" : "moon.zzz")
+                                Label(life.titleUnwrapped, systemImage: "moon.zzz")
                                     .font(PebbleTheme.label(12))
-                                    .foregroundStyle(life.isReached ? PebbleTheme.key : PebbleTheme.inkFaint)
+                                    .foregroundStyle(PebbleTheme.inkFaint)
                                     .lineLimit(1)
                                     .padding(.horizontal, 12)
                                     .padding(.vertical, 7)
@@ -384,7 +384,7 @@ struct GoalsView: View {
                                     .overlay { Capsule().strokeBorder(PebbleTheme.hairline, lineWidth: 1) }
                             }
                             .buttonStyle(.plain)
-                            .accessibilityHint(life.isReached ? Text("이룬 목표") : Text("잠시 내려놓은 목표"))
+                            .accessibilityHint(Text("잠시 내려놓은 목표"))
                         }
                     }
                     .padding(.horizontal, 1)

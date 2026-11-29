@@ -156,15 +156,6 @@ struct RecordPhotosView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("사진"))
-        .contextMenu {
-            if editable {
-                Button(role: .destructive) {
-                    modelContext.delete(photo)
-                } label: {
-                    Label("사진 빼기", systemImage: "trash")
-                }
-            }
-        }
         .overlay(alignment: .topTrailing) {
             if editable {
                 Button {

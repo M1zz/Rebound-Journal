@@ -616,9 +616,11 @@ struct SettingsView: View {
             row(String(localized: "비밀번호 설정"), icon: "circle.grid.3x3") {
                 manager.fullScreenMode = .setupPasscodeView
             }
-            Divider().padding(.horizontal)
-            row(String(localized: "비밀번호 삭제"), icon: "lock.slash") {
-                isConfirmingPasscodeRemoval = true
+            if manager.savedPasscode.count == 4 {
+                Divider().padding(.horizontal)
+                row(String(localized: "비밀번호 삭제"), icon: "lock.slash") {
+                    isConfirmingPasscodeRemoval = true
+                }
             }
         }
     }
