@@ -39,13 +39,6 @@ struct SpeechStyleTip: Tip {
         Text(Phrasing.say("말투를 고를 수 있어요", "말투를 고를 수 있어"))
     }
 
-    var message: Text? {
-        Text(Phrasing.say(
-            "모찌모가 존댓말을 쓸지 반말을 쓸지 설정에서 정할 수 있어요.",
-            "모찌모가 존댓말을 쓸지 반말을 쓸지 설정에서 정할 수 있어."
-        ))
-    }
-
     var image: Image? {
         Image(systemName: "quote.bubble")
     }

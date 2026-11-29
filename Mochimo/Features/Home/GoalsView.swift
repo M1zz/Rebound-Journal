@@ -338,20 +338,8 @@ struct GoalsView: View {
     @ViewBuilder
     private var lifeGoalSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                sectionTitle(String(localized: "내 삶의 목표"))
-                Spacer()
-                Button {
-                    isAddingLifeGoal = true
-                } label: {
-                    Image(systemName: "plus.circle")
-                        .font(.system(size: 17))
-                        .foregroundStyle(PebbleTheme.key)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("삶의 목표 적기"))
-            }
-            .padding(.horizontal, 4)
+            sectionTitle(String(localized: "내 삶의 목표"))
+                .padding(.horizontal, 4)
 
             if activeLifeGoals.isEmpty {
                 Button {

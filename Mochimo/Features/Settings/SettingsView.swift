@@ -15,7 +15,6 @@ struct SettingsView: View {
     @EnvironmentObject private var manager: DataManager
     @EnvironmentObject private var store: LeeoStore
     @Environment(\.openURL) private var openURL
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.modelContext) private var modelContext
     @Query private var journals: [JournalData]
 
@@ -142,7 +141,6 @@ struct SettingsView: View {
                     sectionHeader(String(localized: "소식을 퍼뜨리세요"))
                     ratingShareSection
                     sectionHeader(String(localized: "지원 및 개인정보 보호"))
-                    privacySupportSection
                     leeoSupportSection
                 }
                 .padding(.horizontal, 20)
@@ -390,11 +388,6 @@ struct SettingsView: View {
     private var buddySection: some View {
         card {
             VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    rowIcon("pawprint")
-                    Text("친구 고르기").font(.body)
-                }
-
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 12) {
                     ForEach(PebbleBuddy.allCases) { option in
                         let isSelected = (PebbleBuddy(rawValue: chosenBuddy) ?? .default) == option
@@ -634,10 +627,6 @@ struct SettingsView: View {
 
     private var ratingShareSection: some View {
         card {
-            row(String(localized: "평점주기"), icon: "star") {
-                requestReview()
-            }
-            Divider().padding(.horizontal)
             ShareLink(item: AppConfig.appStoreURL) {
                 HStack {
                     rowIcon("square.and.arrow.up")
@@ -650,20 +639,6 @@ struct SettingsView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-        }
-    }
-
-    // MARK: - 지원과 개인정보
-
-    private var privacySupportSection: some View {
-        card(bottomPadding: 0) {
-            row(String(localized: "개발자에게 메일 보내기"), icon: "envelope.badge") {
-                openURL(AppConfig.supportMailURL)
-            }
-            Divider().padding(.horizontal)
-            row(String(localized: "개인정보 보호정책"), icon: "hand.raised") {
-                openURL(MochimoSpec.legal.privacyURL)
-            }
         }
     }
 
@@ -687,7 +662,6 @@ struct SettingsView: View {
         .padding([.top, .bottom], 5)
         .background(PebbleTheme.surface.cornerRadius(PebbleTheme.cardRadius)
             .shadow(color: Color.primary.opacity(0.07), radius: 10))
-        .padding(.top, 40)
     }
 
     /// FeedbackHub 로 올라간 사용 통계 대시보드 (개발자 모드에서만 보인다)

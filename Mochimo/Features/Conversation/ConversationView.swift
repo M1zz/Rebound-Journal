@@ -896,12 +896,11 @@ struct ConversationSummaryCard: View {
                             .font(PebbleTheme.title(19))
                             .foregroundStyle(PebbleTheme.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                        if summary.isSaved {
-                            Text(summary.reached
-                                 ? Phrasing.say("오늘 해냈어요", "오늘 해냈어")
-                                 : Phrasing.say("오늘 얘기를 남겼어요", "오늘 얘기를 남겼어"))
+                        // 남겼다는 말은 카드 머리가 이미 한다. 해낸 날에만 한 줄을 더한다.
+                        if summary.isSaved && summary.reached {
+                            Text(Phrasing.say("오늘 해냈어요", "오늘 해냈어"))
                                 .font(PebbleTheme.label(13))
-                                .foregroundStyle(summary.reached ? PebbleTheme.key : PebbleTheme.inkSoft)
+                                .foregroundStyle(PebbleTheme.key)
                         }
                     }
                 }

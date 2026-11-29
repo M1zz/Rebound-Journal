@@ -259,9 +259,10 @@ struct TodayView: View {
     // MARK: - 이번 주
 
     /// 조약돌 아래의 작은 징검다리. 누르면 '지나온 길'로 간다.
+    /// 지나온 길이 옆 판에 서 있으면 같은 주의 돌이 거기 이미 있으니 그리지 않는다.
     @ViewBuilder
     private var weekArea: some View {
-        if !isFirstMeeting {
+        if !isFirstMeeting && !showsLookBeside {
             Button {
                 isLookingBack = true
             } label: {
@@ -275,9 +276,7 @@ struct TodayView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            // 펼친 화면에서는 지나온 길이 이미 옆 판에 있다. 같은 것을 시트로 또 띄우지 않는다.
-            .allowsHitTesting(!showsLookBeside)
-            .accessibilityHint(showsLookBeside ? Text(verbatim: "") : Text("지나온 길을 열어요"))
+            .accessibilityHint(Text("지나온 길을 열어요"))
         }
     }
 
@@ -708,11 +707,6 @@ struct TodayView: View {
                     isShowingGoals = true
                 } label: {
                     Label("내 목표", systemImage: "flag")
-                }
-                Button {
-                    isAddingGoal = true
-                } label: {
-                    Label("목표 추가", systemImage: "plus")
                 }
                 // 정리되지 않은 원본. "지금까지 뭘 적었지?"를 훑는 자리다.
                 Button {

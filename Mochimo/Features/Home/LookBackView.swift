@@ -18,7 +18,6 @@ import SwiftData
 struct LookBackView: View {
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
     @Query private var journals: [JournalData]
     @Query private var goals: [SubGoalData]
     @Query(sort: \LifeGoalData.reachedDate, order: .reverse) private var lifeGoals: [LifeGoalData]
@@ -31,8 +30,6 @@ struct LookBackView: View {
     @State private var weekStart: Date = WeekStones.startOfWeek(containing: Date())
     @State private var selectedDay: Date?
     @State private var expandedGoal: String?
-    @State private var isAddingGoal = false
-    @State private var pendingRelease: SubGoalData?
     @State private var openLifeGoal: LifeGoalData?
     @State private var pendingTalk: String?
 
@@ -61,44 +58,6 @@ struct LookBackView: View {
         // 손잡이를 띄운다. 위쪽에 아무 표시가 없으면 시트가 아니라 그냥
         // 위가 잘린 화면으로 읽힌다.
         .presentationDragIndicator(.visible)
-        .sheet(isPresented: $isAddingGoal) {
-            AddGoalView()
-                .arabicLayout()
-        }
-        .confirmationDialog(
-            Phrasing.say("이 목표를 내려놓을까요?", "이 목표를 내려놓을까?"),
-            isPresented: Binding(
-                get: { pendingRelease != nil },
-                set: { if !$0 { pendingRelease = nil } }
-            ),
-            titleVisibility: .visible,
-            presenting: pendingRelease
-        ) { goal in
-            Button(String(localized: "내려놓기"), role: .destructive) {
-                release(goal)
-            }
-            Button(String(localized: "취소"), role: .cancel) { }
-        } message: { _ in
-            Text(Phrasing.say(
-                "남긴 기록은 그대로 둬요. 목록에서만 빠져요.",
-                "남긴 기록은 그대로 둘게. 목록에서만 빠져."
-            ))
-        }
-    }
-
-    /// 목표를 목록에서 뺀다. **기록은 지우지 않는다.**
-    ///
-    /// 향하던 곳을 바꾸는 건 실패가 아니다. 그때 남긴 이야기는 여전히 내 것이라
-    /// 지나온 기록과 내보내기에 그대로 남는다.
-    private func release(_ goal: SubGoalData) {
-        // 확인창이 떠 있는 사이 이미 지워진 목표면 읽지 않는다 (→ PersistentModel.isGone).
-        guard !goal.isGone else {
-            pendingRelease = nil
-            return
-        }
-        if expandedGoal == goal.goalText { expandedGoal = nil }
-        modelContext.delete(goal)
-        pendingRelease = nil
     }
 
     private var header: some View {
@@ -287,24 +246,12 @@ struct LookBackView: View {
 
     private var goalsArea: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("지금 해보려는 것")
-                    .font(PebbleTheme.label(14))
-                    .accessibilityAddTraits(.isHeader)
-                    .foregroundStyle(PebbleTheme.inkFaint)
-                Spacer()
-                Button {
-                    isAddingGoal = true
-                } label: {
-                    Image(systemName: "plus")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(PebbleTheme.inkFaint)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityLabel(Text("목표 추가"))
-            }
-            .padding(.horizontal, 4)
+            // 목표를 더하고 내려놓는 일은 '내 목표'에서 한다. 여기는 돌아보는 곳이다.
+            Text("지금 해보려는 것")
+                .font(PebbleTheme.label(14))
+                .accessibilityAddTraits(.isHeader)
+                .foregroundStyle(PebbleTheme.inkFaint)
+                .padding(.horizontal, 4)
 
             if goals.isEmpty {
                 Text(Phrasing.say("아직 해보려는 게 없어요.", "아직 해보려는 게 없어."))
@@ -397,14 +344,6 @@ struct LookBackView: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isExpanded ? [.isSelected] : [])
-        // 길게 눌러 내려놓는다. 목록에 버튼을 늘어놓으면 '정리해야 할 일'처럼 보인다.
-        .contextMenu {
-            Button(role: .destructive) {
-                pendingRelease = goal
-            } label: {
-                Label(String(localized: "내려놓기"), systemImage: "hand.raised.slash")
-            }
-        }
     }
 
     /// 고른 목표의 기록을 펼친다.
