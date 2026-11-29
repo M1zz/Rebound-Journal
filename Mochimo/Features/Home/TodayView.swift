@@ -701,20 +701,6 @@ struct TodayView: View {
 
     @ToolbarContentBuilder
     private var navigationItems: some ToolbarContent {
-        // 펼친 화면에서는 지나온 길이 늘 옆 판에 서 있으므로 여는 단추가 필요 없다.
-        if !showsLookBeside {
-            ToolbarItem(placement: .leadingBar) {
-                // 지나온 길. 이어진 점들이 징검다리를 그대로 닮았다.
-                Button {
-                    isLookingBack = true
-                } label: {
-                    Image(systemName: "point.3.connected.trianglepath.dotted")
-                        .foregroundStyle(PebbleTheme.inkSoft)
-                }
-                .accessibilityLabel("지나온 길")
-            }
-        }
-
         ToolbarItem(placement: .trailingBar) {
             Menu {
                 // 지금 향하는 곳들을 보고 이름을 고치거나 내려놓는 자리.
