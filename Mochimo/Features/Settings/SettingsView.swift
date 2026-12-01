@@ -113,7 +113,11 @@ struct SettingsView: View {
             ScrollView(.vertical, showsIndicators: false) {
                 Spacer(minLength: 5)
                 VStack {
-                    // 친구가 이 앱의 얼굴이라 맨 위에 둔다. 설정을 열면 먼저 친구들이 반긴다.
+                    // 설정 화면에서 Pro 묶음은 언제나 맨 위다. 친구는 그 바로 아래에서 반긴다.
+                    proSection
+                    if let gift = store.gift {
+                        GiftRows(gift: gift, hasPro: store.hasPro)
+                    }
                     sectionHeader(String(localized: "친구"))
                     buddySection
                     if AppLanguage.isKorean {
@@ -123,10 +127,6 @@ struct SettingsView: View {
                     }
                     skinSection
                     companionFeedbackSection
-                    proSection
-                    if let gift = store.gift {
-                        GiftRows(gift: gift, hasPro: store.hasPro)
-                    }
                     if let tipJar = store.tipJar {
                         TipRow(tipJar: tipJar)
                     }
