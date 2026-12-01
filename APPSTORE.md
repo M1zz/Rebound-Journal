@@ -4,7 +4,7 @@
 
 ### 이름
 
-모찌모
+모찌모 - 감정 일기와 마음 챙김
 
 ### 부제
 
@@ -47,7 +47,7 @@
 
 ### 키워드
 
-반성,리바운드,회고,모찌,말랑이,감정기록,위로,기분기록,감정노트,마음챙김일기,힐링펫,다마고치,마음챙김,멘탈케어,실패일기,실패노트,반성일기,회복탄력성,멘탈회복,실수일기,실패극복
+반성,회고,말랑이,감정기록,기분기록,감정노트,위로,힐링펫,멘탈케어,실패일기,실패노트,반성일기,회복탄력성,멘탈회복,실수일기,실패극복,다이어리,힐링,자존감,목표,습관,스트레스,음성일기
 
 ### 지원 URL
 
@@ -65,7 +65,7 @@ https://m1zz.github.io/Rebound-Journal/
 
 ### 이름
 
-Mochimo
+Mochimo: Mood Journal Pet
 
 ### 부제
 
@@ -108,7 +108,7 @@ Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 ### 키워드
 
-setbacks,retrospective,rejection,feelings,gratitude,mindset,mood,cute,mistakes,failure,resilience
+diary,setbacks,failure,mistakes,resilience,emotions,feelings,mindfulness,selfcare,mental,health,cute
 
 ### 지원 URL
 
@@ -126,7 +126,7 @@ https://m1zz.github.io/Rebound-Journal/en/
 
 ### 이름
 
-Mochimo
+Mochimo: Mood Journal Pet
 
 ### 부제
 
@@ -134,7 +134,7 @@ Reflect with a squishy friend
 
 ### 키워드
 
-resilience,setbacks,mistakes,comeback,reflection,lessons,diary,mood,wellbeing,growth,cute
+diary,resilience,setbacks,mistakes,failure,comeback,reflection,lessons,emotions,feelings,mindfulness
 
 ### 프로모션 텍스트
 
@@ -187,7 +187,7 @@ https://m1zz.github.io/Rebound-Journal/en/
 
 ### 이름
 
-Mochimo
+Mochimo：情绪日记与正念
 
 ### 부제
 
@@ -195,7 +195,7 @@ Mochimo
 
 ### 키워드
 
-复盘,反思,情绪日记,自我关怀,萌宠,每日复盘,解忧,碎碎念,复盘日记,复盘笔记,反思日记,自我肯定,自我提升,失败日记,挫折,复原力
+复盘,反思,自我关怀,萌宠,每日复盘,解忧,碎碎念,复盘日记,反思日记,自我肯定,自我提升,失败日记,挫折,复原力,心情日记,树洞,治愈,心理健康,压力,焦虑,目标,习惯,可爱,手帐,语音日记,宠物
 
 ### 프로모션 텍스트
 
@@ -248,7 +248,7 @@ https://m1zz.github.io/Rebound-Journal/zh-Hans/
 
 ### 이름
 
-Mochimo
+Mochimo：心情日記與正念
 
 ### 부제
 
@@ -256,7 +256,7 @@ Mochimo
 
 ### 키워드
 
-日記,失敗日記,反思,心情日記,情緒日記,成長,挫折,復原力,自我關懷,療癒,心理,習慣,目標,檢討,自我成長,壓力,焦慮,情緒管理,拖延,自律,樹洞,傾訴,正念,紓壓,手帳,可愛
+情緒日記,失敗日記,反思,成長,挫折,復原力,自我關懷,療癒,心理,習慣,目標,檢討,自我成長,壓力,焦慮,情緒管理,拖延,自律,樹洞,傾訴,紓壓,手帳,可愛,萌寵,陪伴,語音日記,心理健康,自我肯定
 
 ### 프로모션 텍스트
 
@@ -317,7 +317,7 @@ Mochimo: 失敗を振り返る日記
 
 ### 키워드
 
-気分,自己肯定感,不安,先延ばし,内省,自己啓発,自分磨き,気分ログ,メンタル管理,感情整理,レジリエンス,立ち直る,挫折
+気分,自己肯定感,不安,先延ばし,内省,自己啓発,自分磨き,気分ログ,メンタル管理,感情整理,レジリエンス,立ち直る,挫折,ジャーナリング,マインドフルネス,セルフケア,癒し,ペット,かわいい,習慣
 
 ### 프로모션 텍스트
 
@@ -500,7 +500,7 @@ Mit Mochi-Freund zurückschauen
 
 ### 키워드
 
-Rückblick,Reflexion,Stimmung,Gefühle,Gewohnheiten,Wachstum,Stress,Angst,Fehler,Resilienz,Ziele
+Rückblick,Reflexion,Stimmung,Gefühle,Achtsamkeit,Gewohnheiten,Stress,Angst,Fehler,Resilienz,Ziele
 
 ### 프로모션 텍스트
 
@@ -927,7 +927,7 @@ Se tilbage med en blød ven
 
 ### 키워드
 
-refleksion,humør,følelser,vaner,mål,stress,angst,fejl,robusthed,selvværd,mindfulness,journal
+refleksion,humør,følelser,vaner,mål,stress,angst,fejl,robusthed,selvværd,mindfulness,journal,trivsel
 
 ### 프로모션 텍스트
 
@@ -988,7 +988,7 @@ Mochimo: ημερολόγιο
 
 ### 키워드
 
-αναστοχασμός,διάθεση,συναισθήματα,συνήθειες,ανάπτυξη,άγχος,στρες,λάθη,ανθεκτικότητα,στόχοι
+αναστοχασμός,διάθεση,συναισθήματα,συνήθειες,ανάπτυξη,άγχος,στρες,λάθη,ανθεκτικότητα,στόχοι,ευεξία
 
 ### 프로모션 텍스트
 
@@ -1049,7 +1049,7 @@ Päivä pehmeän ystävän kanssa
 
 ### 키워드
 
-reflektio,mieliala,tunteet,tavat,stressi,ahdistus,virheet,sinnikkyys,itsetunto,mindfulness
+reflektio,mieliala,tunteet,tavat,stressi,ahdistus,virheet,sinnikkyys,itsetunto,mindfulness,itsehoito
 
 ### 프로모션 텍스트
 
@@ -1232,7 +1232,7 @@ Terugblik met een zacht maatje
 
 ### 키워드
 
-reflectie,stemming,emoties,gewoontes,stress,angst,fouten,veerkracht,zelfvertrouwen,mindfulness
+reflectie,stemming,emoties,gewoontes,stress,angst,fouten,veerkracht,doelen,mindfulness,zelfzorg,rust
 
 ### 프로모션 텍스트
 
@@ -1293,7 +1293,7 @@ Dzień z mięciutkim kumplem
 
 ### 키워드
 
-refleksja,nastrój,emocje,nawyki,cele,stres,lęk,błędy,odporność,samoocena,uważność,wdzięczność
+refleksja,nastrój,emocje,nawyki,cele,stres,lęk,błędy,odporność,samoocena,uważność,pamiętnik,porażki
 
 ### 프로모션 텍스트
 
@@ -1354,7 +1354,7 @@ Se tillbaka med en mjuk vän
 
 ### 키워드
 
-reflektion,humör,känslor,vanor,mål,utveckling,stress,ångest,misstag,motståndskraft,självkänsla
+reflektion,humör,känslor,vanor,mål,stress,ångest,misstag,motståndskraft,självkänsla,mindfulness
 
 ### 프로모션 텍스트
 
