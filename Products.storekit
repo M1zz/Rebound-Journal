@@ -139,7 +139,12 @@
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "7A3D91C1",
-          "introductoryOffer" : null,
+          "introductoryOffer" : {
+            "internalID" : "MOCHIMO-YEARLY-TRIAL7",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W",
+            "numberOfPeriods" : 1
+          },
           "localizations" : [
             {
               "description" : "목표 제한 없이, 친구 색 고르기, 기록 내보내기",
