@@ -44,6 +44,11 @@ SCENES = [0.0, 4.5, 23.0]
 # 지나온 길은 시트가 올라오는 동안 비운 홈이 비친다. 그 틈은 건너뛰고 곧장 이어 붙인다.
 SKIP = [0.0, 2.3, 0.6]
 LAST_HOLD = 3.3          # 마지막 장면이 실제로 바뀐 뒤 보여 줄 길이
+# 글이 짧은 언어는 대화가 일찍 끝나 마무리 카드가 몇 초씩 멈춰 있다(중국어 8초). 자동 재생에서 멈춘 화면은
+# 보는 사람을 놓치므로, 이 언어들은 장면 안에서 멈춘 구간을 STILL_KEEP 초만 남긴다. 언어마다 길이가 달라진다.
+# 영어는 승인한 초안 그대로 두려고 넣지 않는다.
+TRIM_STILL = {"ko", "zh-Hans"}
+STILL_KEEP = 1.5
 END_CARD = 2.2
 MIN_TOTAL = 15.4         # App Store 는 15초 미만을 받지 않는다. 장면이 짧게 잡히면 끝 화면을 늘린다
 
@@ -119,6 +124,31 @@ def snap(cfr: pathlib.Path, t: float) -> float:
     return t
 
 
+def still_runs(cfr: pathlib.Path, a: float, b: float, min_len: float):
+    """a~b 초에서 화면(머리 줄 · 모찌 아래)이 min_len 초 넘게 멈춘 구간들 [(시작, 끝)]."""
+    fps = 10
+    frames = [f[60:] for f in gray_frames(cfr, a, b - a, fps=fps)]
+    runs, s0 = [], None
+    for i in range(1, len(frames) + 1):
+        still = i < len(frames) and np.abs(frames[i] - frames[i - 1]).mean() < 0.1
+        if still and s0 is None:
+            s0 = i - 1
+        elif not still and s0 is not None:
+            if (i - 1 - s0) / fps >= min_len:
+                runs.append((a + s0 / fps, a + (i - 1) / fps))
+            s0 = None
+    return runs
+
+
+def drop_still(cfr: pathlib.Path, a: float, b: float):
+    """한 장면 a~b 를 멈춘 구간마다 STILL_KEEP 초만 남기고 나눈 조각들."""
+    out = []
+    for s, e in still_runs(cfr, a, b, STILL_KEEP + 0.3):
+        out.append((a, s + STILL_KEEP))
+        a = e
+    return out + [(a, b)] if b - a > 0.05 else out
+
+
 def render(html: str, out: pathlib.Path):
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
         f.write(html)
@@ -186,11 +216,15 @@ def main():
         # 장면 시각은 첫 화면이 보인 순간부터 센다(앱이 적은 시각과 화면 사이에도 틈이 있다)
         start = first_screen(cfr, t0)
         cuts = [start] + [snap(cfr, start + s) for s in SCENES[1:]]
-        pieces = [(c + k, e) for c, k, e in zip(cuts, SKIP, cuts[1:] + [cuts[-1] + SKIP[-1] + LAST_HOLD])]
+        scenes = [(c + k, e) for c, k, e in zip(cuts, SKIP, cuts[1:] + [cuts[-1] + SKIP[-1] + LAST_HOLD])]
+        # 장면마다 조각 하나. 멈춘 구간을 덜어 내는 언어는 장면 하나가 여러 조각이 된다(마지막 장면은 그대로)
+        groups = [drop_still(cfr, a, b) if LANG in TRIM_STILL and i < len(scenes) - 1 else [(a, b)]
+                  for i, (a, b) in enumerate(scenes)]
+        pieces = [p for g in groups for p in g]
         marks, clip = [], 0.0
-        for a, b in pieces:
+        for g in groups:
             marks.append(clip)
-            clip += b - a
+            clip += sum(b - a for a, b in g)
         total = max(clip + END_CARD, MIN_TOTAL)
         spans = list(zip(marks, marks[1:] + [clip]))
         print(f"🎬 [{LANG}] 앱이 뜬 시각 {t0:.2f}s · 첫 화면 {start:.2f}s · 장면 " +
