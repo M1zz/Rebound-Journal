@@ -37,6 +37,9 @@ W, H = 886, 1920
 # 장면이 바뀌는 시각(홈이 뜬 뒤 초). MochiDemo.timeline 과 맞춘다:
 # 홈 0 · 대화 4.5 (답 적어 보내기 · 기분 고르기 · 함께 기뻐하기) · 지나온 길 23.0
 SCENES = [0.0, 4.5, 23.0]
+# 장면이 바뀐 뒤 잘라 낼 길이. 대화는 첫 말풍선이 다 쳐질 때까지 화면이 거의 비고,
+# 지나온 길은 시트가 올라오는 동안 비운 홈이 비친다. 그 틈은 건너뛰고 곧장 이어 붙인다.
+SKIP = [0.0, 2.3, 0.6]
 LAST_HOLD = 3.3          # 마지막 장면이 실제로 바뀐 뒤 보여 줄 길이
 END_CARD = 2.2
 
@@ -157,9 +160,12 @@ def main():
         # 장면 시각은 첫 화면이 보인 순간부터 센다(앱이 적은 시각과 화면 사이에도 틈이 있다)
         start = first_screen(cfr, t0)
         cuts = [start] + [snap(cfr, start + s) for s in SCENES[1:]]
-        clip = cuts[-1] + LAST_HOLD - start
+        pieces = [(c + k, e) for c, k, e in zip(cuts, SKIP, cuts[1:] + [cuts[-1] + SKIP[-1] + LAST_HOLD])]
+        marks, clip = [], 0.0
+        for a, b in pieces:
+            marks.append(clip)
+            clip += b - a
         total = clip + END_CARD
-        marks = [c - start for c in cuts]
         spans = list(zip(marks, marks[1:] + [clip]))
         print(f"🎬 [{LANG}] 앱이 뜬 시각 {t0:.2f}s · 첫 화면 {start:.2f}s · 장면 " +
               " / ".join(f"{m:.1f}" for m in marks) + f" · 결과 {total:.1f}s")
@@ -170,8 +176,10 @@ def main():
         render(end_html(*caps[-1]), d / "end.png")
 
         inputs = ["-i", str(cfr)]
-        fc = [f"[0:v]trim=start={start:.3f}:duration={clip:.3f},setpts=PTS-STARTPTS,"
-              f"tpad=stop_mode=clone:stop_duration={END_CARD}[v0]"]
+        fc = [f"[0:v]split={len(pieces)}" + "".join(f"[s{i}]" for i in range(len(pieces)))]
+        fc += [f"[s{i}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[p{i}]" for i, (a, b) in enumerate(pieces)]
+        fc.append("".join(f"[p{i}]" for i in range(len(pieces))) + f"concat=n={len(pieces)}:v=1:a=0,"
+                  f"tpad=stop_mode=clone:stop_duration={END_CARD}[v0]")
         last = "v0"
         # 마지막 자막은 끝 화면 밑에 깔려 같이 흐려지게 끝까지 둔다(먼저 사라지면 제목 줄이 한 번 비친다)
         spans[-1] = (spans[-1][0], total)
