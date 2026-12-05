@@ -257,10 +257,19 @@ struct TypewriterText: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// 글자 사이 기본 간격. 초당 12~13자 — 익숙한 사람이 치는 속도다.
-    private static let perCharacter: Double = 0.078
+    private static var perCharacter: Double { isDemo ? 0.04 : 0.078 }
 
     /// 문장부호에서 쉬는 시간을 뺀, 글자만의 총 시간 상한.
-    private static let maxDuration: Double = 3.6
+    private static var maxDuration: Double { isDemo ? 1.8 : 3.6 }
+
+    /// 미리보기 영상(30초 안)에서는 두 배쯤 빨리 친다 (→ MochiDemo)
+    private static var isDemo: Bool {
+        #if DEBUG
+        MochiDemo.isOn
+        #else
+        false
+        #endif
+    }
 
     /// 간격이 흔들리는 폭. 사람은 같은 박자로 치지 않는다.
     private static let jitter: ClosedRange<Double> = 0.7...1.35

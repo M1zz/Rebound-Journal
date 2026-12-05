@@ -113,6 +113,31 @@ struct ConversationView: View {
         }
         .task(id: engine.transcript.count) { await revealPending() }
         #if DEBUG
+        // `-shot demo`: 모찌가 말을 마치면 사람이 하듯 답한다. 적는 물음엔 답 칸에 한 글자씩 적어 보내고,
+        // 기분 눈금엔 '좋음' 과 낱말 하나를 고른다 (→ MochiDemo).
+        .task(id: engine.response) {
+            guard MochiDemo.isOn else { return }
+            for _ in 0..<75 where isPebbleSpeaking { try? await Task.sleep(for: .milliseconds(200)) }
+            try? await Task.sleep(for: .milliseconds(400))
+            switch engine.response {
+            case .freeform where draft.isEmpty:
+                // 키보드는 띄우지 않는다: 시뮬레이터 키보드는 처음 뜰 때 '밀어서 입력' 안내 창을 덮는다
+                let text = ScreenshotMode.writingDraft
+                for n in 1...text.count {
+                    draft = String(text.prefix(n))
+                    try? await Task.sleep(for: .milliseconds(28))
+                }
+                try? await Task.sleep(for: .milliseconds(450))
+                await handleSend()
+            case .emotionScale:
+                withAnimation { selectedEmotion = 4 }
+                try? await Task.sleep(for: .milliseconds(650))
+                withAnimation { selectedWord = ConversationScript.emotionWords(for: 4).first }
+                try? await Task.sleep(for: .milliseconds(650))
+                engine.submitEmotion(value: 4, word: selectedWord)
+            default: break
+            }
+        }
         // `-shot writing`: 물음이 나오면 답 칸에 글을 넣고 적는 화면으로 들어간다.
         .task(id: engine.response) {
             guard ScreenshotMode.scene == "writing", case .freeform = engine.response, draft.isEmpty else { return }

@@ -12,3 +12,6 @@ build/
 
 # Xcode 개인 설정 (창 배치·스킴 순서·중단점) — 사람마다 달라 공유하지 않는다
 xcuserdata/
+
+# 미리보기 영상 녹화 원본 (scripts/take_demo_video.sh)
+docs/screenshots/raw/video/

@@ -10,6 +10,7 @@
 //
 //  `-shot` 이 붙으면 기존 데이터를 비우고 그 언어로 된 기록을 새로 심는다.
 //  값: home · conversation · writing(답 쓰는 화면) · lookBack · records · addGoal · settings · gift
+//      demo(미리보기 영상: 정해진 시각에 스스로 한 바퀴, → MochiDemo)
 //
 
 #if DEBUG
@@ -127,6 +128,38 @@ enum ScreenshotMode {
             ))
         }
         try? context.save()
+    }
+}
+
+// MARK: - 미리보기 영상 (scripts/take_demo_video.sh)
+
+/// `-shot demo`: 손 대신 정해진 시각에 화면을 바꾼다. 언어마다 **같은 동작**을 녹화하려는 것이다.
+/// 시각을 바꾸면 scripts/make_preview_video.py 의 SCENES 도 같이 바꾼다.
+///
+///   0     홈: 모찌가 먼저 말을 건다 (지난 기록을 기억하고 묻는다). 시연에서는 말풍선을 두 배쯤 빨리 친다
+///   4.5   대화: 모찌가 묻고, 답을 한 글자씩 적어 보내고, 기분을 고르면 모찌가 함께 기뻐한다
+///         (대화 안쪽은 모찌가 말을 마칠 때마다 이어진다 → ConversationView 의 demo 갈래)
+///   23.0  대화를 닫고 지나온 길: 한 주가 찹쌀떡 일곱 개로
+enum MochiDemo {
+    static let step = Notification.Name("MochiDemo.step")
+    static var isOn: Bool { ScreenshotMode.scene == "demo" }
+
+    static let timeline: [(TimeInterval, String)] = [(4.5, "talk"), (23.0, "lookBack")]
+
+    private static var started = false
+
+    /// 홈이 뜬 순간을 0초로 한 바퀴를 건다. 녹화본과 맞추려고 그 시각을 tmp/demo-t0 에 적는다.
+    static func start() {
+        guard isOn, !started else { return }
+        started = true
+        let t0 = String(Date().timeIntervalSince1970)
+        try? t0.write(to: FileManager.default.temporaryDirectory.appendingPathComponent("demo-t0"),
+                      atomically: true, encoding: .utf8)
+        for (delay, name) in timeline {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                NotificationCenter.default.post(name: step, object: name)
+            }
+        }
     }
 }
 #endif

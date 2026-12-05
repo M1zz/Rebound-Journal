@@ -225,6 +225,17 @@ struct TodayView: View {
         }
         #if DEBUG
         .task { await openScreenshotScene() }
+        .onReceive(NotificationCenter.default.publisher(for: MochiDemo.step)) { note in
+            switch note.object as? String {
+            case "talk":
+                conversationPreface = []
+                conversation = observation
+            case "lookBack":
+                endConversation()
+                isLookingBack = true
+            default: break
+            }
+        }
         #endif
     }
 
@@ -232,6 +243,7 @@ struct TodayView: View {
     /// `-shot <화면>` 으로 켜면 그 화면을 연다 (→ ScreenshotMode.swift).
     private func openScreenshotScene() async {
         guard let scene = ScreenshotMode.scene, scene != "home" else { return }
+        if scene == "demo" { MochiDemo.start(); return }
         try? await Task.sleep(for: .seconds(1))
         switch scene {
         case "conversation", "writing":
