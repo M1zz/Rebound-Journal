@@ -4,6 +4,158 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.49.1
+
+### App Store (English)
+
+Cleaner screens with less repetition
+Add and edit goals all in one place
+Pro and gifts now sit at the top of Settings
+
+### 앱스토어 (한국어)
+
+겹치던 안내와 단추를 덜어 화면이 간결해졌어요
+목표를 더하고 고치는 곳이 하나로 모였어요
+설정 맨 위에서 프로와 선물을 바로 만나요
+
+### App Store (en-GB)
+
+Cleaner screens with less repetition
+Add and edit goals all in one place
+Pro and gifts now sit at the top of Settings
+
+### App Store (zh-Hans)
+
+减少重复内容，界面更简洁
+添加和修改目标集中到一处
+设置顶部可直接查看 Pro 和礼物
+
+### App Store (zh-Hant)
+
+減少重複內容，畫面更簡潔
+新增與修改目標集中在一處
+設定頂端可直接查看 Pro 與禮物
+
+### App Store (Japanese)
+
+重複する案内を減らし、画面がすっきり
+目標の追加と編集が1か所にまとまりました
+設定の一番上にProとギフトを配置しました
+
+### App Store (Russian)
+
+Экраны стали проще, без повторов
+Цели добавляются и меняются в одном месте
+Pro и подарки теперь вверху настроек
+
+### App Store (Spanish)
+
+Pantallas más limpias, sin repeticiones
+Añade y edita tus metas en un solo lugar
+Pro y regalos, ahora arriba en Ajustes
+
+### App Store (German)
+
+Aufgeräumtere Ansichten ohne Doppeltes
+Ziele an einem Ort hinzufügen und ändern
+Pro und Geschenke oben in den Einstellungen
+
+### App Store (French)
+
+Des écrans plus épurés, sans répétitions
+Vos objectifs se gèrent au même endroit
+Pro et cadeaux en haut des Réglages
+
+### App Store (Italian)
+
+Schermate più pulite, senza ripetizioni
+Gestisci gli obiettivi in un solo posto
+Pro e regali in cima alle Impostazioni
+
+### App Store (pt-BR)
+
+Telas mais limpas, sem repetições
+Adicione e edite metas em um só lugar
+Pro e presentes no topo dos Ajustes
+
+### App Store (Thai)
+
+หน้าจอสะอาดตาขึ้น ลดข้อมูลซ้ำซ้อน
+เพิ่มและแก้ไขเป้าหมายได้ในที่เดียว
+Pro และของขวัญอยู่บนสุดของการตั้งค่า
+
+### App Store (Vietnamese)
+
+Màn hình gọn gàng hơn, bớt lặp lại
+Thêm và sửa mục tiêu ở cùng một nơi
+Pro và quà tặng nằm trên cùng phần Cài đặt
+
+### App Store (Czech)
+
+Přehlednější obrazovky bez opakování
+Cíle přidáte i upravíte na jednom místě
+Pro a dárky najdete nahoře v Nastavení
+
+### App Store (Danish)
+
+Enklere skærme uden gentagelser
+Tilføj og rediger mål ét sted
+Pro og gaver ligger nu øverst i Indstillinger
+
+### App Store (Greek)
+
+Πιο καθαρές οθόνες, χωρίς επαναλήψεις
+Προσθήκη και αλλαγή στόχων σε ένα σημείο
+Pro και δώρα στην κορυφή των Ρυθμίσεων
+
+### App Store (Finnish)
+
+Selkeämmät näkymät ilman toistoa
+Lisää ja muokkaa tavoitteita yhdessä paikassa
+Pro ja lahjat ovat nyt Asetusten yläosassa
+
+### App Store (Indonesian)
+
+Layar lebih rapi tanpa pengulangan
+Tambah dan ubah tujuan di satu tempat
+Pro dan hadiah kini di bagian atas Pengaturan
+
+### App Store (Norwegian)
+
+Ryddigere skjermer uten gjentakelser
+Legg til og endre mål på ett sted
+Pro og gaver ligger nå øverst i Innstillinger
+
+### App Store (Dutch)
+
+Rustigere schermen zonder herhaling
+Voeg doelen toe en wijzig ze op één plek
+Pro en cadeaus staan nu bovenaan in Instellingen
+
+### App Store (Polish)
+
+Czytelniejsze ekrany bez powtórzeń
+Dodawaj i zmieniaj cele w jednym miejscu
+Pro i prezenty są teraz na górze Ustawień
+
+### App Store (Swedish)
+
+Renare skärmar utan upprepningar
+Lägg till och ändra mål på ett ställe
+Pro och gåvor finns nu överst i Inställningar
+
+### App Store (Turkish)
+
+Tekrarlar azaldı, ekranlar sadeleşti
+Hedefleri tek yerden ekleyip düzenleyin
+Pro ve hediyeler artık Ayarlar'ın en üstünde
+
+### App Store (Arabic)
+
+شاشات أبسط دون تكرار
+أضف أهدافك وعدّلها من مكان واحد
+Pro والهدايا الآن أعلى الإعدادات
+
 ## 2.3.2
 
 ### App Store (English)
