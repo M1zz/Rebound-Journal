@@ -178,7 +178,12 @@ struct TodayView: View {
             .task { openDebugScreen() }
             .proPaywall(isPresented: $isShowingDebugPaywall)
             #endif
+            // 첫 화면에 앱 이름을 적지 않는다. 맥에서는 창 제목이라 그대로 둔다.
+            #if os(macOS)
             .navigationTitle("모찌모")
+            #else
+            .navigationTitle("")
+            #endif
             .inlineNavigationTitle()
             .toolbar { toolbarItems }
             .navigationBarBackground(PebbleTheme.canvas)
