@@ -3,7 +3,12 @@
 //  Mochimo
 //
 //  "모찌모, 운동 오늘 했어" / "운동 오늘 못 했어" — 앱을 열지 않고 오늘의 한 걸음을 남긴다.
-//  대화 화면이 저장하는 것과 같은 모양으로 남긴다(ConversationEngine.persist).
+//  대화 화면이 저장하는 것과 같은 모양으로 남긴다(ConversationEngine.persist). 있었던 일을 글로 받으면 함께 적는다.
+//  "모찌모, 운동 다음에 뭐 해보기로 했지" — 지난 기록의 '다음에 해볼 것' 을 글로 돌려준다.
+//  비밀번호를 걸어 둔 사람의 기록은 Siri 로 읽어 주지 않는다.
+//
+//  Apple 의 일기(journal) 스키마는 쓰지 않는다 — 그 틀은 목표 없이 쓰는 자유 일기 한 편인데,
+//  모찌모의 기록은 언제나 목표 하나에 달린 대화의 결과라 모양이 맞지 않는다.
 //
 //  목표는 Spotlight 에도 싣는다. Siri 는 색인된 것만 찾는다. 누르면 그 목표 얘기로 앱이 열린다.
 //  비밀번호를 걸어 둔 사람의 목표는 싣지 않는다 — 잠금을 건 이유가 남이 못 보게 하려는 것이다.
@@ -11,6 +16,7 @@
 
 import AppIntents
 import CoreSpotlight
+import CoreTransferable
 import Foundation
 import SwiftData
 
@@ -62,11 +68,23 @@ final class IntentStore: Sendable {
 /// Siri · 단축어에 그대로 읽히는 말.
 enum IntentStoreError: Error, CustomLocalizedStringResourceConvertible {
     case unavailable
+    case locked
 
     var localizedStringResource: LocalizedStringResource {
-        LocalizedStringResource("지금은 기록을 저장할 수 없어요. 모찌모 앱을 열어 확인해 주세요.",
-                                comment: "Siri: the app's data store could not be opened, so nothing can be saved now")
+        switch self {
+        case .unavailable:
+            LocalizedStringResource("지금은 기록을 저장할 수 없어요. 모찌모 앱을 열어 확인해 주세요.",
+                                    comment: "Siri: the app's data store could not be opened, so nothing can be saved now")
+        case .locked:
+            LocalizedStringResource("암호로 잠가 둔 기록은 Siri로 읽어 드리지 않아요. 앱에서 확인해 주세요.",
+                                    comment: "Siri: records are passcode-locked, so they are not read aloud")
+        }
     }
+}
+
+/// 앱을 암호로 잠가 뒀는지(→ DataManager.savedPasscode). 잠갔으면 Siri 로 기록을 읽지 않는다.
+enum PasscodeLock {
+    static var isOn: Bool { (UserDefaults.standard.string(forKey: "savedPasscode") ?? "").count == 4 }
 }
 
 struct StepGoalEntity: AppEntity {
@@ -82,6 +100,13 @@ struct StepGoalEntity: AppEntity {
 }
 
 extension StepGoalEntity: IndexedEntity {}
+
+/// 단축어에서 글을 받는 동작으로 넘기면 목표 이름이 간다.
+extension StepGoalEntity: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        ProxyRepresentation(exporting: \.text)
+    }
+}
 
 struct StepGoalQuery: EntityStringQuery {
     @Dependency private var store: IntentStore
@@ -102,6 +127,8 @@ struct StepGoalQuery: EntityStringQuery {
         try? await index.deleteAppEntities(ofType: StepGoalEntity.self)
         guard !locked else { return }
         try? await index.indexAppEntities(goals(in: container))
+        // Siri 문구의 '<목표>' 자리에 들어갈 이름을 지금 목표들로 바꾼다.
+        MochimoShortcuts.updateAppShortcutParameters()
     }
 
     func entities(for identifiers: [String]) async throws -> [StepGoalEntity] {
@@ -131,6 +158,17 @@ struct LogStepIntent: AppIntent {
                default: true)
     var reached: Bool
 
+    @Parameter(title: LocalizedStringResource("있었던 일", comment: "Siri: what happened today (optional text)"),
+               description: LocalizedStringResource("함께 남길 오늘 있었던 일", comment: "Siri: note parameter description"))
+    var note: String?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("\(\.$goal) 한 걸음 남기기") {
+            \.$reached
+            \.$note
+        }
+    }
+
     @Dependency private var store: IntentStore
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -143,7 +181,7 @@ struct LogStepIntent: AppIntent {
             isGoalIn: reached,
             emotionValue: nil,
             emotionText: nil,
-            review: nil,
+            review: note.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 },
             nextPlan: nil,
             isRebounded: false,
             purpose: nil,
@@ -159,6 +197,50 @@ struct LogStepIntent: AppIntent {
         return .result(dialog: reached
             ? IntentDialog(LocalizedStringResource("‘\(goal.text)’ 한 걸음 디뎠어요.", comment: "Siri: step done. Argument is the goal"))
             : IntentDialog(LocalizedStringResource("남겼어요. 헛디딘 날도 길의 일부예요. 앱에서 무엇이 막았는지 천천히 돌아봐요.", comment: "Siri: step missed, gentle")))
+    }
+}
+
+/// 지난 기록에 적어 둔 '다음에 해볼 것'. 친구가 다음 대화에서 "그거 해 봤어?" 하고 묻는 그 말이다.
+struct NextPlanIntent: AppIntent {
+    static let title = LocalizedStringResource("다음에 해볼 것", comment: "Siri: what I planned to try next")
+    static let description = IntentDescription(
+        LocalizedStringResource("지난 기록에 적어 둔 ‘다음에 해볼 것’을 알려 줍니다.", comment: "Siri: next plan description")
+    )
+
+    @Parameter(title: LocalizedStringResource("목표", comment: "Siri: goal parameter"),
+               description: LocalizedStringResource("비워 두면 가장 최근 기록", comment: "Siri: goal is optional, latest record otherwise"))
+    var goal: StepGoalEntity?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("\(\.$goal) 다음에 해볼 것")
+    }
+
+    @Dependency private var store: IntentStore
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        guard !PasscodeLock.isOn else { throw IntentStoreError.locked }
+        let journals = (try? ModelContext(try store.readable()).fetch(FetchDescriptor<JournalData>())) ?? []
+        guard let found = Self.latestPlan(in: journals, goal: goal?.text) else {
+            return .result(value: "", dialog: IntentDialog(LocalizedStringResource("아직 다음에 해볼 것을 적어 둔 기록이 없어요.", comment: "Siri: no next plan written yet")))
+        }
+        return .result(
+            value: found.plan,
+            dialog: IntentDialog(LocalizedStringResource("‘\(found.goal)’에서 다음에 해볼 건 이거예요. \(found.plan)", comment: "Siri: next plan. Arguments: goal, plan text"))
+        )
+    }
+
+    /// 지운 기록은 빼고, 가장 최근에 '다음에 해볼 것' 을 적은 기록. `goal` 을 주면 그 목표(작은 · 큰 목표)의 기록만.
+    static func latestPlan(in journals: [JournalData], goal: String?) -> (goal: String, plan: String)? {
+        journals
+            .filter { $0.isValidForDisplay }
+            .filter { goal == nil || $0.subGoalUnwrapped == goal || $0.mainGoalUnwrapped == goal }
+            .sorted { $0.dateUnwrapped > $1.dateUnwrapped }
+            .lazy
+            .compactMap { journal -> (String, String)? in
+                guard let plan = journal.nextPlan?.trimmingCharacters(in: .whitespacesAndNewlines), !plan.isEmpty else { return nil }
+                return (journal.subGoalUnwrapped, plan)
+            }
+            .first
     }
 }
 
@@ -189,6 +271,15 @@ struct MochimoShortcuts: AppShortcutsProvider {
             phrases: ["Log \(\.$goal) in \(.applicationName)", "Log today’s step in \(.applicationName)"],
             shortTitle: "Log Today’s Step",
             systemImageName: "figure.walk"
+        )
+        AppShortcut(
+            intent: NextPlanIntent(),
+            phrases: [
+                "What’s my next step for \(\.$goal) in \(.applicationName)",
+                "What did I plan to try next in \(.applicationName)"
+            ],
+            shortTitle: "Next Step",
+            systemImageName: "arrow.turn.down.right"
         )
     }
 }
