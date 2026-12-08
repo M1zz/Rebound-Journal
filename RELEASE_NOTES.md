@@ -4,6 +4,158 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.50.1
+
+### App Store (English)
+
+Now works on iPhone and iPad with iOS 18
+Ask Siri what you planned to try next
+Log what happened right from Shortcuts
+
+### 앱스토어 (한국어)
+
+iOS 18 아이폰과 아이패드에서도 쓸 수 있어요
+Siri에게 다음에 해볼 것을 물어볼 수 있어요
+단축어로 있었던 일까지 함께 남길 수 있어요
+
+### App Store (en-GB)
+
+Now works on iPhone and iPad with iOS 18
+Ask Siri what you planned to try next
+Log what happened right from Shortcuts
+
+### App Store (Chinese Simplified, zh-Hans)
+
+现已支持 iOS 18 的 iPhone 和 iPad
+可以问 Siri 下一步打算试什么
+用快捷指令也能记下发生的事
+
+### App Store (Chinese Traditional, zh-Hant)
+
+現已支援 iOS 18 的 iPhone 與 iPad
+可以問 Siri 下一步打算試什麼
+用捷徑也能記下發生的事
+
+### App Store (Japanese, ja)
+
+iOS 18のiPhoneとiPadでも使えるようになりました
+次に試すことをSiriに聞けます
+ショートカットで出来事も一緒に残せます
+
+### App Store (Russian, ru)
+
+Работает на iPhone и iPad с iOS 18
+Спросите Siri, что вы хотели попробовать
+Записывайте события через Команды
+
+### App Store (Spanish, es)
+
+Ya funciona en iPhone y iPad con iOS 18
+Pregunta a Siri qué ibas a probar luego
+Anota lo ocurrido desde Atajos
+
+### App Store (German, de)
+
+Läuft jetzt auch unter iOS 18
+Frag Siri, was du als Nächstes vorhast
+Per Kurzbefehl festhalten, was los war
+
+### App Store (French, fr)
+
+Compatible iPhone et iPad sous iOS 18
+Demandez à Siri votre prochain essai
+Notez ce qui s’est passé via Raccourcis
+
+### App Store (Italian, it)
+
+Ora funziona su iPhone e iPad con iOS 18
+Chiedi a Siri cosa volevi provare dopo
+Annota cosa è successo da Comandi Rapidi
+
+### App Store (Portuguese Brazil, pt-BR)
+
+Já funciona em iPhone e iPad com iOS 18
+Pergunte à Siri o que ia tentar depois
+Registre o que aconteceu pelo Atalhos
+
+### App Store (Thai, th)
+
+รองรับ iPhone และ iPad ที่ใช้ iOS 18
+ถาม Siri ได้ว่าครั้งหน้าจะลองทำอะไร
+บันทึกสิ่งที่เกิดขึ้นผ่านคำสั่งลัดได้
+
+### App Store (Vietnamese, vi)
+
+Đã chạy trên iPhone và iPad dùng iOS 18
+Hỏi Siri xem lần tới bạn định thử gì
+Ghi lại chuyện đã xảy ra bằng Phím tắt
+
+### App Store (Czech, cs)
+
+Nově funguje na iPhonu a iPadu s iOS 18
+Zeptejte se Siri, co jste chtěli zkusit
+Zapište přes Zkratky i to, co se stalo
+
+### App Store (Danish, da)
+
+Virker nu på iPhone og iPad med iOS 18
+Spørg Siri om det næste, du ville prøve
+Gem også det, der skete, via Genveje
+
+### App Store (Greek, el)
+
+Τώρα και σε iPhone και iPad με iOS 18
+Ρώτα τη Siri τι θα δοκίμαζες μετά
+Γράψε τι έγινε μέσα από τις Συντομεύσεις
+
+### App Store (Finnish, fi)
+
+Toimii nyt myös iOS 18:ssa
+Kysy Siriltä, mitä aioit kokeilla
+Kirjaa tapahtunut myös Pikakomennoilla
+
+### App Store (Indonesian, id)
+
+Kini berjalan di iPhone dan iPad iOS 18
+Tanya Siri apa yang mau kamu coba nanti
+Catat kejadiannya lewat Pintasan
+
+### App Store (Norwegian, nb)
+
+Virker nå på iPhone og iPad med iOS 18
+Spør Siri hva du ville prøve neste gang
+Lagre det som skjedde, via Snarveier
+
+### App Store (Dutch, nl)
+
+Werkt nu op iPhone en iPad met iOS 18
+Vraag Siri wat je hierna wilde proberen
+Leg via Opdrachten vast wat er gebeurde
+
+### App Store (Polish, pl)
+
+Działa już na iPhonie i iPadzie z iOS 18
+Zapytaj Siri, czego chcesz spróbować
+Zapisz przez Skróty, co się wydarzyło
+
+### App Store (Swedish, sv)
+
+Fungerar nu även med iOS 18
+Fråga Siri vad du tänkte prova härnäst
+Spara även vad som hände via Genvägar
+
+### App Store (Turkish, tr)
+
+iOS 18’li iPhone ve iPad’de de çalışır
+Sırada ne deneyeceğini Siri’ye sor
+Olanları Kısayollar ile de kaydet
+
+### App Store (Arabic, ar)
+
+يعمل الآن على iPhone و iPad بنظام iOS 18
+اسأل Siri عمّا نويت تجربته لاحقًا
+سجّل ما حدث أيضًا عبر الاختصارات
+
 ## 2026.49.1
 
 ### App Store (English)

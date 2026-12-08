@@ -62,7 +62,7 @@ extension MochimoSpec {
         .init(id: "ipad.mac", status: .shipped("2.2.0"),
               title: String(localized: "아이패드와 맥에서도", comment: "Roadmap item: iPad and Mac apps"),
               detail: String(localized: "아이패드에서는 펜슬로 기분을 그리고, 맥에서는 메뉴 막대에서 바로 남겨요.", comment: "Roadmap item detail: iPad and Mac apps")),
-        .init(id: "ios18", status: .building,
+        .init(id: "ios18", status: .shipped("2026.50.1"),
               title: String(localized: "iOS 18에서도", comment: "Roadmap item: iOS 18 support"),
               detail: String(localized: "iOS 18을 쓰는 아이폰과 아이패드에서도 모찌모를 쓸 수 있어요.", comment: "Roadmap item detail: iOS 18 support")),
         .init(id: "fold", status: .building,
