@@ -4,6 +4,158 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.50.2
+
+### App Store (English)
+
+Tell Mochimo to stop asking about a goal
+Start a new topic from the home screen
+A short welcome when you first open it
+
+### 앱스토어 (한국어)
+
+그만 듣고 싶은 목표는 더 묻지 않게 할 수 있어요
+홈에서 바로 새 얘기를 시작할 수 있어요
+처음 연 분께 모찌모를 짧게 소개해요
+
+### App Store (en-GB)
+
+Tell Mochimo to stop asking about a goal
+Start a new topic from the home screen
+A short welcome when you first open it
+
+### App Store (Chinese Simplified, zh-Hans)
+
+不想再聊的目标，可以让它别再问了
+在首页就能直接开启新话题
+第一次打开时，会简单介绍 Mochimo
+
+### App Store (Chinese Traditional, zh-Hant)
+
+不想再聊的目標，可以讓它別再問了
+在首頁就能直接開啟新話題
+第一次打開時，會簡單介紹 Mochimo
+
+### App Store (Japanese, ja)
+
+もう聞かれたくない目標は聞かないようにできます
+ホームからすぐ新しい話を始められます
+はじめての方にMochimoを短くご紹介します
+
+### App Store (Russian, ru)
+
+Можно попросить не спрашивать о цели
+Новая тема прямо с главного экрана
+Короткое знакомство при первом запуске
+
+### App Store (Spanish, es)
+
+Pide que no te pregunte más por una meta
+Empieza un tema nuevo desde el inicio
+Una breve bienvenida la primera vez
+
+### App Store (German, de)
+
+Fragen zu einem Ziel kannst du abstellen
+Neues Thema direkt vom Startbildschirm
+Eine kurze Begrüßung beim ersten Start
+
+### App Store (French, fr)
+
+Demande-lui de ne plus parler d’un but
+Un nouveau sujet depuis l’accueil
+Un court accueil à la première ouverture
+
+### App Store (Italian, it)
+
+Basta domande su un obiettivo, se vuoi
+Nuovo argomento dalla schermata iniziale
+Un breve benvenuto alla prima apertura
+
+### App Store (Portuguese Brazil, pt-BR)
+
+Peça para não perguntar mais de uma meta
+Comece outro assunto na tela inicial
+Uma breve apresentação na primeira vez
+
+### App Store (Thai, th)
+
+บอกให้เลิกถามเป้าหมายที่ไม่อยากคุยได้
+เริ่มเรื่องใหม่ได้ทันทีจากหน้าแรก
+มีแนะนำสั้น ๆ เมื่อเปิดครั้งแรก
+
+### App Store (Vietnamese, vi)
+
+Có thể bảo Mochimo thôi hỏi một mục tiêu
+Bắt đầu chuyện mới ngay ở màn hình chính
+Lời chào ngắn khi mở lần đầu
+
+### App Store (Czech, cs)
+
+Můžeš říct, ať se na cíl už neptá
+Nové téma přímo z úvodní obrazovky
+Krátké přivítání při prvním spuštění
+
+### App Store (Danish, da)
+
+Bed Mochimo om ikke at spørge om et mål
+Start et nyt emne fra startskærmen
+En kort velkomst første gang
+
+### App Store (Greek, el)
+
+Ζήτα να μη ρωτά άλλο για έναν στόχο
+Νέο θέμα απευθείας από την αρχική
+Ένα σύντομο καλωσόρισμα την πρώτη φορά
+
+### App Store (Finnish, fi)
+
+Voit pyytää, ettei tavoitteesta kysytä
+Aloita uusi aihe aloitusnäytöltä
+Lyhyt tervetulotoivotus ensikerralla
+
+### App Store (Indonesian, id)
+
+Minta Mochimo berhenti menanyakan tujuan
+Mulai topik baru dari layar utama
+Sambutan singkat saat pertama dibuka
+
+### App Store (Norwegian, nb)
+
+Be Mochimo slutte å spørre om et mål
+Start et nytt tema fra startskjermen
+En kort velkomst første gang
+
+### App Store (Dutch, nl)
+
+Vraag Mochimo niet meer naar een doel
+Nieuw onderwerp vanaf het beginscherm
+Een korte kennismaking de eerste keer
+
+### App Store (Polish, pl)
+
+Poproś, by nie pytał już o dany cel
+Nowy temat prosto z ekranu głównego
+Krótkie powitanie przy pierwszym starcie
+
+### App Store (Swedish, sv)
+
+Be Mochimo sluta fråga om ett mål
+Starta ett nytt ämne från startskärmen
+En kort välkomst första gången
+
+### App Store (Turkish, tr)
+
+Bir hedefi artık sormamasını iste
+Ana ekrandan yeni bir konu başlat
+İlk açılışta kısa bir tanıtım
+
+### App Store (Arabic, ar)
+
+اطلب ألا يسألك عن هدف بعد الآن
+ابدأ موضوعًا جديدًا من الشاشة الرئيسية
+ترحيب قصير عند الفتح لأول مرة
+
 ## 2026.50.1
 
 ### App Store (English)
