@@ -23,6 +23,11 @@ struct RootView: View {
     @Query private var journals: [JournalData]
     @Query private var subGoals: [SubGoalData]
 
+    /// 첫 실행 안내를 본 적이 있는지. 한 번 보면(건너뛰어도) 다시 띄우지 않는다.
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @State private var showsOnboarding = false
+    @State private var onboardingExit: OnboardingView.Exit?
+
     var body: some View {
         TodayView()
             .coverScreen(item: $manager.fullScreenMode) { mode in
@@ -36,6 +41,21 @@ struct RootView: View {
                         .environmentObject(manager)
                         .foldConfined()
                 }
+            }
+            .coverScreen(isPresented: $showsOnboarding, onDismiss: afterOnboarding) {
+                OnboardingView { exit in
+                    onboardingExit = exit
+                    hasSeenOnboarding = true
+                    showsOnboarding = false
+                }
+                .arabicLayout()
+                .interactiveDismissDisabled()
+            }
+            // 이전 기록이 iCloud 에서 늦게 내려오면 쓰던 사람이다 — 안내를 거둔다.
+            .onChange(of: journals.isEmpty && subGoals.isEmpty) { _, empty in
+                guard !empty, showsOnboarding, !Self.forceOnboarding else { return }
+                hasSeenOnboarding = true
+                showsOnboarding = false
             }
             .onAppear {
                 if manager.savedPasscode.count == 4 && !manager.didEnterCorrectPasscode {
@@ -54,10 +74,43 @@ struct RootView: View {
                 UsageReporting.reportSnapshot(journals: journals, subGoals: subGoals)
             }
             // Siri · Spotlight 가 목표를 찾게 한다 (→ StepIntents.swift)
-            .task { await reindexGoals() }
+            .task {
+                decideOnboarding()
+                await reindexGoals()
+            }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .background { Task { await reindexGoals() } }
             }
+    }
+
+    /// 처음 연 사람에게만 안내를 띄운다. 이관(onAppear)이 끝난 뒤에 부르므로 예전 기록이 있으면 여기서 보인다.
+    private func decideOnboarding() {
+        if Self.forceOnboarding { showsOnboarding = true; return }
+        guard !hasSeenOnboarding else { return }
+        #if DEBUG
+        if ScreenshotMode.isActive { return }
+        #endif
+        // 기록 · 목표 · 암호가 있으면 쓰던 사람이다. 안내 없이 지나가고 다시 묻지 않는다.
+        guard journals.isEmpty, subGoals.isEmpty, manager.savedPasscode.isEmpty else {
+            hasSeenOnboarding = true
+            return
+        }
+        showsOnboarding = true
+    }
+
+    /// 확인 · 스크린샷용: 실행 인자 `-ForceOnboarding` 이면 쓰던 사람이어도 안내를 띄운다. 출시 빌드에서는 늘 거짓.
+    private static var forceOnboarding: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-ForceOnboarding")
+        #else
+        false
+        #endif
+    }
+
+    /// 덮개가 다 내려간 뒤에 목표 적기를 연다. 내려가는 중에 시트를 띄우면 뜨지 않는다.
+    private func afterOnboarding() {
+        if onboardingExit == .addGoal { StepRouter.shared.command = .addGoal }
+        onboardingExit = nil
     }
 
     private func reindexGoals() async {

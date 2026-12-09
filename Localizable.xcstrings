@@ -95543,6 +95543,1190 @@
           }
         }
       }
+    },
+    "말랑한 친구가 기다리고 있었어요" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صديق طريّ كان بانتظارك"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Měkoučký kamarád už na tebe čekal"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En blød ven har ventet på dig"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein weicher Freund hat auf dich gewartet"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ένας αφράτος φίλος σε περίμενε"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A squishy friend has been waiting for you"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A squishy friend has been waiting for you"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un amigo blandito te estaba esperando"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pehmeä ystävä on odottanut sinua"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un ami tout doux vous attendait"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teman empuk sudah menunggumu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un amico morbido ti stava aspettando"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もちもちの友だちが待っていました"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En myk venn har ventet på deg"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een zacht vriendje wachtte al op je"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mięciutki przyjaciel już na ciebie czekał"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um amigo fofinho estava esperando você"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мягкий друг уже ждёт тебя"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En mjuk vän har väntat på dig"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เพื่อนนุ่มนิ่มรอคุณอยู่แล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yumuşacık bir arkadaşın seni bekliyordu"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một người bạn mềm mại đã chờ bạn từ lâu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "软乎乎的朋友一直在等你"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "軟呼呼的朋友一直在等你"
+          }
+        }
+      }
+    },
+    "모찌모는 친구와 이야기하듯 하루를 돌아보는 일기장이에요. 뜻대로 안 된 날에도 괜찮아요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo دفتر يوميات تراجع فيه يومك كأنك تتحدث مع صديق. حتى في الأيام التي لم تجرِ كما أردت، لا بأس."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo je deník, ve kterém se ohlížíš za svým dnem, jako bys povídal s kamarádem. I ve dnech, které nevyšly podle plánu, je to v pořádku."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo er en dagbog, hvor du ser tilbage på din dag, som om du snakkede med en ven. Også på dage, der ikke gik som planlagt, er det helt okay."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo ist ein Tagebuch, in dem du auf deinen Tag zurückblickst, als würdest du mit einem Freund plaudern. Auch an Tagen, die anders liefen als geplant, ist das in Ordnung."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Mochimo είναι ένα ημερολόγιο όπου ξαναθυμάσαι τη μέρα σου σαν να μιλάς με έναν φίλο. Ακόμα και τις μέρες που δεν πήγαν όπως ήθελες, είναι εντάξει."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo is a journal where you look back on your day as if chatting with a friend. Even on days that didn't go to plan, it's okay."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo is a journal where you look back on your day as if chatting with a friend. Even on days that didn't go to plan, that's alright."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo es un diario donde repasas tu día como si charlaras con un amigo. Aunque el día no haya salido como querías, está bien."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo on päiväkirja, jossa muistelet päivääsi kuin jutellen ystävän kanssa. Sekin on ihan okei, jos päivä ei mennyt suunnitellusti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo est un journal où vous revenez sur votre journée comme en discutant avec un ami. Même les jours où rien ne s'est passé comme prévu, ce n'est pas grave."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo adalah jurnal untuk mengingat kembali harimu seperti sedang mengobrol dengan teman. Hari yang tidak berjalan sesuai rencana pun tidak apa-apa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo è un diario in cui ripensi alla tua giornata come se chiacchierassi con un amico. Anche nei giorni andati diversamente dal previsto, va bene così."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimoは、友だちとおしゃべりするように一日をふり返る日記帳です。思いどおりにいかなかった日でも大丈夫。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo er en dagbok der du ser tilbake på dagen din som om du pratet med en venn. Også på dager som ikke gikk som planlagt, er det helt greit."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo is een dagboek waarin je op je dag terugkijkt alsof je met een vriend kletst. Ook op dagen die niet liepen zoals gepland, is dat oké."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo to dziennik, w którym wracasz do swojego dnia, jakbyś rozmawiał z przyjacielem. Nawet w dni, które nie poszły zgodnie z planem, wszystko jest w porządku."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo é um diário onde você relembra o seu dia como se conversasse com um amigo. Mesmo nos dias que não saíram como planejado, tudo bem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo — это дневник, в котором ты вспоминаешь свой день, будто болтаешь с другом. Даже если день пошёл не по плану — ничего страшного."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo är en dagbok där du ser tillbaka på din dag som om du pratade med en vän. Även dagar som inte gick som tänkt är det helt okej."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo คือสมุดบันทึกที่ให้คุณทบทวนวันของตัวเองเหมือนได้คุยกับเพื่อน แม้วันที่ไม่เป็นอย่างที่หวังก็ไม่เป็นไรนะ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo, gününe bir arkadaşınla sohbet eder gibi dönüp baktığın bir günlük. İstediğin gibi geçmeyen günler de sorun değil."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo là cuốn nhật ký giúp bạn nhìn lại một ngày như đang trò chuyện với bạn bè. Kể cả những ngày không như ý cũng không sao cả."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo 是一本像和朋友聊天一样回顾一天的日记。就算事情没按计划走，也没关系。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mochimo 是一本像和朋友聊天一樣回顧一天的日記。就算事情沒照計畫走，也沒關係。"
+          }
+        }
+      }
+    },
+    "친구가 먼저 물어봐요" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صديقك يسأل أولًا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamarád se ptá první"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din ven spørger først"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Freund fragt zuerst"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ο φίλος σου ρωτάει πρώτος"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your friend asks first"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your friend asks first"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu amigo pregunta primero"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ystävä kysyy ensin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre ami pose la question en premier"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temanmu yang bertanya duluan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È il tuo amico a chiedere per primo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "友だちから先に聞いてくれます"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vennen din spør først"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je vriendje vraagt het eerst"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przyjaciel pyta pierwszy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu amigo pergunta primeiro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друг спрашивает первым"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din vän frågar först"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เพื่อนจะถามก่อนเอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önce arkadaşın sorar"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn ấy sẽ hỏi trước"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朋友会先开口问你"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朋友會先開口問你"
+          }
+        }
+      }
+    },
+    "답을 고르거나 적으면 이 세 가지가 차곡차곡 남아요. 적기 힘든 날엔 말로 해도 돼요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر إجابة أو اكتب إجابتك، وستُحفظ هذه الأشياء الثلاثة شيئًا فشيئًا. وفي الأيام التي تصعب فيها الكتابة، يمكنك أن تقولها بصوتك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyber odpověď nebo napiš vlastní a tyhle tři věci se budou postupně ukládat. Ve dnech, kdy se špatně píše, to můžeš prostě říct nahlas."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg et svar eller skriv dit eget, så gemmes de tre ting lidt efter lidt. På dage, hvor det er svært at skrive, kan du bare sige det højt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle eine Antwort oder schreib selbst, und diese drei Dinge sammeln sich nach und nach. An Tagen, an denen Schreiben schwerfällt, kannst du es auch einfach sagen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διάλεξε μια απάντηση ή γράψε τη δική σου, και αυτά τα τρία φυλάγονται σιγά σιγά. Τις μέρες που δυσκολεύεσαι να γράψεις, μπορείς απλώς να το πεις φωναχτά."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick an answer or type your own, and these three are kept, one by one. On days when writing is hard, you can just say it out loud."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick an answer or type your own, and these three are kept, one by one. On days when writing is hard, you can just say it out loud."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una respuesta o escribe la tuya, y estas tres cosas se van guardando poco a poco. Los días que cueste escribir, también puedes decirlo en voz alta."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse vastaus tai kirjoita oma, niin nämä kolme asiaa tallentuvat vähitellen. Kun kirjoittaminen tuntuu raskaalta, voit myös vain sanoa sen ääneen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez une réponse ou écrivez la vôtre, et ces trois choses se gardent peu à peu. Les jours où écrire est difficile, vous pouvez simplement le dire à voix haute."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih jawaban atau tulis sendiri, dan tiga hal ini akan tersimpan sedikit demi sedikit. Di hari yang berat untuk menulis, kamu cukup mengucapkannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli una risposta o scrivi la tua, e queste tre cose si conservano un po' alla volta. Nei giorni in cui scrivere è faticoso, puoi anche dirlo a voce."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "答えを選ぶか書きこむと、この三つが少しずつたまっていきます。書くのがつらい日は、声で話してもいいんです。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg et svar eller skriv ditt eget, så tas disse tre tingene vare på litt etter litt. På dager det er tungt å skrive, kan du bare si det høyt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies een antwoord of typ je eigen, en deze drie dingen worden stukje bij beetje bewaard. Op dagen dat schrijven zwaar is, mag je het ook gewoon hardop zeggen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz odpowiedź albo wpisz własną, a te trzy rzeczy będą się po trochu zapisywać. W dni, gdy pisanie przychodzi z trudem, możesz po prostu powiedzieć to na głos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma resposta ou escreva a sua, e essas três coisas vão ficando guardadas aos poucos. Nos dias em que escrever for difícil, você pode só falar em voz alta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбери ответ или напиши свой — и эти три вещи будут понемногу сохраняться. Если писать тяжело, можно просто сказать вслух."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj ett svar eller skriv ditt eget, så sparas de här tre sakerna lite i taget. Dagar då det är tungt att skriva kan du bara säga det högt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เลือกคำตอบหรือพิมพ์เอง แล้วสามอย่างนี้จะค่อย ๆ ถูกเก็บไว้ วันที่เขียนไม่ไหว จะพูดออกมาแทนก็ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir cevap seç ya da kendin yaz; bu üç şey azar azar saklanır. Yazmanın zor geldiği günlerde sesli söylemen de yeter."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn một câu trả lời hoặc tự viết, ba điều này sẽ được giữ lại từng chút một. Những ngày khó viết, bạn cứ nói ra cũng được."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选一个回答或自己写下来，这三样就会一点点留下来。写不动的日子，用说的也可以。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選一個回答或自己寫下來，這三樣就會一點一點留下來。寫不動的日子，用說的也可以。"
+          }
+        }
+      }
+    },
+    "향하는 곳 하나만 정해 볼까요?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل نختار وجهة واحدة نتجه إليها؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybereme si jeden směr, kam chceš jít?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skal vi vælge én retning at gå i?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wollen wir ein Ziel festlegen, auf das du zusteuerst?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να διαλέξουμε έναν προορισμό;"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shall we pick one place to head for?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shall we pick one place to head for?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Elegimos un rumbo hacia el que ir?"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitaanko yksi suunta, jota kohti mennä?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et si l'on choisissait un cap ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimana kalau kita pilih satu tujuan?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegliamo una direzione verso cui andare?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目指すところをひとつ決めてみませんか？"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skal vi velge én retning å gå mot?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zullen we één richting kiezen om naartoe te gaan?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Może wybierzemy jeden kierunek?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que tal escolher um rumo para seguir?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберем, куда ты хочешь двигаться?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ska vi välja en riktning att gå mot?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลองเลือกจุดหมายสักหนึ่งอย่างไหม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gitmek istediğin bir yön seçelim mi?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mình chọn một hướng để đi nhé?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先定一个想去的方向吧？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先定一個想去的方向吧？"
+          }
+        }
+      }
+    },
+    "목표를 정해 두면 해낸 날도 막힌 날도 친구가 함께 지켜봐요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حين تضع هدفًا، يرافقك صديقك في الأيام التي تنجح فيها وفي الأيام التي تتعثر فيها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když si stanovíš cíl, kamarád bude s tebou ve dnech, kdy se to podaří, i ve dnech, kdy se zasekneš."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sæt et mål, så følger din ven med både på de dage, du når det, og på de dage, du sidder fast."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit einem Ziel begleitet dich dein Freund an Tagen, an denen es klappt, und an Tagen, an denen du feststeckst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Όταν ορίσεις έναν στόχο, ο φίλος σου είναι δίπλα σου και τις μέρες που τα καταφέρνεις και τις μέρες που κολλάς."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a goal, and your friend will be there with you on the days you make it and the days you get stuck."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a goal, and your friend will be there with you on the days you make it and the days you get stuck."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si fijas una meta, tu amigo te acompaña tanto los días que lo logras como los días que te atascas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun asetat tavoitteen, ystäväsi on mukana niin onnistumisen päivinä kuin jumittumisen päivinäkin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixez un objectif, et votre ami vous accompagne les jours où vous y arrivez comme ceux où vous bloquez."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetapkan tujuan, dan temanmu akan menemanimu di hari kamu berhasil maupun di hari kamu tersendat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con un obiettivo, il tuo amico ti accompagna nei giorni in cui ce la fai e in quelli in cui ti blocchi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標を決めておくと、できた日もつまずいた日も、友だちがいっしょに見守ります。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sett deg et mål, så er vennen din med deg både på dagene du får det til og dagene du står fast."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel een doel, en je vriendje kijkt met je mee op de dagen dat het lukt en de dagen dat je vastloopt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy wyznaczysz cel, przyjaciel będzie przy tobie zarówno w dni, gdy się udaje, jak i w dni, gdy utkniesz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com uma meta definida, seu amigo acompanha você nos dias em que dá certo e nos dias em que você trava."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставь цель — и друг будет рядом и в дни, когда всё получилось, и в дни, когда ты застрял."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sätt ett mål, så finns din vän med både de dagar du lyckas och de dagar du kör fast."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อตั้งเป้าหมายไว้ เพื่อนจะอยู่ข้าง ๆ ทั้งวันที่ทำได้และวันที่ติดขัด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir hedef koyarsan arkadaşın, başardığın günlerde de takıldığın günlerde de yanında olur."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi đặt mục tiêu, bạn ấy sẽ cùng bạn dõi theo cả những ngày làm được lẫn những ngày bị vướng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定好目标后，无论做到的日子还是卡住的日子，朋友都会陪你一起看着。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定好目標後，不論做到的日子還是卡住的日子，朋友都會陪你一起看著。"
+          }
+        }
+      }
+    },
+    "건너뛰기" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تخطٍّ"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přeskočit"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spring over"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überspringen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Παράλειψη"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitir"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lewati"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキップ"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hopp over"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overslaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomiń"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pular"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропустить"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoppa över"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้าม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atla"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ qua"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳过"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "略過"
+          }
+        }
+      }
+    },
+    "나중에" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاحقًا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Později"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senere"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Später"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αργότερα"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más tarde"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Myöhemmin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nanti"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più tardi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senere"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Później"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais tarde"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позже"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senare"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไว้ทีหลัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonra"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để sau"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以后再说"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "稍後再說"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

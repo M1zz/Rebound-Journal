@@ -48,6 +48,19 @@ extension View {
     }
 
     /// 화면을 통째로 덮는다. 맥에는 전체 화면 덮개가 없어 창 위 시트로 띄운다.
+    func coverScreen<Content: View>(
+        isPresented: Binding<Bool>,
+        onDismiss: (() -> Void)? = nil,
+        @ViewBuilder content: @escaping () -> Content
+    ) -> some View {
+        #if os(iOS)
+        fullScreenCover(isPresented: isPresented, onDismiss: onDismiss, content: content)
+        #else
+        sheet(isPresented: isPresented, onDismiss: onDismiss, content: content)
+        #endif
+    }
+
+    /// 화면을 통째로 덮는다. 맥에는 전체 화면 덮개가 없어 창 위 시트로 띄운다.
     func coverScreen<Item: Identifiable, Content: View>(
         item: Binding<Item?>,
         @ViewBuilder content: @escaping (Item) -> Content
