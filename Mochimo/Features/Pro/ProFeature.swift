@@ -16,6 +16,7 @@
 //     목표는 '지나온 길'에서 내려놓을 수 있어서, 무료로도 자리를 비울 수 있다)
 //   - 조약돌의 결을 바꾸려 할 때
 //   - 기록을 파일로 내보내려 할 때
+//   - 지나온 길에서 '한 달 돌아보기' 를 열려 할 때 (기록 하나하나는 무료로 본다. 파는 것은 모아 보는 눈이다)
 //
 //  상세한 근거는 `docs/BUSINESS.md`.
 //
@@ -28,6 +29,7 @@ enum ProFeature: String, CaseIterable, LeeoProFeature {
     case moreGoals = "goal"
     case pebbleSkin
     case export
+    case monthReview
 
     /// 무료로 품을 수 있는 목표 수. 게이트 정책의 단일 출처.
     static let freeGoalLimit = 3
@@ -37,6 +39,7 @@ enum ProFeature: String, CaseIterable, LeeoProFeature {
         case .moreGoals: String(localized: "목표를 원하는 만큼")
         case .pebbleSkin: String(localized: "친구 색 고르기")
         case .export: String(localized: "기록 내보내기")
+        case .monthReview: String(localized: "한 달 돌아보기")
         }
     }
 
@@ -45,6 +48,7 @@ enum ProFeature: String, CaseIterable, LeeoProFeature {
         case .moreGoals: String(localized: "해보려는 게 여럿이어도 괜찮아요. 개수 제한 없이 적어 둘 수 있어요.")
         case .pebbleSkin: String(localized: "친구의 몸 색 다섯 가지가 더 열려요.")
         case .export: String(localized: "지나온 기록을 글 파일로 꺼내 간직해요.")
+        case .monthReview: String(localized: "한 달 동안 기록한 날, 해낸 일, 가장 많이 붙든 목표를 한 장으로 봐요.")
         }
     }
 
@@ -53,6 +57,7 @@ enum ProFeature: String, CaseIterable, LeeoProFeature {
         case .moreGoals: "flag.2.crossed"
         case .pebbleSkin: "paintpalette"
         case .export: "square.and.arrow.up"
+        case .monthReview: "calendar"
         }
     }
 
@@ -60,6 +65,7 @@ enum ProFeature: String, CaseIterable, LeeoProFeature {
     static var benefits: [String] {
         [
             String(localized: "목표를 개수 제한 없이 적어 둬요"),
+            String(localized: "한 달을 한 장으로 돌아봐요"),
             String(localized: "친구의 색을 여섯 가지 중에서 골라요"),
             String(localized: "지나온 기록을 파일로 내보내요"),
             String(localized: "한 번 사서 계속 쓰거나, 구독으로 가볍게 시작해요")

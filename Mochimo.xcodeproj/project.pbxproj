@@ -20,6 +20,7 @@
 		148F814C5575C0FE8A6820CC /* PebbleSkin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9813DACAB5E98893A5F94005 /* PebbleSkin.swift */; };
 		19917646F34E9B4C8965EF04 /* PebbleTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30E82BDF4C608B7A0304FC0 /* PebbleTheme.swift */; };
 		19C90CE25F9813D9B2A30AFF /* PebbleMood.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F66578D4FD73232F8D9F4B1 /* PebbleMood.swift */; };
+		1A059689AA9126B509BB31DB /* MonthReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0548AAD7221BA780980A55 /* MonthReviewView.swift */; };
 		215B69C2C647BB26F1EEEA31 /* Phrasing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753BFD81E3954E97EE45C6A4 /* Phrasing.swift */; };
 		22CBAB9970D0BC7DD0391EC7 /* PebbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51F995B506A6AF31E454ED76 /* PebbleView.swift */; };
 		22F76D629E121E2FE4B45B3A /* EmotionVocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B48FFA161DD5D71A536AA1A /* EmotionVocabulary.swift */; };
@@ -211,6 +212,7 @@
 		E24EBD032E1D462A60C0EC5C /* EditRecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditRecordView.swift; sourceTree = "<group>"; };
 		E30E82BDF4C608B7A0304FC0 /* PebbleTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PebbleTheme.swift; sourceTree = "<group>"; };
 		E953D42F909752BBA4FA405C /* RecordExporter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecordExporter.swift; sourceTree = "<group>"; };
+		ED0548AAD7221BA780980A55 /* MonthReviewView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MonthReviewView.swift; sourceTree = "<group>"; };
 		F0160B0018EA8C1A55787787 /* OnboardingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		F092AC5E1A74F45E605955A9 /* MochimoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MochimoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F784A190DA8CA3ECBE8C758C /* MochimoWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MochimoWidgetBundle.swift; sourceTree = "<group>"; };
@@ -550,6 +552,7 @@
 				0573D9A38B692215DBBA001C /* RecordPhotos.swift */,
 				02E9DA94B94CF352275DBE84 /* LifeGoalView.swift */,
 				F0160B0018EA8C1A55787787 /* OnboardingView.swift */,
+				ED0548AAD7221BA780980A55 /* MonthReviewView.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -1024,6 +1027,7 @@
 				5CE5EFDF458014D296B92AD5 /* DreamImport.swift in Sources */,
 				B9F9F2963C637E279C4731D2 /* ObjCGuard.m in Sources */,
 				DFDE5B8078B281CBBA040629 /* OnboardingView.swift in Sources */,
+				1A059689AA9126B509BB31DB /* MonthReviewView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

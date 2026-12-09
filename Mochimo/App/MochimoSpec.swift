@@ -83,7 +83,7 @@ enum MochimoSpec: LeeoAppSpec {
             termsURL: termsURL,
             gate: LeeoGatePolicy(
                 freeLimits: [ProFeature.moreGoals.rawValue: ProFeature.freeGoalLimit],
-                proOnly: [ProFeature.pebbleSkin.rawValue, ProFeature.export.rawValue],
+                proOnly: [ProFeature.pebbleSkin.rawValue, ProFeature.export.rawValue, ProFeature.monthReview.rawValue],
                 warnWhenRemaining: 1
             ),
             // 위젯과 같은 앱 그룹. 오프라인에서도 마지막으로 확인한 권한으로 곧바로 연다.

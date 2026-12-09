@@ -14,6 +14,7 @@
 
 import SwiftUI
 import SwiftData
+import LeeoKit
 
 struct LookBackView: View {
 
@@ -32,6 +33,9 @@ struct LookBackView: View {
     @State private var expandedGoal: String?
     @State private var openLifeGoal: LifeGoalData?
     @State private var pendingTalk: String?
+    @EnvironmentObject private var store: LeeoStore
+    @State private var showsMonthReview = false
+    @State private var showsPaywall = false
 
     private static let visibleNotes = 4
 
@@ -45,6 +49,7 @@ struct LookBackView: View {
                 ScrollView {
                     VStack(spacing: 30) {
                         bridgeArea
+                        monthReviewCard
                         reachedLifeArea
                         goalsArea
                         Color.clear.frame(height: 24)
@@ -58,6 +63,41 @@ struct LookBackView: View {
         // 손잡이를 띄운다. 위쪽에 아무 표시가 없으면 시트가 아니라 그냥
         // 위가 잘린 화면으로 읽힌다.
         .presentationDragIndicator(.visible)
+        .sheet(isPresented: $showsMonthReview) { MonthReviewView().arabicLayout() }
+        .proPaywall(isPresented: $showsPaywall, feature: .monthReview)
+    }
+
+    // MARK: - 한 달 돌아보기 (프로)
+    //
+    // 무료로 쓰는 사람에게는 이 카드를 눌렀을 때만 결제 화면이 뜬다. 스스로 손을 뻗은 자리다.
+
+    private var monthReviewCard: some View {
+        Button {
+            TypingFeedback.shared.tap()
+            if store.allows(.monthReview) { showsMonthReview = true } else { showsPaywall = true }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "calendar")
+                    .foregroundStyle(PebbleTheme.key)
+                Text("한 달 돌아보기")
+                    .font(PebbleTheme.body(16))
+                    .foregroundStyle(PebbleTheme.ink)
+                Spacer(minLength: 8)
+                if !store.allows(.monthReview) {
+                    Image(systemName: "lock.fill")
+                        .font(.footnote)
+                        .foregroundStyle(PebbleTheme.inkFaint)
+                        .accessibilityLabel(Text("모찌모 프로"))
+                }
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(PebbleTheme.inkFaint)
+            }
+            .padding(16)
+            .background(PebbleTheme.surface)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     private var header: some View {
