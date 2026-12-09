@@ -23,6 +23,8 @@ struct GreetingView: View {
     /// 조약돌이 꺼낸 얘기 말고 내가 고를 수 있는 목표들. 누르면 그 얘기로 바로 대화가 열린다.
     var topics: [String] = []
     var onTopic: (String) -> Void = { _ in }
+    /// 새 얘기를 적는 자리. 목표가 하나뿐이어도 다른 얘기로 넘어갈 길이 있어야 한다.
+    var onNewTopic: (() -> Void)? = nil
     /// 글자가 늘어나는 동안 계속 불린다. 화면을 따라 내리는 데 쓴다.
     var onProgress: () -> Void = {}
 
@@ -81,8 +83,8 @@ struct GreetingView: View {
             ReplyOptions(choices: choices, onSelect: onSelect)
                 .padding(.top, 16)
         }
-        if !topics.isEmpty {
-            TopicStrip(topics: topics, onSelect: onTopic)
+        if !topics.isEmpty || onNewTopic != nil {
+            TopicStrip(topics: topics, onSelect: onTopic, onNew: onNewTopic)
                 .padding(.top, choices.isEmpty ? 16 : 8)
         }
     }
@@ -124,6 +126,7 @@ struct GreetingView: View {
 private struct TopicStrip: View {
     let topics: [String]
     var onSelect: (String) -> Void
+    var onNew: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -148,6 +151,22 @@ private struct TopicStrip: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityHint(Text("이 목표로 이야기해요"))
+                    }
+                    if let onNew {
+                        Button {
+                            TypingFeedback.shared.tap()
+                            onNew()
+                        } label: {
+                            Label(String(localized: "새 얘기"), systemImage: "plus")
+                                .font(PebbleTheme.body(15))
+                                .foregroundStyle(PebbleTheme.key)
+                                .lineLimit(1)
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 10)
+                                .overlay(Capsule().strokeBorder(PebbleTheme.key.opacity(0.5), lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint(Text("새 목표를 적어요"))
                     }
                 }
             }

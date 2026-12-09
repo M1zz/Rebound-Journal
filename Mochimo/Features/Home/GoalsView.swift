@@ -134,27 +134,7 @@ struct GoalsView: View {
         .alert(String(localized: "같은 이름의 목표가 이미 있어요"), isPresented: $renameConflict) {
             Button(String(localized: "확인"), role: .cancel) { }
         }
-        .confirmationDialog(
-            Phrasing.say("이 목표를 내려놓을까요?", "이 목표를 내려놓을까?"),
-            isPresented: Binding(
-                get: { pendingRelease != nil },
-                set: { if !$0 { pendingRelease = nil } }
-            ),
-            titleVisibility: .visible,
-            presenting: pendingRelease
-        ) { goal in
-            Button(String(localized: "내려놓기"), role: .destructive) {
-                // 확인창이 떠 있는 사이 이미 지워진 목표면 다시 건드리지 않는다.
-                if !goal.isGone { modelContext.delete(goal) }
-                pendingRelease = nil
-            }
-            Button(String(localized: "취소"), role: .cancel) { }
-        } message: { _ in
-            Text(Phrasing.say(
-                "남긴 기록은 그대로 둬요. 목록에서만 빠져요.",
-                "남긴 기록은 그대로 둘게. 목록에서만 빠져."
-            ))
-        }
+        .releaseGoalDialog($pendingRelease)
     }
 
     // MARK: - 머리
@@ -477,5 +457,53 @@ struct GoalsView: View {
         }
         // 목표와 지난 기록의 이름이 반만 바뀐 채 꺼지면 기록이 목표와 끊긴다. 한 번에 내린다.
         modelContext.saveNow()
+    }
+}
+
+// MARK: - 내려놓기
+
+extension View {
+    /// 목표를 내려놓을지 묻는 확인창. '내 목표'와 홈 인사가 같은 말로 묻는다.
+    ///
+    /// 남긴 기록은 지우지 않는다. 목록에서만 빠지고, 조약돌이 더는 그 얘기를 꺼내지 않는다.
+    func releaseGoalDialog(
+        _ goal: Binding<SubGoalData?>,
+        onReleased: @escaping () -> Void = {}
+    ) -> some View {
+        modifier(ReleaseGoalDialog(goal: goal, onReleased: onReleased))
+    }
+}
+
+private struct ReleaseGoalDialog: ViewModifier {
+    @Binding var goal: SubGoalData?
+    var onReleased: () -> Void
+    @Environment(\.modelContext) private var modelContext
+
+    func body(content: Content) -> some View {
+        content.confirmationDialog(
+            Phrasing.say("이 목표를 내려놓을까요?", "이 목표를 내려놓을까?"),
+            isPresented: Binding(
+                get: { goal != nil },
+                set: { if !$0 { goal = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: goal
+        ) { target in
+            Button(String(localized: "내려놓기"), role: .destructive) {
+                // 확인창이 떠 있는 사이 이미 지워진 목표면 다시 건드리지 않는다.
+                if !target.isGone {
+                    modelContext.delete(target)
+                    modelContext.saveNow()
+                }
+                goal = nil
+                onReleased()
+            }
+            Button(String(localized: "취소"), role: .cancel) { }
+        } message: { _ in
+            Text(Phrasing.say(
+                "남긴 기록은 그대로 둬요. 목록에서만 빠져요.",
+                "남긴 기록은 그대로 둘게. 목록에서만 빠져."
+            ))
+        }
     }
 }

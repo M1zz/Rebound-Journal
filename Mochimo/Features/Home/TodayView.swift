@@ -66,6 +66,9 @@ struct TodayView: View {
     /// 정하는 것이고, 관찰은 여전히 조약돌이 먼저 한다 (§5-A).
     @State private var selectedGoal: String?
 
+    /// "이건 그만 물어봐요"를 누른 목표. 확인을 받으면 목록에서 뺀다.
+    @State private var releasing: SubGoalData?
+
     /// 조약돌이 지금까지 건넨 말들. 답하면 뒤에 이어 붙는다.
     @State private var greeting: [GreetingLine] = []
     /// 이미 찍어서 보여준 인사말. 설정을 다녀와도 다시 타이핑하지 않는다.
@@ -187,6 +190,12 @@ struct TodayView: View {
             .inlineNavigationTitle()
             .toolbar { toolbarItems }
             .navigationBarBackground(PebbleTheme.canvas)
+        }
+        // 조약돌이 꺼낸 얘기를 그만 듣고 싶을 때. 처음에 아무렇게나 적은 목표에
+        // 매일 붙잡히지 않게 한다. 지우고 나면 조약돌이 다른 얘기를 고른다.
+        .releaseGoalDialog($releasing) {
+            selectedGoal = nil
+            resetGreeting()
         }
         .sheet(isPresented: $isAddingGoal, onDismiss: resetGreeting) {
             AddGoalView()
@@ -399,6 +408,7 @@ struct TodayView: View {
                         onSelect: handle(choice:),
                         topics: otherTopics,
                         onTopic: choose(goal:),
+                        onNewTopic: isFirstMeeting || followUp != nil ? nil : { isAddingGoal = true },
                         // 글자가 늘어나는 동안에도 따라 내려간다. 새 말이 시작할 때만
                         // 맞추면 긴 말풍선이 자라면서 화면 아래로 빠져나간다.
                         onProgress: { scrollToLatest(proxy, animated: false) },
@@ -480,7 +490,12 @@ struct TodayView: View {
             return [ReplyChoice(id: "start", label: Phrasing.say("적어볼게요", "적어볼게"), isPrimary: true)]
         }
         if let invitation = observation.invitation {
-            return [ReplyChoice(id: "talk", label: invitation, isPrimary: true)]
+            var replies = [ReplyChoice(id: "talk", label: invitation, isPrimary: true)]
+            // 아직 못 한 얘기에만 둔다. 해낸 날에 "그만 물어봐요"는 어울리지 않는다.
+            if case .reached = observation.kind {} else if observation.goal != nil {
+                replies.append(ReplyChoice(id: "release", label: Phrasing.say("이건 그만 물어봐요", "이건 그만 물어봐")))
+            }
+            return replies
         }
         if case .noGoalYet = observation.kind {
             return [ReplyChoice(id: "addGoal", label: String(localized: "목표 하나 적어두기"), isPrimary: true)]
@@ -570,6 +585,8 @@ struct TodayView: View {
         case "postponed": handle(answer: .postponed, label: choice.label)
         case "later": handle(answer: .later)
         case "start", "addGoal": isAddingGoal = true
+        case "release":
+            releasing = goals.first { $0.goalText == observation.goal }
         default: startConversation(observation, answered: choice.label)
         }
     }
