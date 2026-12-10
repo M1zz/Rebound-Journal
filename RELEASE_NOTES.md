@@ -4,6 +4,158 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.50.3
+
+### App Store (en, en)
+
+Pro: look back on your month in one page
+See what's new right after each update
+Smoother and more reliable overall
+
+### 앱스토어 (한국어)
+
+Pro에서 한 달 동안 남긴 기록을 한 장으로 돌아봐요
+업데이트하면 새로 좋아진 점을 바로 보여 드려요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (en-GB)
+
+Pro: look back on your month in one page
+See what's new right after each update
+Smoother and more reliable overall
+
+### App Store (zh-Hans, zh-Hans)
+
+Pro 可以用一页回顾整个月的记录
+每次更新后，立即看到新的改进
+整体更稳定、更流畅
+
+### App Store (zh-Hant, zh-Hant)
+
+Pro 可以用一頁回顧整個月的紀錄
+每次更新後，立刻看到新的改進
+整體更穩定、更流暢
+
+### App Store (ja, ja)
+
+Proでひと月の記録を1枚で振り返れます
+アップデート後に新しくなった点をすぐ確認できます
+全体の安定性と動きを改善しました
+
+### App Store (Russian, ru)
+
+В Pro весь месяц на одной странице
+После обновления сразу видно, что нового
+Приложение стало стабильнее и плавнее
+
+### App Store (Spanish, es)
+
+Con Pro, repasa tu mes en una página
+Descubre las novedades justo al actualizar
+Más estable y fluida en general
+
+### App Store (German, de)
+
+Mit Pro: dein Monat auf einer Seite
+Neuerungen siehst du direkt nach dem Update
+Insgesamt stabiler und flüssiger
+
+### App Store (French, fr)
+
+Avec Pro, revoyez votre mois en une page
+Découvrez les nouveautés dès la mise à jour
+Plus stable et plus fluide
+
+### App Store (Italian, it)
+
+Con Pro rivedi il tuo mese in una pagina
+Scopri le novità subito dopo l'aggiornamento
+Più stabile e fluida in generale
+
+### App Store (pt-BR, pt-BR)
+
+No Pro, reveja seu mês em uma página
+Veja as novidades logo depois de atualizar
+Mais estável e fluido no geral
+
+### App Store (Thai, th)
+
+Pro ย้อนดูทั้งเดือนได้ในหน้าเดียว
+ดูสิ่งใหม่ได้ทันทีหลังอัปเดต
+ทำงานเสถียรและลื่นไหลขึ้น
+
+### App Store (Vietnamese, vi)
+
+Bản Pro xem lại cả tháng trong một trang
+Xem ngay điểm mới sau mỗi lần cập nhật
+Ổn định và mượt mà hơn
+
+### App Store (Czech, cs)
+
+S Pro uvidíte celý měsíc na jedné stránce
+Novinky uvidíte hned po aktualizaci
+Celkově stabilnější a plynulejší
+
+### App Store (Danish, da)
+
+Med Pro ser du hele måneden på én side
+Se nyhederne lige efter opdateringen
+Generelt mere stabil og smidig
+
+### App Store (Greek, el)
+
+Με το Pro, ο μήνας σας σε μία σελίδα
+Δείτε τι νέο υπάρχει μόλις ενημερώσετε
+Πιο σταθερή και ομαλή λειτουργία
+
+### App Store (Finnish, fi)
+
+Prolla koko kuukausi yhdellä sivulla
+Näet uudistukset heti päivityksen jälkeen
+Vakaampi ja sujuvampi kokonaisuus
+
+### App Store (Indonesian, id)
+
+Dengan Pro, tinjau sebulan dalam satu halaman
+Lihat yang baru langsung setelah memperbarui
+Lebih stabil dan lancar
+
+### App Store (Norwegian, nb)
+
+Med Pro ser du hele måneden på én side
+Se nyhetene rett etter oppdateringen
+Mer stabil og jevnere i bruk
+
+### App Store (Dutch, nl)
+
+Met Pro je maand terugzien op één pagina
+Zie direct na de update wat er nieuw is
+Stabieler en soepeler in gebruik
+
+### App Store (Polish, pl)
+
+W Pro cały miesiąc na jednej stronie
+Nowości zobaczysz zaraz po aktualizacji
+Stabilniejsze i płynniejsze działanie
+
+### App Store (Swedish, sv)
+
+Med Pro ser du hela månaden på en sida
+Se nyheterna direkt efter uppdateringen
+Stabilare och smidigare överlag
+
+### App Store (Turkish, tr)
+
+Pro ile tüm ayınıza tek sayfada bakın
+Güncellemeden hemen sonra yenilikleri görün
+Daha kararlı ve akıcı çalışma
+
+### App Store (Arabic, ar)
+
+مع Pro راجع شهرك في صفحة واحدة
+اطّلع على الجديد فور التحديث
+أداء أكثر استقرارًا وسلاسة
+
 ## 2026.50.2
 
 ### App Store (English)
