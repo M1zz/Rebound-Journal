@@ -74,6 +74,9 @@ enum UsageReporting {
 
     /// 대화를 끝냈을 때. 하루에 여러 번 끝내도 한 건만 — 허브는 "대화한 날"을 센다.
     static func logConversationFinished() {
+        // 핵심 행동 — 허브 '새로 온 사람이 남나' 가 첫날 핵심 기능까지 간 사람을 센다.
+        // `OptOutAwareAnalytics` 를 지나므로 통계를 끈 사람의 것은 나가지 않는다. 하루 한 번만 나간다.
+        LeeoAnalyticsCenter.track(.coreAction("conversation"))
         guard firstTimeToday(Event.conversationFinished.rawValue) else { return }
         log(.conversationFinished)
     }
@@ -90,6 +93,8 @@ enum UsageReporting {
     /// 슛 기록 1건을 결과에 맞는 이벤트로 남긴다.
     /// - Parameter resolvedRebound: 이 기록이 과거 리바운드를 극복한 성공이면 true.
     static func logShot(isGoalIn: Bool, resolvedRebound: Bool) {
+        // 핵심 행동 — 골인이든 리바운드든 하루를 남겼다(위젯 · 단축어 · 메뉴바에서도 여기로 온다).
+        LeeoAnalyticsCenter.track(.coreAction("record"))
         log(isGoalIn ? .goalIn : .rebound)
         if isGoalIn && resolvedRebound { log(.reboundResolved) }
     }
