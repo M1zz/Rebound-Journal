@@ -47,6 +47,7 @@
 		58FAF68F2D01F2C4008BE152 /* PasscodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FAF68E2D01F2C4008BE152 /* PasscodeView.swift */; };
 		5CE5EFDF458014D296B92AD5 /* DreamImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73FEC27AE3011B2636BACED0 /* DreamImport.swift */; };
 		5D6D3BFF2451BEC886B3D1DA /* DataEraser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFDCB78F6E3C142BD77F217C /* DataEraser.swift */; };
+		5FBB2A859737F0C5A7DFA50B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 79E3F847C21B4D3802B672F7 /* Foundation.framework */; };
 		6372DC4E5B64BEE1372916C3 /* MenuBarPebble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FAF2D176CDF548606D577AB /* MenuBarPebble.swift */; };
 		63887F65C27E9D8200CB1C13 /* MoodDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75756BFB99B04A753A30E8E5 /* MoodDrawing.swift */; };
 		64397E240888B4336D374D10 /* RecordExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E953D42F909752BBA4FA405C /* RecordExporter.swift */; };
@@ -97,6 +98,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		3A63987D8F8E3E178A0F9EE3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 586F22802A33861C004C7410 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 586F22872A33861C004C7410;
+			remoteInfo = Mochimo;
+		};
 		D0A40687FBE1CF17B21E0467 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 586F22802A33861C004C7410 /* Project object */;
@@ -174,6 +182,7 @@
 		73FEC27AE3011B2636BACED0 /* DreamImport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DreamImport.swift; sourceTree = "<group>"; };
 		753BFD81E3954E97EE45C6A4 /* Phrasing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phrasing.swift; sourceTree = "<group>"; };
 		75756BFB99B04A753A30E8E5 /* MoodDrawing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoodDrawing.swift; sourceTree = "<group>"; };
+		79E3F847C21B4D3802B672F7 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		7FAF2D176CDF548606D577AB /* MenuBarPebble.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MenuBarPebble.swift; sourceTree = "<group>"; };
 		893BF4C6F27562525995B8B3 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		9418938AB0314EEBFF7285DB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -215,6 +224,7 @@
 		ED0548AAD7221BA780980A55 /* MonthReviewView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MonthReviewView.swift; sourceTree = "<group>"; };
 		F0160B0018EA8C1A55787787 /* OnboardingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		F092AC5E1A74F45E605955A9 /* MochimoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MochimoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F60612563310B2307BD935CE /* MochimoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MochimoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F784A190DA8CA3ECBE8C758C /* MochimoWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MochimoWidgetBundle.swift; sourceTree = "<group>"; };
 		FA9637483D25A567BB2C364E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		FFDCB78F6E3C142BD77F217C /* DataEraser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DataEraser.swift; sourceTree = "<group>"; };
@@ -228,6 +238,13 @@
 			path = MochimoTests;
 			sourceTree = "<group>";
 		};
+		CA43CC8D6B00DD1C9F9A96E2 /* MochimoUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = MochimoUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -236,6 +253,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				76CCE816D1E2A31C5D918B96 /* LeeoKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A7C453F9B08F1CFC156B11BB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5FBB2A859737F0C5A7DFA50B /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -289,6 +314,14 @@
 			children = (
 			);
 			path = Home;
+			sourceTree = "<group>";
+		};
+		239932F59BEC28614CAFFCB4 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				79E3F847C21B4D3802B672F7 /* Foundation.framework */,
+			);
+			name = iOS;
 			sourceTree = "<group>";
 		};
 		24B10987BE8A939853EC5FBD /* Conversation */ = {
@@ -364,6 +397,8 @@
 				586F22892A33861C004C7410 /* Products */,
 				4EBBC6701BA7D5FFC1BF0563 /* AppShortcuts.xcstrings */,
 				0F21B521289704296AA7DDED /* MochimoTests */,
+				D3639BC33A6C694B91776E68 /* Frameworks */,
+				CA43CC8D6B00DD1C9F9A96E2 /* MochimoUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -373,6 +408,7 @@
 				008D539F940765D19E5B644C /* MochimoWidget.appex */,
 				586F22882A33861C004C7410 /* Mochimo.app */,
 				F092AC5E1A74F45E605955A9 /* MochimoTests.xctest */,
+				F60612563310B2307BD935CE /* MochimoUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -756,6 +792,14 @@
 			path = MochimoWidget;
 			sourceTree = "<group>";
 		};
+		D3639BC33A6C694B91776E68 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				239932F59BEC28614CAFFCB4 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		D94A8AA9A7E2EDD3AD4B7FE1 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -849,6 +893,27 @@
 			productReference = 008D539F940765D19E5B644C /* MochimoWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		8AFD39DFB7799CEC0A76A180 /* MochimoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B9A91146BEE5EE1DA754A786 /* Build configuration list for PBXNativeTarget "MochimoUITests" */;
+			buildPhases = (
+				734573FBFB8B530F0F9DA749 /* Sources */,
+				A7C453F9B08F1CFC156B11BB /* Frameworks */,
+				1CCE07EE8D39A677F5C41A3F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B646607FF0A3BE3E68B7F65B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CA43CC8D6B00DD1C9F9A96E2 /* MochimoUITests */,
+			);
+			name = MochimoUITests;
+			productName = MochimoUITests;
+			productReference = F60612563310B2307BD935CE /* MochimoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -910,6 +975,7 @@
 				586F22872A33861C004C7410 /* Mochimo */,
 				6197BA0BEE272FF88DD1207C /* MochimoWidget */,
 				2D0515F72F3CDA8A93ABBAD1 /* MochimoTests */,
+				8AFD39DFB7799CEC0A76A180 /* MochimoUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -922,6 +988,13 @@
 				0559C0745C9C5ED50352CC9B /* Localizable.xcstrings in Resources */,
 				F7558BD1606AB36D5F5F8F82 /* InfoPlist.xcstrings in Resources */,
 				40C227D7194BAA0674C3F173 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1CCE07EE8D39A677F5C41A3F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1031,6 +1104,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		734573FBFB8B530F0F9DA749 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A11D78B82E961502C7054877 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1053,6 +1133,12 @@
 			name = Mochimo;
 			target = 586F22872A33861C004C7410 /* Mochimo */;
 			targetProxy = D0A40687FBE1CF17B21E0467 /* PBXContainerItemProxy */;
+		};
+		B646607FF0A3BE3E68B7F65B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Mochimo;
+			target = 586F22872A33861C004C7410 /* Mochimo */;
+			targetProxy = 3A63987D8F8E3E178A0F9EE3 /* PBXContainerItemProxy */;
 		};
 		F7B674EB54D2867F9D4771C8 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1090,6 +1176,24 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		457CD89B6343D9E5E24A360F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.ReboundJournal.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Mochimo;
+			};
+			name = Debug;
 		};
 		51B53D6B0709BDDBAA01ECC1 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -1328,6 +1432,25 @@
 			};
 			name = Release;
 		};
+		9250CCE832D1B9FC304BE9C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.ReboundJournal.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Mochimo;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		B7431639F0DDD1C5BD879B1E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1402,6 +1525,15 @@
 			buildConfigurations = (
 				51B53D6B0709BDDBAA01ECC1 /* Debug */,
 				1F7C2E9C0FEBC52D681645F5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B9A91146BEE5EE1DA754A786 /* Build configuration list for PBXNativeTarget "MochimoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9250CCE832D1B9FC304BE9C9 /* Release */,
+				457CD89B6343D9E5E24A360F /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
