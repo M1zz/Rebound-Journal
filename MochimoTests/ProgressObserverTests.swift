@@ -140,6 +140,27 @@ final class ProgressObserverTests: XCTestCase {
         XCTAssertTrue(ProgressObserver.unresolved(journals: [a, b], now: now) === b)
     }
 
+    // MARK: - 내려놓은 목표
+
+    func testReleasedGoalIsNotCelebratedOrAskedAgain() {
+        // '산책'을 오늘 해내고 내려놓은 뒤 '독서'를 적었다. 홈은 '산책'을 꺼내면 안 된다.
+        let j = [journal("산책", daysAgo: 0, reached: true)]
+        XCTAssertEqual(ProgressObserver.primaryObservation(goals: goals("독서"), journals: j, now: now).kind,
+                       .neverAttempted(goal: "독서"))
+        let stuck = journal("산책", daysAgo: 2, reached: false)
+        XCTAssertNil(ProgressObserver.unresolved(journals: [stuck], goals: goals("독서"), now: now))
+        XCTAssertTrue(ProgressObserver.unresolved(journals: [stuck], goals: goals("산책"), now: now) === stuck)
+    }
+
+    // MARK: - 옛 기록 옮기기
+
+    func testDeletedLegacyRecordIsNotImportedAgain() {
+        // 처음: 아무것도 옮기지 않았으면 다 옮긴다.
+        XCTAssertEqual(DataManager.legacyIDsToImport(["a", "b"], alreadyImported: []), ["a", "b"])
+        // 'a' 를 사용자가 지웠다. 'b' 가 남아 있으니 예전에 옮긴 것이다 — 'a' 를 되살리지 않는다.
+        XCTAssertEqual(DataManager.legacyIDsToImport(["a", "b"], alreadyImported: ["b", "new"]), [])
+    }
+
     // MARK: - 지난 기록
 
     func testLastNoteNeedsSomethingWritten() {

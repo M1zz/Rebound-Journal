@@ -158,8 +158,9 @@ struct AddGoalView: View {
     private var fullNotice: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text(Phrasing.say(
-                "'지나온 길'에서 목표 하나를 내려놓으면 새로 적을 수 있어요.",
-                "'지나온 길'에서 목표 하나를 내려놓으면 새로 적을 수 있어."
+                // 내려놓기는 '내 목표'에만 있다 (→ GoalsView). 지나온 길은 돌아보는 곳이라 두지 않는다.
+                "'내 목표'에서 목표 하나를 내려놓으면 새로 적을 수 있어요.",
+                "'내 목표'에서 목표 하나를 내려놓으면 새로 적을 수 있어."
             ))
             .font(PebbleTheme.body(15))
             .foregroundStyle(PebbleTheme.inkSoft)

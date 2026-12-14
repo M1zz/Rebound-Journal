@@ -89,6 +89,8 @@ struct AllRecordsView: View {
         guard !record.isGone else { return }
         RecordPhotoCleanup.deletePhotos(of: record.id, in: modelContext)
         modelContext.delete(record)
+        // 지운 것도 바로 내린다. 자동 저장에 맡기면 그 사이 앱이 꺼질 때 지운 기록이 다시 살아난다.
+        modelContext.saveNow()
     }
 
     private var header: some View {

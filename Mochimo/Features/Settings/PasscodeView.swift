@@ -23,7 +23,16 @@ struct PasscodeView: View {
         ZStack {
             Color.black.opacity(0.5).ignoresSafeArea()
             PasscodeView
-        }.background(BackgroundBlurView().ignoresSafeArea())
+        }
+        // 정하다 마음이 바뀌면 그냥 나간다. 잠금 화면에는 두지 않는다 — 거기서 나가면 잠금이 아니다.
+        .overlay(alignment: .topTrailing) {
+            if setupMode {
+                Button(String(localized: "취소")) { presentation.wrappedValue.dismiss() }
+                    .foregroundColor(Color("Default"))
+                    .padding()
+            }
+        }
+        .background(BackgroundBlurView().ignoresSafeArea())
     }
     
     /// Passcode view

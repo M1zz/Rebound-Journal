@@ -17,11 +17,11 @@ import CoreData
 import SwiftData
 import UserNotifications
 
-/// 앱 전체를 덮는 화면. 지금은 비밀번호 화면만 이렇게 띄운다.
+/// 앱 전체를 덮는 화면. 지금은 잠금(비밀번호 입력) 화면만 이렇게 띄운다.
 ///
 /// 저장하지 않는 값이라 케이스를 줄여도 기존 사용자에게 영향이 없다.
 enum FullScreenMode: Int, Identifiable {
-    case passcodeView, setupPasscodeView
+    case passcodeView
     var id: Int { rawValue }
 }
 
@@ -127,12 +127,22 @@ extension DataManager {
             && container.managedObjectModel.entitiesByName["JournalEntry"] != nil
     }
 
-    /// SwiftData에 아직 없는 CoreData 기록을 옮겨 온다.
+    /// 옛 기록을 한 번 다 옮겼는지. 옮긴 뒤로는 옛 저장소를 다시 보지 않는다.
+    static let legacyImportDoneKey = "legacyCoreDataImported"
+
+    /// CoreData 기록을 SwiftData 로 옮긴다. 한 번만.
     ///
-    /// 앱을 열 때마다 불린다. id로 이미 옮긴 것을 걸러내므로 여러 번 불러도 겹치지 않는다.
+    /// 앱을 열 때마다 불리지만, 다 옮기고 나면 다시 보지 않는다. 예전에는 "SwiftData 에 없는 id"를
+    /// 매번 다시 옮겼는데, 그러면 사용자가 지운 옛 기록도 SwiftData 에 없으니 다음에 켤 때 되살아났다.
     func migrateCoreDataToSwiftData(nsContext: NSManagedObjectContext, modelContext: ModelContext) {
-        let pending = coreDataEntriesNotYetMigrated(context: nsContext, modelContext: modelContext)
-        guard !pending.isEmpty else { return }
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: Self.legacyImportDoneKey) else { return }
+        // 옛 저장소를 읽지 못했으면 다음에 다시 해 본다.
+        guard let pending = coreDataEntriesNotYetMigrated(context: nsContext, modelContext: modelContext) else { return }
+        guard !pending.isEmpty else {
+            defaults.set(true, forKey: Self.legacyImportDoneKey)
+            return
+        }
 
         for item in pending {
             modelContext.insert(JournalData(
@@ -152,26 +162,35 @@ extension DataManager {
         }
         do {
             try modelContext.save()
+            defaults.set(true, forKey: Self.legacyImportDoneKey)
             debugPrint("CoreData 기록 \(pending.count)개를 옮김")
         } catch {
             debugPrint("CoreData 기록을 옮기다 저장 실패: \(error)")
         }
     }
 
-    private func coreDataEntriesNotYetMigrated(context: NSManagedObjectContext, modelContext: ModelContext) -> [JournalEntry] {
+    /// 옮길 옛 기록. 옛 저장소를 읽지 못하면 nil.
+    private func coreDataEntriesNotYetMigrated(context: NSManagedObjectContext, modelContext: ModelContext) -> [JournalEntry]? {
         // 옛 저장소를 열지 못했으면(위 `loadPersistentStores` 실패) 옮길 것이 없다. 모델에 엔티티가
         // 없는 채로 fetch 를 돌리면 Swift 오류가 아니라 NSException 이 나와 앱이 켜지다 죽는다.
-        guard Self.canReadLegacyEntries(in: container) else { return [] }
+        guard Self.canReadLegacyEntries(in: container) else { return nil }
         do {
             let migrated = Set(try modelContext.fetch(FetchDescriptor<JournalData>()).compactMap(\.id))
             let entries = try context.fetch(NSFetchRequest<JournalEntry>(entityName: "JournalEntry"))
-            return entries.filter { entry in
-                guard let id = entry.id else { return false }
-                return !migrated.contains(id)
-            }
+            let ids = Self.legacyIDsToImport(entries.compactMap(\.id), alreadyImported: migrated)
+            return entries.filter { entry in entry.id.map { ids.contains($0) } ?? false }
         } catch {
             debugPrint("이관할 CoreData 기록을 읽지 못함: \(error)")
-            return []
+            return nil
         }
+    }
+
+    /// 옮길 옛 기록의 id.
+    ///
+    /// 하나라도 이미 SwiftData 에 있으면 예전 버전에서 다 옮긴 것이다(저장은 한꺼번에 된다).
+    /// 그때 없는 것은 사용자가 지운 것이므로 다시 옮기지 않는다.
+    static func legacyIDsToImport(_ legacy: [String], alreadyImported: Set<String>) -> Set<String> {
+        guard !legacy.contains(where: { alreadyImported.contains($0) }) else { return [] }
+        return Set(legacy)
     }
 }

@@ -30,17 +30,11 @@ struct RootView: View {
 
     var body: some View {
         TodayView()
-            .coverScreen(item: $manager.fullScreenMode) { mode in
-                switch mode {
-                case .passcodeView:
-                    PasscodeView()
-                        .environmentObject(manager)
-                        .foldConfined()
-                case .setupPasscodeView:
-                    PasscodeView(setupMode: true)
-                        .environmentObject(manager)
-                        .foldConfined()
-                }
+            // 잠금 화면만 여기서 띄운다. 비밀번호 정하기는 설정 시트가 직접 띄운다 (→ SettingsView).
+            .coverScreen(item: $manager.fullScreenMode) { _ in
+                PasscodeView()
+                    .environmentObject(manager)
+                    .foldConfined()
             }
             .coverScreen(isPresented: $showsOnboarding, onDismiss: afterOnboarding) {
                 OnboardingView { exit in

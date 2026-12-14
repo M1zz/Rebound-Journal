@@ -394,10 +394,13 @@ enum ProgressObserver {
         }
 
         // 오늘 이미 닿은 목표가 있으면 그걸 먼저 축하한다.
-        if let todayWin = live
+        // 내려놓은 목표는 빼고 — 내려놓으면 조약돌이 더는 그 얘기를 꺼내지 않는다.
+        if let goal = live
             .filter({ $0.isGoalInUnwrapped && Calendar.current.isDate($0.dateUnwrapped, inSameDayAs: now) })
-            .max(by: { $0.dateUnwrapped < $1.dateUnwrapped }),
-           let goal = nonEmpty(todayWin.subGoal) ?? nonEmpty(todayWin.mainGoal) {
+            .sorted(by: { $0.dateUnwrapped > $1.dateUnwrapped })
+            .lazy
+            .compactMap({ nonEmpty($0.subGoal) ?? nonEmpty($0.mainGoal) })
+            .first(where: { goalTexts.contains($0) }) {
             return GoalObservation(kind: .reached(goal: goal, daysAgo: 0))
         }
 
@@ -462,9 +465,12 @@ enum ProgressObserver {
     ///  - 그 목표로 더 새 기록이 있으면 옛 기록은 묻지 않는다. 이야기는 이미 그 뒤로 넘어갔다.
     ///  - 답을 들은 기록은 닫힌다 (`closeFollowUp`). "지금은 말고"만 며칠 뒤에 한 번 더 묻는다.
     ///  - 두 주가 넘은 건 꺼내지 않는다. 밀린 물음이 줄줄이 올라오면 숙제 검사가 된다.
-    static func unresolved(journals: [JournalData], now: Date = Date()) -> JournalData? {
-        journals
+    ///  - `goals` 를 주면 그 목표의 기록만 묻는다. 내려놓은 목표는 다시 묻지 않는다.
+    static func unresolved(journals: [JournalData], goals: [SubGoalData]? = nil, now: Date = Date()) -> JournalData? {
+        let live = goals.map { Set($0.compactMap(\.goalText)) }
+        return journals
             .filter { $0.isActiveRebound && nonEmpty($0.subGoal) != nil }
+            .filter { live?.contains($0.subGoalUnwrapped) ?? true }
             .filter { record in
                 let asked = record.retryCount ?? 0
                 let age = days(from: record.dateUnwrapped, to: now)

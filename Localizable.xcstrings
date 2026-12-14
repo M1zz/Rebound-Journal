@@ -4754,152 +4754,152 @@
         }
       }
     },
-    "'지나온 길'에서 목표 하나를 내려놓으면 새로 적을 수 있어요." : {
+    "'내 목표'에서 목표 하나를 내려놓으면 새로 적을 수 있어요." : {
       "comment" : "조약돌 문구 — Phrasing.say/pick 이 실행 중에 찾는다",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ضع هدفًا واحدًا جانبًا في «طريقك حتى الآن»، وعندها يمكنك إضافة هدف جديد."
+            "value" : "ضع هدفًا واحدًا جانبًا في «أهدافي»، وعندها يمكنك إضافة هدف جديد."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odložte jeden cíl v části „Dosavadní cesta“ a můžete zapsat nový."
+            "value" : "Odložte jeden cíl v části „Moje cíle“ a můžete zapsat nový."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giv slip på ét mål under „Vejen hidtil“, så kan du skrive et nyt."
+            "value" : "Giv slip på ét mål under „Mine mål“, så kan du skrive et nyt."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lass unter „Dein bisheriger Weg“ ein Ziel los, dann kannst du ein neues anlegen."
+            "value" : "Lass unter „Meine Ziele“ ein Ziel los, dann kannst du ein neues anlegen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αφήστε πίσω έναν στόχο στο «Η διαδρομή σας ως τώρα» και θα μπορείτε να γράψετε νέο."
+            "value" : "Αφήστε πίσω έναν στόχο στο «Οι στόχοι μου» και θα μπορείτε να γράψετε νέο."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Let go of one goal in 'Your path so far' and you can add a new one."
+            "value" : "Let go of one goal in 'My Goals' and you can add a new one."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Let go of one goal in 'Your path so far' and you can add a new one."
+            "value" : "Let go of one goal in 'My Goals' and you can add a new one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suelta una meta en «Camino recorrido» y podrás escribir otra nueva."
+            "value" : "Suelta una meta en «Mis metas» y podrás escribir otra nueva."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Päästä irti yhdestä tavoitteesta kohdassa ”Kuljettu matka”, niin voit kirjoittaa uuden."
+            "value" : "Päästä irti yhdestä tavoitteesta kohdassa ”Tavoitteeni”, niin voit kirjoittaa uuden."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mettez un objectif de côté dans « Chemin parcouru » pour pouvoir en noter un nouveau."
+            "value" : "Mettez un objectif de côté dans « Mes objectifs » pour pouvoir en noter un nouveau."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lepaskan satu tujuan di «Perjalanan Sejauh Ini», lalu Anda bisa menulis yang baru."
+            "value" : "Lepaskan satu tujuan di «Tujuanku», lalu Anda bisa menulis yang baru."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lascia andare un obiettivo in «Strada percorsa» e potrai scriverne uno nuovo."
+            "value" : "Lascia andare un obiettivo in «I miei obiettivi» e potrai scriverne uno nuovo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「これまでの道のり」で目標をひとつ手放すと、新しい目標を書けます。"
+            "value" : "「私の目標」で目標をひとつ手放すと、新しい目標を書けます。"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gi slipp på ett mål under «Veien så langt», så kan du skrive et nytt."
+            "value" : "Gi slipp på ett mål under «Målene mine», så kan du skrive et nytt."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laat onder ‘Je weg tot nu toe’ één doel los, dan kun je een nieuw doel toevoegen."
+            "value" : "Laat onder ‘Mijn doelen’ één doel los, dan kun je een nieuw doel toevoegen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odpuść jeden cel w „Przebytej drodze”, a będzie można zapisać nowy."
+            "value" : "Odpuść jeden cel w „Moich celach”, a będzie można zapisać nowy."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deixe uma meta de lado em «Caminho percorrido» para poder escrever uma nova."
+            "value" : "Deixe uma meta de lado em «Minhas metas» para poder escrever uma nova."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отпустите одну цель в разделе «Пройденный путь» — и можно будет записать новую."
+            "value" : "Отпустите одну цель в разделе «Мои цели» — и можно будет записать новую."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Släpp taget om ett mål under ”Vägen hittills” så kan du skriva ett nytt."
+            "value" : "Släpp taget om ett mål under ”Mina mål” så kan du skriva ett nytt."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ปล่อยวางเป้าหมายหนึ่งข้อใน “เส้นทางที่ผ่านมา” แล้วจะเพิ่มเป้าหมายใหม่ได้"
+            "value" : "ปล่อยวางเป้าหมายหนึ่งข้อใน “เป้าหมายของฉัน” แล้วจะเพิ่มเป้าหมายใหม่ได้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Kat Edilen Yol” bölümünden bir hedefi bırakırsanız yenisini yazabilirsiniz."
+            "value" : "“Hedeflerim” bölümünden bir hedefi bırakırsanız yenisini yazabilirsiniz."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hãy buông bỏ một mục tiêu trong «Chặng đường đã qua» để có thể viết mục tiêu mới."
+            "value" : "Hãy buông bỏ một mục tiêu trong «Mục tiêu của tôi» để có thể viết mục tiêu mới."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在「走过的路」里放下一个目标，就可以写新的目标了。"
+            "value" : "在「我的目标」里放下一个目标，就可以写新的目标了。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在「走過的路」裡放下一個目標，就可以寫新的目標了。"
+            "value" : "在「我的目標」裡放下一個目標，就可以寫新的目標了。"
           }
         }
       }

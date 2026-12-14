@@ -605,7 +605,7 @@ struct TodayView: View {
         }
 
         let pending = selectedGoal == nil
-            ? ProgressObserver.unresolved(journals: journals)
+            ? ProgressObserver.unresolved(journals: journals, goals: goals)
             : nil
         followUp = pending.flatMap { HomeGreeting.followUp(for: $0) }
         greeting = HomeGreeting.lines(

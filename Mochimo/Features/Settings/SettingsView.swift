@@ -30,6 +30,9 @@ struct SettingsView: View {
     @AppStorage(PebbleSkin.storageKey) private var chosenSkin = PebbleSkin.free.rawValue
     @AppStorage(PebbleBuddy.storageKey) private var chosenBuddy = PebbleBuddy.default.rawValue
     @State private var isConfirmingPasscodeRemoval = false
+    /// 비밀번호 정하기 화면. 설정 시트 위에 이 시트가 직접 띄운다 —
+    /// 시트 아래 홈(RootView)이 덮개를 띄우려 하면 시트에 가려 아무 일도 일어나지 않는다.
+    @State private var isSettingPasscode = false
 
     @State private var paywallFeature: ProFeature?
     @State private var isShowingPaywall = false
@@ -53,6 +56,11 @@ struct SettingsView: View {
                 .background(PebbleTheme.canvas.ignoresSafeArea())
         }
         .proPaywall(isPresented: $isShowingPaywall, feature: paywallFeature)
+        .coverScreen(isPresented: $isSettingPasscode) {
+            PasscodeView(setupMode: true)
+                .environmentObject(manager)
+                .foldConfined()
+        }
         #if os(iOS)
         .manageSubscriptionsSheet(isPresented: $isManagingSubscription)
         #endif
@@ -614,7 +622,7 @@ struct SettingsView: View {
     private var passcodeSection: some View {
         card {
             row(String(localized: "비밀번호 설정"), icon: "circle.grid.3x3") {
-                manager.fullScreenMode = .setupPasscodeView
+                isSettingPasscode = true
             }
             if manager.savedPasscode.count == 4 {
                 Divider().padding(.horizontal)
