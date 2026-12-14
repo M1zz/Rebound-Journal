@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-14",
+  "commit": "9b9ef6b",
+  "verdict": "fail",
+  "passed": 18,
+  "failed": 4,
+  "bugs": [
+    {"id": "QA-1", "title": "지운 기록이 앱을 껐다 켜면 되살아난다", "severity": "high", "locale": "ko", "test": "MochimoUITests/QACoreTests/testDeleteEntryPersists"},
+    {"id": "QA-2", "title": "설정의 비밀번호 설정을 눌러도 아무 화면이 뜨지 않는다", "severity": "high", "locale": "ko", "test": "MochimoUITests/QASettingsTests/testPasscodeLocksApp"},
+    {"id": "QA-3", "title": "목표 한도 안내가 '지나온 길'을 가리키는데 내려놓기는 '내 목표'에만 있다", "severity": "medium", "locale": "ko", "test": "MochimoUITests/QACoreTests/testLimitGuidancePointsToWorkingPlace"},
+    {"id": "QA-4", "title": "목표를 적을 때 답한 '향하는 곳'이 내 목표 어디에도 남지 않는다", "severity": "medium", "locale": "ko", "test": "MochimoUITests/QACoreTests/testGoalCreatedShowsInGoalsAndSurvivesRelaunch"},
+    {"id": "QA-5", "title": "내려놓은 목표를 홈에서 계속 꺼내고 답하면 그 목표로 기록이 쌓인다", "severity": "medium", "locale": "ko,en-US", "test": ""},
+    {"id": "QA-6", "title": "모찌가 '목표 없음'을 목표 이름처럼 인용한다", "severity": "low", "locale": "ko", "test": ""}
+  ],
+  "notChecked": [
+    "나머지 23개 언어(en-GB, zh-Hans, zh-Hant, ja, ru, es, de, fr, it, pt-BR, th, vi, cs, da, el, fi, id, nb, nl, pl, sv, tr, ar)와 ar 좌우 뒤집힘",
+    "말로 남기기의 실제 말 알아듣기 · 문장 다듬기",
+    "알림 실제 도착, 위젯",
+    "실제 결제 · 구매 복원 · 프로 기능(목표 무제한, 친구 색, 기록 내보내기, 한 달 돌아보기 내용)",
+    "iCloud 기기 간 동기화, 백업 파일 내보내기 · 가져오기",
+    "Siri로 한 걸음 남기기",
+    "삶의 목표 적기, 목표 이름 고치기, 사진 붙이기, 반말 얘기 내용, 앱 공유하기",
+    "모든 기록 지우기(확인 창까지만), 바깥 링크",
+    "아이패드 · 맥, 다크 모드, 큰 글씨, VoiceOver",
+    "처음 설치한 사람의 첫 화면(시험으로 고정하지 못함)"
+  ],
+  "suspects": [
+    {"id": "QA-S1", "title": "구매 화면 상품 이름이 옛 이름 'ZinggumDol Pro (Lifetime)'이고 한국어에서도 영어로 나온다(Debug 상품 정보일 수 있음)", "severity": "medium", "locale": "ko,en-US", "test": ""},
+    {"id": "QA-S2", "title": "앞으로 만들 기능에 이미 있는 'Siri와 단축어'가 '다음에 만들어요'로 남아 있다", "severity": "low", "locale": "ko", "test": ""},
+    {"id": "QA-S3", "title": "홈의 Siri 안내 카드가 답 버튼을 덮는다", "severity": "low", "locale": "ko", "test": ""},
+    {"id": "QA-S4", "title": "설정 시트에만 닫기 버튼이 없다", "severity": "low", "locale": "ko,en-US", "test": ""},
+    {"id": "QA-S5", "title": "설정 말투의 존댓말 · 반말 글자가 유독 작다", "severity": "low", "locale": "ko", "test": ""},
+    {"id": "QA-S6", "title": "존댓말인데 '그랬구나' 반말이 섞인다", "severity": "low", "locale": "ko", "test": ""}
+  ],
+  "device": "iPhone 16 Plus (POS-KJ29XWKT6H, 실기기)",
+  "locales": ["ko", "en-US"],
+  "failures": [
+    {"feature": "남긴 얘기 지우기", "what": "기록을 지워 목록에서 사라진 것을 보고 앱을 껐다 켰더니 지운 기록이 다시 있다", "test": "MochimoUITests/QACoreTests/testDeleteEntryPersists", "locale": "ko"},
+    {"feature": "앱 비밀번호로 잠그기", "what": "설정에서 비밀번호 설정을 눌렀는데 번호를 정하는 화면이 뜨지 않고 그대로다", "test": "MochimoUITests/QASettingsTests/testPasscodeLocksApp", "locale": "ko"},
+    {"feature": "목표 한도에서 목표 내려놓기", "what": "네 번째 목표를 적으려니 '지나온 길에서 내려놓으라'는데 지나온 길에는 내려놓는 방법이 없다", "test": "MochimoUITests/QACoreTests/testLimitGuidancePointsToWorkingPlace", "locale": "ko"},
+    {"feature": "목표 적기", "what": "'무엇을 향해 가고 있어요?'에 적은 답이 내 목표의 '내 삶의 목표'에 나타나지 않는다(목표 자체는 생기고 남는다)", "test": "MochimoUITests/QACoreTests/testGoalCreatedShowsInGoalsAndSurvivesRelaunch", "locale": "ko"}
+  ]
+}
