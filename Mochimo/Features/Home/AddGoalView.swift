@@ -259,13 +259,19 @@ struct AddGoalView: View {
             let tracked = trimmed(smallest).isEmpty
                 ? (stone == nil ? trimmed(direction) : "")
                 : trimmed(smallest)
-            guard !tracked.isEmpty, !goals.contains(where: { $0.goalText == tracked }) else { dismiss(); return }
+            // 처음 답한 '향하는 곳'은 내 삶의 목표로 남긴다. 돌은 그쪽을 향해 놓인다.
+            let life = stone == nil ? LifeGoalLink.adoptDirection(direction, in: modelContext) : nil
+            guard !tracked.isEmpty, !goals.contains(where: { $0.goalText == tracked }) else {
+                modelContext.saveNow()
+                dismiss()
+                return
+            }
 
             modelContext.insert(SubGoalData(
                 id: UUID().uuidString,
                 date: Date(),
                 goalText: tracked,
-                lifeGoalID: stone?.lifeGoalID,
+                lifeGoalID: stone?.lifeGoalID ?? life?.id,
                 obstacleID: stone?.obstacleID
             ))
             modelContext.saveNow()

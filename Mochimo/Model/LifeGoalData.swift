@@ -166,6 +166,24 @@ enum LifeGoalLink {
         return life.title
     }
 
+    /// 목표를 적을 때 답한 '향하는 곳'을 삶의 목표로 둔다. 같은 이름이 이미 있으면 그것을 쓰고
+    /// (내려놓았던 것이면 다시 꺼낸다), 비어 있으면 아무것도 두지 않는다.
+    @discardableResult
+    static func adoptDirection(_ direction: String, in context: ModelContext) -> LifeGoalData? {
+        let title = direction.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !title.isEmpty else { return nil }
+        if let same = (try? context.fetch(FetchDescriptor<LifeGoalData>()))?.first(where: {
+            $0.titleUnwrapped.trimmingCharacters(in: .whitespacesAndNewlines) == title
+        }) {
+            if same.isResting { same.restingDate = nil }
+            return same
+        }
+        let life = LifeGoalData(title: title)
+        context.insert(life)
+        UsageReporting.log(.lifeGoalCreated)
+        return life
+    }
+
     static func lifeGoalID(forGoal goal: String, in context: ModelContext) -> String? {
         guard !goal.isEmpty else { return nil }
         return (try? context.fetch(FetchDescriptor<SubGoalData>()))?.first { $0.goalText == goal }?.lifeGoalID
