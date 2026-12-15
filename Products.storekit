@@ -111,6 +111,46 @@
       "productID" : "com.leeo.ReboundJournal.tip.large",
       "referenceName" : "Large Tip",
       "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "1200",
+      "familyShareable" : false,
+      "internalID" : "gift_pro_month",
+      "localizations" : [
+        {
+          "description" : "A gift of 모찌모 Pro 1 month for someone else.",
+          "displayName" : "Gift Pro 1 Month",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "다른 사람에게 보내는 모찌모 Pro 1개월 선물",
+          "displayName" : "Pro 1개월 선물",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.leeo.ReboundJournal.gift.pro.monthly",
+      "referenceName" : "Gift pro.monthly",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "7900",
+      "familyShareable" : false,
+      "internalID" : "gift_pro_year",
+      "localizations" : [
+        {
+          "description" : "A gift of 모찌모 Pro 1 year for someone else.",
+          "displayName" : "Gift Pro 1 Year",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "다른 사람에게 보내는 모찌모 Pro 1년 선물",
+          "displayName" : "Pro 1년 선물",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.leeo.ReboundJournal.gift.pro.yearly",
+      "referenceName" : "Gift pro.yearly",
+      "type" : "Consumable"
     }
   ],
   "settings" : {

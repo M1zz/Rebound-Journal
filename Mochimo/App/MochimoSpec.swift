@@ -62,6 +62,11 @@ enum MochimoSpec: LeeoAppSpec {
     /// ⚠️ `productIDs` · `entitlementIDs` 에 넣지 않는다. 넣으면 선물을 산 사람 자신이 프로가 된다.
     static let giftProductID = "com.leeo.ReboundJournal.gift.pro"
 
+    /// 구독 선물 상품 ID — 소모성. 받는 사람은 그 구독의 무료 기간(1개월 · 1년)을 App Store 오퍼 코드로 받는다.
+    /// 값은 같은 구독보다 20% 싸다(2026-12-15 결정). ⚠️ 이것도 `productIDs` · `entitlementIDs` 에 넣지 않는다.
+    static let monthlyGiftProductID = "com.leeo.ReboundJournal.gift.pro.monthly"
+    static let yearlyGiftProductID = "com.leeo.ReboundJournal.gift.pro.yearly"
+
     /// 팁(개발자 응원하기) 상품 ID — 소모성, 작은 것부터. 아무것도 열지 않는다.
     /// ⚠️ `productIDs` · `entitlementIDs` 에 넣지 않는다. 넣으면 팁을 낸 사람이 프로가 된다.
     static let tipProductIDs = [
@@ -95,6 +100,15 @@ enum MochimoSpec: LeeoAppSpec {
                 grantsProductID: proProductID,
                 containerIdentifier: "iCloud.com.Ysoup.FeedbackHub"
             ),
+            // 구독 선물(프로 1개월 · 1년). 오퍼 코드 묶음 열쇠는 저절로 "<번들>#<구독 상품 ID>" 다.
+            moreGifts: [
+                LeeoGiftConfig(productID: monthlyGiftProductID, grantsProductID: monthlyProductID,
+                               containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                               sellsGifts: true, term: .month),
+                LeeoGiftConfig(productID: yearlyGiftProductID, grantsProductID: yearlyProductID,
+                               containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                               sellsGifts: true, term: .year),
+            ],
             // 이미 프로를 가진 사람이 조금 더 내고 싶을 때. 상품 불러오기·결제 갱신은 LeeoStore 가 한다.
             tipJar: LeeoTipJarConfig(productIDs: tipProductIDs)
         )
