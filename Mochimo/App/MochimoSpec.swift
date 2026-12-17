@@ -35,6 +35,11 @@ enum MochimoSpec: LeeoAppSpec {
         marketingURL: URL(string: "https://m1zz.github.io/Rebound-Journal/")!
     )
 
+    /// 베타 테스터 모집 — 의견을 보냈거나 10번 넘게 연 사람에게만 제안 창(한 번)과 설정의 줄이 보인다.
+    /// 링크는 App Store Connect > TestFlight > 외부 그룹 "테스터" 의 공개 링크(최대 20명)다.
+    static let beta: LeeoBetaConfig? = LeeoBetaConfig(
+        testFlightURL: URL(string: "https://testflight.apple.com/join/cvhpwznD")!)
+
     /// 페이월 퍼널(노출·게이트·구매 시도·완료·복원)을 FeedbackHub 사용 통계로 보낸다.
     /// app_open 자동 전송도 통계 끄기를 따른다.
     static var sendsDailyAppOpen: Bool { UsageReporting.isEnabled }
