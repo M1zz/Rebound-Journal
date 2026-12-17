@@ -121,11 +121,9 @@ struct SettingsView: View {
             ScrollView(.vertical, showsIndicators: false) {
                 Spacer(minLength: 5)
                 VStack {
-                    // 설정 화면에서 Pro 묶음은 언제나 맨 위다. 친구는 그 바로 아래에서 반긴다.
+                    // 설정 화면에서 요금제와 응원은 언제나 맨 위다. 친구는 그 바로 아래에서 반긴다.
+                    sectionHeader(LeeoTipText.planSection)
                     proSection
-                    if let gift = store.gift, let last = store.gifts.last {
-                        GiftRows(gift: gift, last: last, gifts: store.gifts, hasPro: store.hasPro)
-                    }
                     sectionHeader(String(localized: "친구"))
                     buddySection
                     if AppLanguage.isKorean {
@@ -135,9 +133,6 @@ struct SettingsView: View {
                     }
                     skinSection
                     companionFeedbackSection
-                    if let tipJar = store.tipJar {
-                        TipRow(tipJar: tipJar)
-                    }
                     sectionHeader(String(localized: "기록"))
                     recordsSection
                     sectionHeader(String(localized: "앱 비밀번호"))
@@ -241,65 +236,69 @@ struct SettingsView: View {
         isShowingPaywall = true
     }
 
-    // MARK: - 모찌모 프로
+    // MARK: - 요금제와 응원 (모찌모 프로 → 개발자 응원하기 → 선물하기 → 구매 복원)
+
+    private var proSection: some View {
+        card {
+            proRows
+            if let tipJar = store.tipJar {
+                TipRow(tipJar: tipJar)
+            }
+            if let gift = store.gift, let last = store.gifts.last {
+                GiftRows(gift: gift, last: last, gifts: store.gifts, hasPro: store.hasPro)
+            }
+            Divider().padding(.horizontal)
+            restoreRow
+        }
+    }
 
     @ViewBuilder
-    private var proSection: some View {
+    private var proRows: some View {
         if store.hasPro {
             // 프로를 쓰는 중에도 요금제를 다시 보고, 구독을 관리하고, 복원할 수 있어야 한다.
             // 이 길이 없으면 이미 구독한 계정(심사용 샌드박스 계정 포함)으로는 요금제 화면에 닿을 수 없다.
-            card {
-                HStack(spacing: 12) {
-                    Image(systemName: "leaf.fill")
-                        .foregroundStyle(PebbleTheme.key)
-                    Text("모찌모 프로를 쓰고 있어요. 고마워요.")
-                        .font(.body)
-                    Spacer()
-                }
-                .padding()
+            HStack(spacing: 12) {
+                Image(systemName: "leaf.fill")
+                    .foregroundStyle(PebbleTheme.key)
+                Text("모찌모 프로를 쓰고 있어요. 고마워요.")
+                    .font(.body)
+                Spacer()
+            }
+            .padding()
 
-                Divider().padding(.horizontal)
-                proRow(icon: "list.bullet.rectangle", title: "요금제 보기") {
-                    openPaywall(for: nil)
-                }
+            Divider().padding(.horizontal)
+            proRow(icon: "list.bullet.rectangle", title: "요금제 보기") {
+                openPaywall(for: nil)
+            }
 
-                Divider().padding(.horizontal)
-                proRow(icon: "creditcard", title: "구독 관리") {
-                    openSubscriptionManagement()
-                }
-
-                Divider().padding(.horizontal)
-                restoreRow
+            Divider().padding(.horizontal)
+            proRow(icon: "creditcard", title: "구독 관리") {
+                openSubscriptionManagement()
             }
         } else {
-            card {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("모찌모 프로")
-                        .font(PebbleTheme.title(20))
-                        .foregroundStyle(PebbleTheme.ink)
-                    Text("목표를 제한 없이 적고, 친구 색을 고르고, 기록을 파일로 간직해요. 한 번 사면 계속 써요.")
-                        .font(.subheadline)
-                        .foregroundStyle(PebbleTheme.inkSoft)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Button {
-                        openPaywall(for: nil)
-                    } label: {
-                        Text("알아보기")
-                            .font(PebbleTheme.label(15))
-                            .foregroundStyle(PebbleTheme.onKey)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 9)
-                            .background(PebbleTheme.key, in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.top, 4)
+            VStack(alignment: .leading, spacing: 10) {
+                Text("모찌모 프로")
+                    .font(PebbleTheme.title(20))
+                    .foregroundStyle(PebbleTheme.ink)
+                Text("목표를 제한 없이 적고, 친구 색을 고르고, 기록을 파일로 간직해요. 한 번 사면 계속 써요.")
+                    .font(.subheadline)
+                    .foregroundStyle(PebbleTheme.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    openPaywall(for: nil)
+                } label: {
+                    Text("알아보기")
+                        .font(PebbleTheme.label(15))
+                        .foregroundStyle(PebbleTheme.onKey)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 9)
+                        .background(PebbleTheme.key, in: Capsule())
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-
-                Divider().padding(.horizontal)
-                restoreRow
+                .buttonStyle(.plain)
+                .padding(.top, 4)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
         }
     }
 
@@ -686,7 +685,7 @@ struct SettingsView: View {
 
 // MARK: - 프로 선물
 
-/// 프로 선물 보내기 · 선물 코드 넣기. 모찌모 프로 칸 바로 아래에 선다.
+/// 프로 선물 보내기 · 선물 코드 넣기. 요금제와 응원 카드 안, 응원하기 줄 아래에 선다.
 /// 받는 사람은 평생 이용권을 산 것과 같아진다(`MochimoSpec.monetization` 의 `gift`).
 ///
 /// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`) — 상품을 만들기 전에 빌드가 나가도 눌러도 안 되는 줄은 없다.
@@ -713,8 +712,9 @@ private struct GiftRows: View {
     var body: some View {
         let senders = self.senders
         if !senders.isEmpty || gift.redeemed != nil {
-            VStack {
+            Group {
                 if !senders.isEmpty {
+                    Divider().padding(.horizontal)
                     NavigationLink {
                         // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
                         LeeoGiftPickerView<MochimoSpec>(gifts: senders, showsRedeemLink: false,
@@ -726,7 +726,7 @@ private struct GiftRows: View {
                 }
                 // 이미 프로인 사람은 받을 것이 없다 — 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
                 if !hasPro || gift.redeemed != nil {
-                    if !senders.isEmpty { Divider().padding(.horizontal) }
+                    Divider().padding(.horizontal)
                     NavigationLink {
                         LeeoGiftRedeemView<MochimoSpec>(gift: gift,
                                                            onContactSupport: { showSupport = true })
@@ -737,12 +737,6 @@ private struct GiftRows: View {
                 }
             }
             .buttonStyle(.plain)
-            // 설정의 다른 카드와 같은 모양
-            .padding([.top, .bottom], 5)
-            .background(PebbleTheme.surface
-                .clipShape(RoundedRectangle(cornerRadius: PebbleTheme.cardRadius, style: .continuous))
-                .shadow(color: Color(red: 0.65, green: 0.44, blue: 0.16).opacity(0.09), radius: 14, y: 6))
-            .padding(.bottom, 40)
             .sheet(isPresented: $showSupport) {
                 NavigationStack {
                     LeeoFeedbackView<MochimoSpec>(initialType: .bug, extraInfo: gifts.flatMap(\.supportLines),
@@ -770,7 +764,7 @@ private struct GiftRows: View {
     }
 }
 
-/// 개발자 응원하기(팁). 선물 칸 아래에 선다. 아무것도 열지 않는다.
+/// 개발자 응원하기(팁). 요금제와 응원 카드 안, 프로 줄 아래에 선다. 아무것도 열지 않는다.
 /// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`). 문구는 LeeoKit 카탈로그(`LeeoTipText`)에 있다.
 /// ⚠️ 팁 엔진은 따로 관찰한다 — 상품이 앱이 뜬 뒤에 오는 것을 `LeeoStore` 는 알리지 않는다.
 private struct TipRow: View {
@@ -778,6 +772,7 @@ private struct TipRow: View {
 
     var body: some View {
         if tipJar.isAvailable {
+            Divider().padding(.horizontal)
             NavigationLink {
                 LeeoTipJarView<MochimoSpec>(tipJar: tipJar)
                     .leeoStyle(.pebble)
@@ -801,12 +796,6 @@ private struct TipRow: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            // 설정의 다른 카드와 같은 모양
-            .padding([.top, .bottom], 5)
-            .background(PebbleTheme.surface
-                .clipShape(RoundedRectangle(cornerRadius: PebbleTheme.cardRadius, style: .continuous))
-                .shadow(color: Color(red: 0.65, green: 0.44, blue: 0.16).opacity(0.09), radius: 14, y: 6))
-            .padding(.bottom, 40)
         }
     }
 }
