@@ -103,6 +103,10 @@ struct MochimoApp: App {
 
         do {
             let container = try ModelContainer(for: schema, configurations: [modelConfiguration])
+            if !modelConfiguration.isStoredInMemoryOnly {
+                StoreRecovery.run(into: container, opened: modelConfiguration.url,
+                                  group: StoreLocation.groupURL(schema: schema))
+            }
             #if DEBUG
             ScreenshotMode.seed(container)
             #endif
@@ -187,48 +191,179 @@ private struct SkinnedRoot: View {
 // 앱 그룹 권한이 있으면 SwiftData 는 저장소를 그룹 칸(위젯과 나눠 쓰는 곳)에 만든다. 그룹 칸의
 // SQLite 를 잡은 채 앱이 잠들면 시스템이 0xdead10cc 로 앱을 끝낸다 — 2.1.5 · 2.1.6 · 2.2.0 진단에서
 // 미리 띄워진(백그라운드) 앱이 init 에서 저장소를 여는 중에 잠들어 죽었다. 위젯은 기록 저장소를
-// 읽지 않고(UserDefaults 만 쓴다) 나눠 쓸 까닭이 없으니, 저장소를 앱 자기 칸으로 옮긴다.
+// 읽지 않고(UserDefaults 만 쓴다) 나눠 쓸 까닭이 없으니, 저장소를 앱 자기 칸으로 복사해 옮긴다.
 
 enum StoreLocation {
-    /// 앱 자기 칸(Application Support)의 저장소. 그룹 칸에 예전 저장소가 있으면 먼저 옮겨 온다.
-    /// 옮기지 못한 날은 이번 실행만 예전 자리에서 연다 — 기록은 그대로 보인다.
+    /// 앱 자기 칸(Application Support)의 저장소. 그룹 칸에 예전 저장소가 있으면 먼저 복사해 온다.
+    /// 복사하지 못한 날은 이번 실행만 예전 자리에서 연다 — 기록은 그대로 보인다.
     static func configuration(schema: Schema) -> ModelConfiguration {
         let own = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false, groupContainer: .none)
-        let shared = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-        return moveStore(from: shared.url, to: own.url) ? own : shared
+        return copyStore(from: groupURL(schema: schema), to: own.url)
+            ? own : ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
     }
 
-    /// `old` 저장소를 `new` 자리로 옮긴다. 새 자리를 써도 되면 true.
+    /// 그룹 칸의 예전 저장소 자리. 복사한 뒤에도 지우지 않는다(`StoreRecovery` 가 읽는다).
+    static func groupURL(schema: Schema) -> URL {
+        ModelConfiguration(schema: schema, isStoredInMemoryOnly: false).url
+    }
+
+    /// 저장소 한 벌의 이름들 — `default.store` 와 -wal · -shm, 큰 값(사진)을 담은 `.default_SUPPORT`,
+    /// iCloud 첨부 캐시 `ckAssetFiles`. 본 파일을 맨 끝에 둔다.
+    static func storeFiles(of store: URL, fileManager fm: FileManager = .default) -> [String] {
+        let name = store.lastPathComponent
+        let stem = store.deletingPathExtension().lastPathComponent   // "default"
+        let others = ((try? fm.contentsOfDirectory(atPath: store.deletingLastPathComponent().path)) ?? []).filter {
+            $0 != name && ($0.hasPrefix(stem + ".") || $0.hasPrefix(stem + "_") || $0.hasPrefix("." + stem + "_")
+                           || $0 == "ckAssetFiles")
+        }
+        return others + [name]
+    }
+
+    /// `old` 저장소를 `new` 자리로 한 번 **복사**한다. 새 자리를 써도 되면 true. 옛 파일은 백업으로 남는다.
     ///
-    /// 저장소는 파일 하나가 아니다 — `default.store` 와 -wal · -shm, 큰 값(사진)을 담은 `.default_SUPPORT`
-    /// 가 한 벌이라 함께 옮긴다. 하나라도 못 옮기면 옮긴 것을 되돌린다(반쪽 저장소는 기록을 잃는다).
+    /// 같은 볼륨의 임시 폴더에 한 벌을 다 복사한 뒤 이름만 바꿔 넣는다. 본 파일은 맨 끝에 넣는다 —
+    /// 본 파일이 새 자리에 있으면 복사가 끝난 것이다. 하나라도 실패하면 새 자리에 넣은 것을 지운다.
     /// 새 자리에 이미 저장소가 있으면 건드리지 않는다 — 금고 복원은 두 자리를 다 비우고 되살리므로
-    /// 예전 백업을 되살린 뒤에도 다음 실행에 여기서 다시 옮겨진다.
-    static func moveStore(from old: URL, to new: URL, fileManager fm: FileManager = .default) -> Bool {
+    /// 예전 백업을 되살린 뒤에도 다음 실행에 여기서 다시 복사된다.
+    static func copyStore(from old: URL, to new: URL, fileManager fm: FileManager = .default) -> Bool {
         guard old != new, !fm.fileExists(atPath: new.path) else { return true }
         guard fm.fileExists(atPath: old.path) else { return true }
 
         let oldDir = old.deletingLastPathComponent()
         let newDir = new.deletingLastPathComponent()
-        let stem = old.deletingPathExtension().lastPathComponent   // "default"
-        let names = ((try? fm.contentsOfDirectory(atPath: oldDir.path)) ?? []).filter {
-            $0.hasPrefix(stem + ".") || $0.hasPrefix(stem + "_") || $0.hasPrefix("." + stem + "_")
-        }
-        var moved: [String] = []
+        let names = storeFiles(of: old, fileManager: fm)
+        let staging = newDir.appendingPathComponent(".storeMigration")
         do {
-            try fm.createDirectory(at: newDir, withIntermediateDirectories: true)
+            try? fm.removeItem(at: staging)
+            try fm.createDirectory(at: staging, withIntermediateDirectories: true)
             for name in names {
-                try fm.moveItem(at: oldDir.appendingPathComponent(name), to: newDir.appendingPathComponent(name))
-                moved.append(name)
+                try fm.copyItem(at: oldDir.appendingPathComponent(name), to: staging.appendingPathComponent(name))
             }
+            for name in names {
+                let target = newDir.appendingPathComponent(name)
+                try? fm.removeItem(at: target)   // 끊긴 지난 시도가 남긴 조각
+                try fm.moveItem(at: staging.appendingPathComponent(name), to: target)
+            }
+            try? fm.removeItem(at: staging)
             return true
         } catch {
-            print("⚠️ 저장소를 앱 칸으로 옮기지 못해 이번 실행은 예전 자리에서 엽니다: \(error)")
-            for name in moved {
-                try? fm.moveItem(at: newDir.appendingPathComponent(name), to: oldDir.appendingPathComponent(name))
-            }
+            print("⚠️ 저장소를 앱 칸으로 복사하지 못해 이번 실행은 예전 자리에서 엽니다: \(error)")
+            try? fm.removeItem(at: staging)
+            for name in names { try? fm.removeItem(at: newDir.appendingPathComponent(name)) }
             return false
         }
+    }
+}
+
+// MARK: - 앱 그룹 시절 기록 되찾기
+//
+// 위젯 전 판을 쓰던 사람은 앱 칸에 저장소가 이미 있어서, 옮기기가 그룹 칸의 저장소를 건너뛰고
+// 앱 칸 것을 열었다. 그룹 칸 시절에 적은 기록은 그룹 파일에만 남아 안 보였다.
+// 그 파일을 읽어 지금 저장소에 **없는 id 만** 더한다 — iCloud 로 이미 메워진 사람에게는 아무것도 더하지 않는다.
+// 모델끼리는 id 문자열로 이어져 있어(lifeGoalID · recordID …) id 를 그대로 옮기면 이음도 그대로다.
+//
+// 그룹 파일은 건드리지 않는다. 임시 폴더에 복사해 그 사본을 연다(옛 스키마면 사본만 고쳐진다).
+// 복사 · 저장이 실패하면 열쇠를 남기지 않아 다음 실행에서 다시 한다. 사본을 열 수 없으면(못 읽는 스키마) 그만둔다.
+
+enum StoreRecovery {
+    static let doneKey = "recoveredAppGroupStore.v1"
+
+    /// 되찾아 더한 행 수. 할 일이 없었거나 이미 했으면 0.
+    @discardableResult
+    static func run(into container: ModelContainer, opened: URL, group: URL,
+                    defaults: UserDefaults = .standard, fileManager fm: FileManager = .default) -> Int {
+        guard !defaults.bool(forKey: doneKey) else { return 0 }
+        guard fm.fileExists(atPath: group.path) else {
+            defaults.set(true, forKey: doneKey)   // 그룹 파일이 없다 — 되찾을 것이 없다
+            return 0
+        }
+        // 이번 실행이 그룹 파일을 바로 열었다(복사가 실패) — 기록은 보인다. 복사한 뒤에 다시 본다.
+        guard group.standardizedFileURL != opened.standardizedFileURL else { return 0 }
+
+        let scratch = fm.temporaryDirectory.appendingPathComponent("StoreRecovery-\(UUID().uuidString)")
+        defer { try? fm.removeItem(at: scratch) }
+        let copy = scratch.appendingPathComponent(group.lastPathComponent)
+        do {
+            try fm.createDirectory(at: scratch, withIntermediateDirectories: true)
+            for name in StoreLocation.storeFiles(of: group, fileManager: fm) {
+                try fm.copyItem(at: group.deletingLastPathComponent().appendingPathComponent(name),
+                                to: scratch.appendingPathComponent(name))
+            }
+        } catch {
+            print("⚠️ 그룹 칸 기록을 복사하지 못해 다음에 다시 봅니다: \(error)")
+            return 0
+        }
+
+        let source: ModelContainer
+        do {
+            source = try ModelContainer(
+                for: container.schema,
+                configurations: ModelConfiguration(schema: container.schema, url: copy, cloudKitDatabase: .none)
+            )
+        } catch {
+            print("⚠️ 그룹 칸 기록을 열 수 없어 되찾기를 그만둡니다: \(error)")
+            defaults.set(true, forKey: doneKey)
+            return 0
+        }
+
+        do {
+            let added = try merge(from: ModelContext(source), into: ModelContext(container))
+            defaults.set(true, forKey: doneKey)
+            return added
+        } catch {
+            print("⚠️ 그룹 칸 기록을 옮기지 못해 다음에 다시 봅니다: \(error)")
+            return 0
+        }
+    }
+
+    /// 다섯 모델 모두, 지금 저장소에 없는 id 의 행만 더한다. id 가 없는 행은 같은지 가릴 수 없어 두고 간다.
+    static func merge(from source: ModelContext, into target: ModelContext) throws -> Int {
+        var added = 0
+        added += try add(JournalData.self, id: \.id, from: source, into: target) {
+            JournalData(id: $0.id, date: $0.date, hasDeleted: $0.hasDeleted ?? false, isGoalIn: $0.isGoalIn,
+                        emotionValue: $0.emotionValue, emotionText: $0.emotionText, review: $0.review,
+                        nextPlan: $0.nextPlan, isRebounded: $0.isRebounded, purpose: $0.purpose,
+                        mainGoal: $0.mainGoal, subGoal: $0.subGoal, linkedReboundId: $0.linkedReboundId,
+                        isResolved: $0.isResolved, resolvedDate: $0.resolvedDate, retryCount: $0.retryCount)
+        }
+        added += try add(SubGoalData.self, id: \.id, from: source, into: target) {
+            SubGoalData(id: $0.id, date: $0.date, goalText: $0.goalText,
+                        lifeGoalID: $0.lifeGoalID, obstacleID: $0.obstacleID)
+        }
+        added += try add(LifeGoalData.self, id: \.id, from: source, into: target) { old in
+            let new = LifeGoalData(title: "")
+            new.id = old.id; new.title = old.title; new.date = old.date
+            new.answerWhen = old.answerWhen; new.answerWho = old.answerWho; new.answerHow = old.answerHow
+            new.answerWhyNot = old.answerWhyNot; new.answerValue = old.answerValue
+            new.reachedDate = old.reachedDate; new.restingDate = old.restingDate; new.importedFrom = old.importedFrom
+            return new
+        }
+        added += try add(ObstacleData.self, id: \.id, from: source, into: target) { old in
+            let new = ObstacleData(lifeGoalID: "", text: "")
+            new.id = old.id; new.lifeGoalID = old.lifeGoalID; new.text = old.text; new.date = old.date
+            new.clearedDate = old.clearedDate; new.clearedNote = old.clearedNote
+            return new
+        }
+        added += try add(RecordPhoto.self, id: \.id, from: source, into: target) { old in
+            let new = RecordPhoto(recordID: "", data: Data())
+            new.id = old.id; new.recordID = old.recordID; new.date = old.date; new.data = old.data
+            return new
+        }
+        if target.hasChanges { try target.save() }
+        return added
+    }
+
+    private static func add<T: PersistentModel>(_: T.Type, id: KeyPath<T, String?>,
+                                                from source: ModelContext, into target: ModelContext,
+                                                copy: (T) -> T) throws -> Int {
+        var have = Set(try target.fetch(FetchDescriptor<T>()).compactMap { $0[keyPath: id] })
+        var added = 0
+        for old in try source.fetch(FetchDescriptor<T>()) {
+            guard let key = old[keyPath: id], have.insert(key).inserted else { continue }
+            target.insert(copy(old))
+            added += 1
+        }
+        return added
     }
 }
 
