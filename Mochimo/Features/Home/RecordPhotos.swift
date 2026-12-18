@@ -160,6 +160,7 @@ struct RecordPhotosView: View {
             if editable {
                 Button {
                     modelContext.delete(photo)
+                    modelContext.saveNow()
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .symbolRenderingMode(.palette)

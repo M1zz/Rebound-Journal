@@ -416,6 +416,7 @@ struct LifeGoalView: View {
         .contextMenu {
             Button(role: .destructive) {
                 modelContext.delete(obstacle)
+                modelContext.saveNow()
             } label: {
                 Label(String(localized: "지우기"), systemImage: "trash")
             }
@@ -667,6 +668,7 @@ struct LifeGoalView: View {
             stone.obstacleID = nil
         }
         modelContext.delete(lifeGoal)
+        modelContext.saveNow()
         dismiss()
     }
 }
@@ -753,7 +755,10 @@ struct LifeNoteSheet: View {
         .onAppear { focused = true }
         .onDisappear {
             // 남기지 않고 닫았으면 먼저 붙여 둔 사진도 거둔다.
-            if !saved { RecordPhotoCleanup.deletePhotos(of: recordID, in: modelContext) }
+            if !saved {
+                RecordPhotoCleanup.deletePhotos(of: recordID, in: modelContext)
+                modelContext.saveNow()
+            }
         }
     }
 
