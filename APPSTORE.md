@@ -195,7 +195,7 @@ Mochimo：情绪日记与正念
 
 ### 키워드
 
-复盘,反思,自我关怀,萌宠,每日复盘,解忧,碎碎念,复盘日记,反思日记,自我肯定,自我提升,失败日记,挫折,复原力,心情日记,树洞,治愈,心理健康,压力,焦虑,目标,习惯,可爱,手帐,语音日记,宠物
+失败日记,复原力,挫折,自我肯定,反思日记,自我关怀,解忧,碎碎念,反思,自我提升,每日复盘,复盘日记,麻薯,电子宠物,陪伴,情绪记录,心情记录,聊天日记,治愈系,每日心情,情绪树洞
 
 ### 프로모션 텍스트
 
@@ -431,7 +431,7 @@ https://m1zz.github.io/Rebound-Journal/ru/
 
 ### 이름
 
-Mochimo: diario de fallos
+Mochimo: diario emocional
 
 ### 부제
 
@@ -439,7 +439,7 @@ Tu día con un amigo blandito
 
 ### 키워드
 
-reflexión,autoestima,emociones,hábitos,crecimiento,estrés,ansiedad,errores,resiliencia,metas,ánimo
+reflexión,autoestima,hábitos,estrés,errores,fallos,resiliencia,metas,ánimo,mascota,mindfulness
 
 ### 프로모션 텍스트
 
@@ -797,7 +797,7 @@ https://m1zz.github.io/Rebound-Journal/th/
 
 ### 이름
 
-Mochimo: nhật ký vấp ngã
+Mochimo: nhật ký cảm xúc
 
 ### 부제
 
@@ -805,7 +805,7 @@ Nhìn lại ngày cùng bé mochi
 
 ### 키워드
 
-tâm trạng,cảm xúc,thói quen,phát triển bản thân,căng thẳng,sai lầm,chánh niệm,mục tiêu,chữa lành
+tâm trạng,tâm sự,thói quen,phát triển bản thân,chánh niệm,mục tiêu,chữa lành,thú cưng,sai lầm
 
 ### 프로모션 텍스트
 
