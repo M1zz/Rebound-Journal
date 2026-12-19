@@ -106,6 +106,7 @@ struct MochimoApp: App {
             if !modelConfiguration.isStoredInMemoryOnly {
                 StoreRecovery.run(into: container, opened: modelConfiguration.url,
                                   group: StoreLocation.groupURL(schema: schema))
+                LegacyNoGoal.clear(in: ModelContext(container))
             }
             #if DEBUG
             ScreenshotMode.seed(container)
@@ -364,6 +365,25 @@ enum StoreRecovery {
             added += 1
         }
         return added
+    }
+}
+
+// MARK: - 옛 '목표 없음' 표시
+//
+// 옛 판은 목표를 고르지 않은 기록의 목표 칸에 "목표 없음" 이라는 글자를 그대로 적었다. 그대로 두면
+// 조약돌이 "'목표 없음'은 해내셨잖아요" 처럼 목표 이름으로 인용한다. 칸을 비워 지금 기록과 같게 한다.
+// iCloud 로 늦게 내려오는 옛 기록도 있어 켤 때마다 본다(없으면 아무것도 쓰지 않는다).
+
+enum LegacyNoGoal {
+    static func clear(in context: ModelContext) {
+        let marker = "목표 없음"
+        let old = FetchDescriptor<JournalData>(predicate: #Predicate { $0.subGoal == marker || $0.mainGoal == marker })
+        guard let journals = try? context.fetch(old), !journals.isEmpty else { return }
+        for journal in journals {
+            if journal.subGoal == marker { journal.subGoal = nil }
+            if journal.mainGoal == marker { journal.mainGoal = nil }
+        }
+        try? context.save()
     }
 }
 

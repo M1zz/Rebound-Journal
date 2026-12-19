@@ -6,6 +6,7 @@
 //  이번 주 징검다리. 채근하지 않는다는 약속이 셈에 들어 있는지 본다.
 //
 
+import SwiftData
 import XCTest
 @testable import Mochimo
 
@@ -205,5 +206,24 @@ final class ProgressObserverTests: XCTestCase {
         }
         XCTAssertFalse(WeekStones.canGoForward(from: start, now: now), "이번 주 뒤로는 넘어가지 않는다")
         XCTAssertTrue(WeekStones.canGoForward(from: cal.date(byAdding: .day, value: -7, to: start)!, now: now))
+    }
+
+    // MARK: - 옛 '목표 없음' 표시
+
+    /// 옛 판이 목표 칸에 적어 둔 "목표 없음" 은 목표 이름이 아니다 — 비우고, 해낸 일로 인용하지 않는다.
+    func testLegacyNoGoalMarkerIsClearedAndNeverQuoted() throws {
+        let container = try ModelContainer(
+            for: JournalData.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = ModelContext(container)
+        context.insert(journal("목표 없음", daysAgo: 20, reached: true))
+        context.insert(journal("물 마시기", daysAgo: 30, reached: true))
+        try context.save()
+
+        LegacyNoGoal.clear(in: context)
+
+        let journals = try context.fetch(FetchDescriptor<JournalData>())
+        XCTAssertEqual(Set(journals.map(\.subGoal)), [nil, "물 마시기"])
+        XCTAssertEqual(ProgressObserver.recentSuccess(journals: journals)?.goal, "물 마시기")
     }
 }
