@@ -4,6 +4,183 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.51.1
+
+### App Store (en, en)
+
+Your direction now saves as a life goal
+Deleted records no longer come back
+Fixed passcode setup not responding
+Recommend the app to friends from Settings
+
+### 앱스토어 (한국어)
+
+목표를 적으며 정한 방향이 삶의 목표로 남아요
+지운 기록이 다시 나타나던 문제를 고쳤어요
+비밀번호 설정이 눌리지 않던 문제를 고쳤어요
+설정에서 친구에게 앱을 소개할 수 있어요
+
+### App Store (en-GB)
+
+Your direction now saves as a life goal
+Deleted records no longer come back
+Fixed passcode setup not responding
+Recommend the app to friends from Settings
+
+### App Store (zh-Hans, zh-Hans)
+
+写目标时定下的方向会保存为人生目标
+修复了已删除的记录重新出现的问题
+修复了无法设置密码的问题
+可在设置中把 App 推荐给朋友
+
+### App Store (zh-Hant, zh-Hant)
+
+寫目標時定下的方向會儲存為人生目標
+修正已刪除的紀錄重新出現的問題
+修正無法設定密碼的問題
+可在設定中把 App 推薦給朋友
+
+### App Store (ja, ja)
+
+目標を書くときに決めた方向が人生の目標に残ります
+削除した記録が戻ってくる問題を修正しました
+パスコード設定が反応しない問題を修正しました
+設定から友だちにアプリを紹介できます
+
+### App Store (Russian, ru)
+
+Выбранное направление становится целью жизни
+Удалённые записи больше не возвращаются
+Исправлена настройка код-пароля
+Расскажите друзьям о приложении в настройках
+
+### App Store (Spanish, es)
+
+Tu rumbo se guarda ahora como meta de vida
+Los registros borrados ya no reaparecen
+Arreglado el ajuste del código de acceso
+Recomienda la app a tus amigos desde Ajustes
+
+### App Store (German, de)
+
+Deine Richtung wird jetzt zum Lebensziel
+Gelöschte Einträge tauchen nicht mehr auf
+Code-Einrichtung reagiert wieder
+Empfiehl die App in den Einstellungen weiter
+
+### App Store (French, fr)
+
+Votre cap devient désormais un objectif de vie
+Les notes supprimées ne réapparaissent plus
+Le réglage du code répond à nouveau
+Recommandez l'app depuis les réglages
+
+### App Store (Italian, it)
+
+La tua direzione diventa un obiettivo di vita
+Le note eliminate non ricompaiono più
+Risolto il blocco nell'impostare il codice
+Consiglia l'app agli amici dalle Impostazioni
+
+### App Store (pt-BR, pt-BR)
+
+Seu rumo agora fica salvo como meta de vida
+Registros apagados não voltam mais
+Corrigido o ajuste de código que não respondia
+Indique o app a amigos nos Ajustes
+
+### App Store (Thai, th)
+
+ทิศทางที่ตั้งไว้จะถูกเก็บเป็นเป้าหมายชีวิต
+แก้ไขบันทึกที่ลบแล้วกลับมาแสดงอีก
+แก้ไขการตั้งรหัสผ่านที่กดแล้วไม่ตอบสนอง
+แนะนำแอปให้เพื่อนได้จากการตั้งค่า
+
+### App Store (Vietnamese, vi)
+
+Hướng đi bạn chọn nay thành mục tiêu sống
+Bản ghi đã xóa không còn hiện lại
+Đã sửa lỗi không đặt được mật mã
+Giới thiệu ứng dụng cho bạn bè trong Cài đặt
+
+### App Store (Czech, cs)
+
+Zvolený směr se nově uloží jako životní cíl
+Smazané záznamy se už nevracejí
+Opraveno nastavení kódu, které nereagovalo
+Doporučte aplikaci přátelům v Nastavení
+
+### App Store (Danish, da)
+
+Din retning gemmes nu som et livsmål
+Slettede noter dukker ikke længere op igen
+Rettede kodeopsætning, der ikke reagerede
+Anbefal appen til venner i Indstillinger
+
+### App Store (Greek, el)
+
+Η κατεύθυνσή σας αποθηκεύεται ως στόχος ζωής
+Οι διαγραμμένες εγγραφές δεν επανέρχονται
+Διορθώθηκε η ρύθμιση κωδικού
+Προτείνετε την εφαρμογή σε φίλους
+
+### App Store (Finnish, fi)
+
+Suuntasi tallentuu nyt elämäntavoitteeksi
+Poistetut merkinnät eivät enää palaa
+Pääsykoodin asetus toimii taas
+Suosittele sovellusta ystäville asetuksista
+
+### App Store (Indonesian, id)
+
+Arah pilihanmu kini jadi tujuan hidup
+Catatan yang dihapus tidak muncul lagi
+Pengaturan kode sandi kini merespons
+Rekomendasikan app ke teman dari Pengaturan
+
+### App Store (Norwegian, nb)
+
+Retningen din lagres nå som et livsmål
+Slettede notater dukker ikke opp igjen
+Rettet kodeoppsett som ikke reagerte
+Anbefal appen til venner i Innstillinger
+
+### App Store (Dutch, nl)
+
+Je richting wordt nu bewaard als levensdoel
+Verwijderde notities komen niet meer terug
+Toegangscode instellen reageert weer
+Raad de app aan vrienden aan via Instellingen
+
+### App Store (Polish, pl)
+
+Obrany kierunek zapisuje się jako cel życiowy
+Usunięte wpisy już nie wracają
+Naprawiono ustawianie kodu
+Poleć aplikację znajomym w Ustawieniach
+
+### App Store (Swedish, sv)
+
+Din riktning sparas nu som ett livsmål
+Raderade anteckningar kommer inte tillbaka
+Fixade kodinställning som inte svarade
+Tipsa vänner om appen i Inställningar
+
+### App Store (Turkish, tr)
+
+Seçtiğin yön artık yaşam hedefin olur
+Silinen kayıtlar artık geri gelmiyor
+Yanıt vermeyen parola ayarı düzeltildi
+Uygulamayı Ayarlar'dan arkadaşlarına öner
+
+### App Store (Arabic, ar)
+
+وجهتك تُحفظ الآن كهدف حياة
+السجلات المحذوفة لم تعد تظهر من جديد
+إصلاح إعداد رمز الدخول الذي لا يستجيب
+أوصِ أصدقاءك بالتطبيق من الإعدادات
+
 ## 2026.50.3
 
 ### App Store (en, en)
