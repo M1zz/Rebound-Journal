@@ -4,6 +4,133 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.52.1
+
+### App Store (en)
+
+Fixed odd wording when no goal is set
+Smoother and more reliable overall
+
+### 앱스토어 (한국어)
+
+목표를 정하지 않았을 때 어색하던 문구를 고쳤어요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (en-GB)
+
+Fixed odd wording when no goal is set
+Smoother and more reliable overall
+
+### App Store (zh-Hans)
+
+修正了没有设定目标时的奇怪文字
+整体更稳定、更流畅
+
+### App Store (zh-Hant)
+
+修正了沒有設定目標時的奇怪文字
+整體更穩定、更流暢
+
+### App Store (ja)
+
+目標がないときの不自然な文を直しました
+全体の安定性と動きを改善しました
+
+### App Store (ru)
+
+Исправлен странный текст, когда цель не задана
+Приложение стало стабильнее и плавнее
+
+### App Store (es)
+
+Corregido un texto raro cuando no hay meta
+Más estable y fluida en general
+
+### App Store (de)
+
+Seltsamer Text ohne gesetztes Ziel behoben
+Insgesamt stabiler und flüssiger
+
+### App Store (fr)
+
+Corrigé un texte étrange sans objectif défini
+Plus stable et plus fluide
+
+### App Store (it)
+
+Corretto un testo strano senza obiettivo
+Più stabile e fluida in generale
+
+### App Store (pt-BR)
+
+Corrigido um texto estranho sem meta definida
+Mais estável e fluido no geral
+
+### App Store (th)
+
+แก้ข้อความแปลก ๆ เมื่อยังไม่ได้ตั้งเป้าหมาย
+ทำงานเสถียรและลื่นไหลขึ้น
+
+### App Store (vi)
+
+Sửa câu chữ lạ khi chưa đặt mục tiêu
+Ổn định và mượt mà hơn
+
+### App Store (cs)
+
+Opraven divný text, když není nastaven cíl
+Celkově stabilnější a plynulejší
+
+### App Store (da)
+
+Rettede mærkelig tekst når intet mål er sat
+Generelt mere stabil og smidig
+
+### App Store (el)
+
+Διορθώθηκε παράξενο κείμενο χωρίς στόχο
+Πιο σταθερή και ομαλή λειτουργία
+
+### App Store (fi)
+
+Korjattu outo teksti, kun tavoitetta ei ole
+Vakaampi ja sujuvampi kokonaisuus
+
+### App Store (id)
+
+Memperbaiki teks aneh saat belum ada target
+Lebih stabil dan lancar
+
+### App Store (nb)
+
+Rettet rar tekst når ingen mål er satt
+Mer stabil og jevnere i bruk
+
+### App Store (nl)
+
+Vreemde tekst zonder doel is hersteld
+Stabieler en soepeler in gebruik
+
+### App Store (pl)
+
+Poprawiono dziwny tekst, gdy brak celu
+Stabilniejsze i płynniejsze działanie
+
+### App Store (sv)
+
+Rättade konstig text när inget mål är satt
+Stabilare och smidigare överlag
+
+### App Store (tr)
+
+Hedef yokken çıkan tuhaf metin düzeltildi
+Daha kararlı ve akıcı çalışma
+
+### App Store (ar)
+
+أصلحنا نصًا غريبًا عند عدم تحديد هدف
+أداء أكثر استقرارًا وسلاسة
+
 ## 2026.51.1
 
 ### App Store (en, en)
