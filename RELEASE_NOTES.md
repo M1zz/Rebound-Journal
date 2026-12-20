@@ -36,27 +36,27 @@ Smoother and more reliable overall
 目標がないときの不自然な文を直しました
 全体の安定性と動きを改善しました
 
-### App Store (ru)
+### App Store (Russian)
 
 Исправлен странный текст, когда цель не задана
 Приложение стало стабильнее и плавнее
 
-### App Store (es)
+### App Store (Spanish)
 
 Corregido un texto raro cuando no hay meta
 Más estable y fluida en general
 
-### App Store (de)
+### App Store (German)
 
 Seltsamer Text ohne gesetztes Ziel behoben
 Insgesamt stabiler und flüssiger
 
-### App Store (fr)
+### App Store (French)
 
 Corrigé un texte étrange sans objectif défini
 Plus stable et plus fluide
 
-### App Store (it)
+### App Store (Italian)
 
 Corretto un testo strano senza obiettivo
 Più stabile e fluida in generale
@@ -66,67 +66,67 @@ Più stabile e fluida in generale
 Corrigido um texto estranho sem meta definida
 Mais estável e fluido no geral
 
-### App Store (th)
+### App Store (Thai)
 
 แก้ข้อความแปลก ๆ เมื่อยังไม่ได้ตั้งเป้าหมาย
 ทำงานเสถียรและลื่นไหลขึ้น
 
-### App Store (vi)
+### App Store (Vietnamese)
 
 Sửa câu chữ lạ khi chưa đặt mục tiêu
 Ổn định và mượt mà hơn
 
-### App Store (cs)
+### App Store (Czech)
 
 Opraven divný text, když není nastaven cíl
 Celkově stabilnější a plynulejší
 
-### App Store (da)
+### App Store (Danish)
 
 Rettede mærkelig tekst når intet mål er sat
 Generelt mere stabil og smidig
 
-### App Store (el)
+### App Store (Greek)
 
 Διορθώθηκε παράξενο κείμενο χωρίς στόχο
 Πιο σταθερή και ομαλή λειτουργία
 
-### App Store (fi)
+### App Store (Finnish)
 
 Korjattu outo teksti, kun tavoitetta ei ole
 Vakaampi ja sujuvampi kokonaisuus
 
-### App Store (id)
+### App Store (Indonesian)
 
 Memperbaiki teks aneh saat belum ada target
 Lebih stabil dan lancar
 
-### App Store (nb)
+### App Store (Norwegian Bokmål)
 
 Rettet rar tekst når ingen mål er satt
 Mer stabil og jevnere i bruk
 
-### App Store (nl)
+### App Store (Dutch)
 
 Vreemde tekst zonder doel is hersteld
 Stabieler en soepeler in gebruik
 
-### App Store (pl)
+### App Store (Polish)
 
 Poprawiono dziwny tekst, gdy brak celu
 Stabilniejsze i płynniejsze działanie
 
-### App Store (sv)
+### App Store (Swedish)
 
 Rättade konstig text när inget mål är satt
 Stabilare och smidigare överlag
 
-### App Store (tr)
+### App Store (Turkish)
 
 Hedef yokken çıkan tuhaf metin düzeltildi
 Daha kararlı ve akıcı çalışma
 
-### App Store (ar)
+### App Store (Arabic)
 
 أصلحنا نصًا غريبًا عند عدم تحديد هدف
 أداء أكثر استقرارًا وسلاسة
