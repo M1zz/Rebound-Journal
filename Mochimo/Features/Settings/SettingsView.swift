@@ -236,11 +236,12 @@ struct SettingsView: View {
         isShowingPaywall = true
     }
 
-    // MARK: - 요금제와 응원 (모찌모 프로 → 개발자 응원하기 → 선물하기 → 구매 복원)
+    // MARK: - 요금제와 응원 (모찌모 프로 → 내 회원 카드 → 개발자 응원하기 → 선물하기 → 구매 복원)
 
     private var proSection: some View {
         card {
             proRows
+            MemberCardRow()
             if let tipJar = store.tipJar {
                 TipRow(tipJar: tipJar)
             }
@@ -767,6 +768,41 @@ private struct GiftRows: View {
 /// 개발자 응원하기(팁). 요금제와 응원 카드 안, 프로 줄 아래에 선다. 아무것도 열지 않는다.
 /// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`). 문구는 LeeoKit 카탈로그(`LeeoTipText`)에 있다.
 /// ⚠️ 팁 엔진은 따로 관찰한다 — 상품이 앱이 뜬 뒤에 오는 것을 `LeeoStore` 는 알리지 않는다.
+/// 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다. 응원하기 줄과 같은 모양.
+private struct MemberCardRow: View {
+    @ObservedObject private var membership = LeeoMembership.shared
+
+    var body: some View {
+        if let grade = membership.grade {
+            Divider().padding(.horizontal)
+            NavigationLink {
+                LeeoMemberCardView<MochimoSpec>()
+                    .leeoStyle(.pebble)
+            } label: {
+                HStack {
+                    Image(systemName: "creditcard.fill")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 22, height: 22, alignment: .center)
+                        .foregroundStyle(grade.tint)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(LeeoMemberCardText.entry).font(.body)
+                        Text(grade.title)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.forward")
+                }
+                .foregroundStyle(.primary)
+                .padding()
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+    }
+}
+
 private struct TipRow: View {
     @ObservedObject var tipJar: LeeoTipJar
 
