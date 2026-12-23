@@ -27,6 +27,13 @@ struct MonthReview: Equatable {
     var topGoal: String?
     /// 이달의 한 줄 — 해낸 날 남긴 느낀 점 가운데 가장 최근 것. 없으면 아무 날의 가장 최근 것.
     var line: String?
+    /// 그달의 기분을 날짜 순서로. 하루에 하나 — 그날 마지막으로 남긴 것. 0(힘듦) ~ 4(좋음).
+    var moods: [Mood] = []
+
+    struct Mood: Equatable {
+        var day: Date
+        var value: Int
+    }
 
     var isEmpty: Bool { recordedDays == 0 }
 
@@ -48,6 +55,12 @@ struct MonthReview: Equatable {
 
         review.line = inMonth.filter(\.isGoalInUnwrapped).lazy.compactMap { nonEmpty($0.review) }.first
             ?? inMonth.lazy.compactMap { nonEmpty($0.review) }.first
+
+        // inMonth 는 최근 것부터라 날마다 처음 만나는 것이 그날의 마지막 기분이다.
+        let byDay = Dictionary(inMonth.compactMap { journal in
+            journal.emotionValue.map { (calendar.startOfDay(for: journal.dateUnwrapped), min(max($0, 0), 4)) }
+        }, uniquingKeysWith: { latest, _ in latest })
+        review.moods = byDay.map { Mood(day: $0.key, value: $0.value) }.sorted { $0.day < $1.day }
         return review
     }
 
@@ -86,6 +99,8 @@ struct MonthReviewView: View {
                             }
                         } else {
                             counts(review)
+                            // 하나뿐이면 흐름이 아니다.
+                            if review.moods.count > 1 { MoodFlow(moods: review.moods) }
                             if let goal = review.topGoal {
                                 block(title: String(localized: "가장 많이 붙든 목표"), text: goal)
                             }
@@ -196,13 +211,57 @@ struct MonthReviewView: View {
         SoftCard {
             VStack(alignment: .leading, spacing: 8) {
                 Text(title)
-                    .font(PebbleTheme.label(12))
+                    .font(PebbleTheme.label(17))
                     .foregroundStyle(PebbleTheme.inkFaint)
                 Text(text)
-                    .font(PebbleTheme.body(16))
+                    .font(PebbleTheme.body(17))
                     .foregroundStyle(PebbleTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+}
+
+/// 그달의 기분을 징검돌로 놓는다. 좋은 날은 높고 밝게, 힘든 날은 낮고 짙게 — 색을 못 가려도 높낮이로 읽힌다.
+/// 평균도 점수도 적지 않는다. 기록이 없는 날은 비워 두지 않고 다음 돌로 잇는다.
+private struct MoodFlow: View {
+    let moods: [MonthReview.Mood]
+
+    private static let colors = [PebbleTheme.pebbleShade, PebbleTheme.pebbleMid, PebbleTheme.sproutLit,
+                                 PebbleTheme.mochi, PebbleTheme.sunlight]
+
+    var body: some View {
+        SoftCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("기분 흐름")
+                    .font(PebbleTheme.label(17))
+                    .foregroundStyle(PebbleTheme.inkFaint)
+                HStack(spacing: 2) {
+                    ForEach(moods, id: \.day) { mood in
+                        Ellipse()
+                            .fill(Self.colors[mood.value])
+                            .overlay { Ellipse().strokeBorder(PebbleTheme.inkFaint.opacity(0.35), lineWidth: 1) }
+                            .frame(maxWidth: 28)
+                            .frame(height: 14)
+                            .offset(y: CGFloat(2 - mood.value) * 13)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .frame(height: 70)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("기분 흐름"))
+        .accessibilityValue(Text(verbatim: spoken))
+    }
+
+    /// "11월 3일 괜찮아요, 11월 5일 좋아요"
+    private var spoken: String {
+        let steps = ConversationScript.emotionSteps
+        return moods.map { mood in
+            let day = mood.day.formatted(.dateTime.month().day().locale(AppLanguage.locale))
+            return "\(day) \(steps[mood.value].label)"
+        }
+        .joined(separator: ", ")
     }
 }
