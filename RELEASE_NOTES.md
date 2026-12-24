@@ -4,6 +4,133 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.52.2
+
+### App Store (en)
+
+Look back on a month of moods as stepping stones
+Plus and Pro members get a card in Settings
+
+### 앱스토어 (한국어)
+
+한 달의 기분을 징검돌로 돌아봐요
+구매한 분은 설정에서 회원 카드를 볼 수 있어요
+
+### App Store (en-GB)
+
+Look back on a month of moods as stepping stones
+Plus and Pro members get a card in Settings
+
+### App Store (zh-Hans)
+
+用踏脚石回顾一个月的心情
+Plus 和 Pro 用户可在设置中查看会员卡
+
+### App Store (zh-Hant)
+
+用踏腳石回顧一個月的心情
+Plus 和 Pro 用戶可在設定中查看會員卡
+
+### App Store (ja)
+
+ひと月の気分を飛び石で振り返れます
+PlusとProの方は設定で会員カードを見られます
+
+### App Store (Russian)
+
+Настроение месяца в виде дорожки из камней
+У владельцев Plus и Pro есть карта в настройках
+
+### App Store (Spanish)
+
+Repasa el ánimo del mes piedra a piedra
+Con Plus o Pro tienes tu tarjeta en Ajustes
+
+### App Store (German)
+
+Blick zurück: ein Monat Stimmung als Trittsteine
+Mit Plus oder Pro gibt es eine Mitgliedskarte
+
+### App Store (French)
+
+Revoyez l’humeur du mois, pierre après pierre
+Avec Plus ou Pro, votre carte est dans Réglages
+
+### App Store (Italian)
+
+Rivedi l’umore del mese, sasso dopo sasso
+Con Plus o Pro hai la tua tessera in Impostazioni
+
+### App Store (pt-BR)
+
+Reveja o humor do mês, pedra por pedra
+Quem tem Plus ou Pro vê seu cartão nos Ajustes
+
+### App Store (Thai)
+
+ย้อนดูอารมณ์ทั้งเดือนเป็นก้อนหินทางเดิน
+ผู้ใช้ Plus และ Pro ดูบัตรสมาชิกได้ในการตั้งค่า
+
+### App Store (Vietnamese)
+
+Nhìn lại tâm trạng cả tháng như những viên đá
+Người dùng Plus và Pro có thẻ hội viên ở Cài đặt
+
+### App Store (Czech)
+
+Ohlédněte se za náladami měsíce kámen po kameni
+S Plus nebo Pro máte v Nastavení členskou kartu
+
+### App Store (Danish)
+
+Se månedens humør som trædesten
+Med Plus eller Pro får du et medlemskort
+
+### App Store (Greek)
+
+Δες τη διάθεση του μήνα, πέτρα την πέτρα
+Με Plus ή Pro έχεις κάρτα μέλους στις Ρυθμίσεις
+
+### App Store (Finnish)
+
+Katso kuukauden mielialat askelkivinä
+Plus- ja Pro-käyttäjillä on jäsenkortti
+
+### App Store (Indonesian)
+
+Tengok suasana hati sebulan sebagai batu pijakan
+Pengguna Plus dan Pro punya kartu di Pengaturan
+
+### App Store (Norwegian Bokmål)
+
+Se månedens humør som steiner i en sti
+Med Plus eller Pro får du et medlemskort
+
+### App Store (Dutch)
+
+Kijk terug op een maand stemmingen als stapstenen
+Met Plus of Pro heb je een ledenkaart
+
+### App Store (Polish)
+
+Spójrz na nastroje miesiąca kamień po kamieniu
+Masz Plus lub Pro? Karta czeka w Ustawieniach
+
+### App Store (Swedish)
+
+Se månadens humör som stenar på en stig
+Med Plus eller Pro får du ett medlemskort
+
+### App Store (Turkish)
+
+Bir ayın ruh haline taş taş geri bakın
+Plus ve Pro kullanıcılarının kartı Ayarlar'da
+
+### App Store (Arabic)
+
+استرجع مزاج شهر كامل حجراً بعد حجر
+لمشتركي Plus وPro بطاقة عضوية في الإعدادات
+
 ## 2026.52.1
 
 ### App Store (en)
