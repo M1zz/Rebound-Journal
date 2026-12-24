@@ -15,3 +15,6 @@ xcuserdata/
 
 # 미리보기 영상 녹화 원본 (scripts/take_demo_video.sh)
 docs/screenshots/raw/video/
+DerivedData/
+__pycache__/
+*.xcresult
