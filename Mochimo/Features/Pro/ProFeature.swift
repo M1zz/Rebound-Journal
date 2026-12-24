@@ -89,25 +89,39 @@ extension View {
 private struct ProPaywallModifier: ViewModifier {
     @Binding var isPresented: Bool
     let feature: ProFeature?
-    @EnvironmentObject private var store: LeeoStore
 
     func body(content: Content) -> some View {
-        content.sheet(isPresented: $isPresented) {
-            LeeoPaywallView<MochimoSpec>(
-                title: feature == nil ? String(localized: "모찌모 프로") : nil,
-                // 사는 방법(평생 · 구독)은 혜택 목록 마지막 줄에 있다. 부제에서 되풀이하지 않는다.
-                subtitle: feature == nil ? String(localized: "무료로 쓰던 건 그대로, 몇 가지가 더 열려요.") : nil,
-                features: ProFeature.benefits,
-                leadFeature: feature,
-                onPurchased: {
-                    // 페이월은 자기 스토어로 산다. 앱 쪽 스토어는 따로 다시 읽어야
-                    // 닫히자마자 잠금이 풀린 것이 보인다.
-                    Task { await store.refreshEntitlements() }
-                }
-            )
-            .leeoStyle(.pebble)
-            .arabicLayout()
-        }
+        content.sheet(isPresented: $isPresented) { ProPaywall(feature: feature) }
+    }
+}
+
+struct ProPaywall: View {
+    var feature: ProFeature?
+    @EnvironmentObject private var store: LeeoStore
+
+    var body: some View {
+        LeeoPaywallView<MochimoSpec>(
+            title: feature == nil ? String(localized: "모찌모 프로") : nil,
+            // 사는 방법(평생 · 구독)은 혜택 목록 마지막 줄에 있다. 부제에서 되풀이하지 않는다.
+            subtitle: feature == nil ? String(localized: "무료로 쓰던 건 그대로, 몇 가지가 더 열려요.") : nil,
+            features: ProFeature.benefits,
+            leadFeature: feature,
+            onPurchased: {
+                // 페이월은 자기 스토어로 산다. 앱 쪽 스토어는 따로 다시 읽어야
+                // 닫히자마자 잠금이 풀린 것이 보인다.
+                Task { await store.refreshEntitlements() }
+            }
+        )
+        .leeoStyle(.pebble)
+        .arabicLayout()
+    }
+}
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoMemberCardView)
+
+extension LeeoPlan {
+    static var mochimoPro: LeeoPlan {
+        LeeoPlan(id: "pro", name: String(localized: "프로"), features: ProFeature.allCases.map { .init($0) })
     }
 }
 

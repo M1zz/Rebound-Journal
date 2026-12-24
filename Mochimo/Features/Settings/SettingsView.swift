@@ -241,7 +241,7 @@ struct SettingsView: View {
     private var proSection: some View {
         card {
             proRows
-            MemberCardRow()
+            MemberCardRow(hasPro: store.hasPro)
             if let tipJar = store.tipJar {
                 TipRow(tipJar: tipJar)
             }
@@ -770,13 +770,14 @@ private struct GiftRows: View {
 /// ⚠️ 팁 엔진은 따로 관찰한다 — 상품이 앱이 뜬 뒤에 오는 것을 `LeeoStore` 는 알리지 않는다.
 /// 내 회원 카드 — 요금제를 산 사람에게만 선다. 응원하기 줄과 같은 모양.
 private struct MemberCardRow: View {
+    let hasPro: Bool
     @ObservedObject private var membership = LeeoMembership.shared
 
     var body: some View {
-        if let grade = membership.grade {
+        if hasPro, let grade = LeeoCardGrade.of(planID: LeeoPlan.mochimoPro.id, supporter: membership.supporter) {
             Divider().padding(.horizontal)
             NavigationLink {
-                LeeoMemberCardView<MochimoSpec>()
+                LeeoMemberCardView<MochimoSpec>(.mochimoPro) { ProPaywall() }
                     .leeoStyle(.pebble)
             } label: {
                 HStack {
@@ -786,7 +787,7 @@ private struct MemberCardRow: View {
                         .frame(width: 22, height: 22, alignment: .center)
                         .foregroundStyle(grade.tint)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(membership.cardTitle).font(.body)
+                        Text(verbatim: LeeoPlan.mochimoPro.name).font(.body)
                         Text(LeeoMemberCardText.entry)
                             .font(.body)
                             .foregroundStyle(.secondary)
