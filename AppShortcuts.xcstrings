@@ -48,7 +48,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kirjaa ${goal} ${applicationName}iin"
+            "value" : "Kirjaa ${goal} sovellukseen ${applicationName}"
           }
         },
         "fr" : {
@@ -196,7 +196,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kirjaa päivän askel ${applicationName}iin"
+            "value" : "Kirjaa päivän askel sovellukseen ${applicationName}"
           }
         },
         "fr" : {
@@ -344,13 +344,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mikä on seuraava askeleeni tavoitteessa ${goal} ${applicationName}ssa"
+            "value" : "Mikä on seuraava askeleeni tavoitteessa ${goal} sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quelle est ma prochaine étape pour ${goal} dans ${applicationName}"
+            "value" : "Quel est mon prochain pas pour ${goal} dans ${applicationName}"
           }
         },
         "id" : {
@@ -404,7 +404,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Что я хотел попробовать дальше в ${goal} в ${applicationName}"
+            "value" : "Какой следующий шаг по цели ${goal} в ${applicationName}"
           }
         },
         "sv" : {
@@ -456,7 +456,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Co jsem chtěl příště zkusit v ${applicationName}"
+            "value" : "Co mám příště zkusit v ${applicationName}"
           }
         },
         "da" : {
@@ -492,7 +492,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitä aioin kokeilla seuraavaksi ${applicationName}ssa"
+            "value" : "Mitä aioin kokeilla seuraavaksi sovelluksessa ${applicationName}"
           }
         },
         "fr" : {
@@ -540,7 +540,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Co miałem spróbować następnym razem w ${applicationName}"
+            "value" : "Co mam spróbować następnym razem w ${applicationName}"
           }
         },
         "pt-BR" : {
@@ -552,7 +552,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Что я собирался попробовать дальше в ${applicationName}"
+            "value" : "Что попробовать дальше в ${applicationName}"
           }
         },
         "sv" : {

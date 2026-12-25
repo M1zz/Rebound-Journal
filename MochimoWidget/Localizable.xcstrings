@@ -214,7 +214,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Di sisimu"
+            "value" : "Di sisi Anda"
           }
         },
         "it" : {
@@ -314,7 +314,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radost"
+            "value" : "Mám radost"
           }
         },
         "da" : {
@@ -386,13 +386,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blij"
+            "value" : "Is blij"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radość"
+            "value" : "Cieszę się"
           }
         },
         "pt-BR" : {
@@ -1880,7 +1880,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Słowo od Mochima. Dotknij, aby zapisać dzisiejszy dzień."
+            "value" : "Słowo od Mochimo. Stuknij, aby zapisać dzisiejszy dzień."
           }
         },
         "pt-BR" : {
@@ -3592,13 +3592,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryk, så lytter din mochi-ven med det samme. Fortæl om din dag uden at skrive."
+            "value" : "Tryk, så lytter Mochi med det samme. Fortæl om din dag uden at skrive."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tippen, und dein Mochi-Freund hört sofort zu. Erzähl von deinem Tag, ganz ohne Tippen."
+            "value" : "Tippe, und Mochi hört sofort zu. Erzähl von deinem Tag – ganz ohne Tastatur."
           }
         },
         "el" : {
@@ -3622,7 +3622,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca y tu amigo mochi te escucha al instante. Cuenta tu día en voz alta, sin escribir."
+            "value" : "Toca y tu compañero mochi te escucha al instante. Cuenta tu día en voz alta, sin escribir."
           }
         },
         "fi" : {
@@ -3640,7 +3640,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ketuk, teman mochi langsung mendengarkan. Ceritakan harimu dengan suara, tanpa mengetik."
+            "value" : "Ketuk, teman mochi langsung mendengarkan. Ceritakan hari Anda dengan suara, tanpa mengetik."
           }
         },
         "it" : {
@@ -3670,7 +3670,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tik en je mochi-vriendje luistert meteen. Vertel over je dag, zonder te typen."
+            "value" : "Tik en Mochi luistert meteen. Vertel over je dag, zonder te typen."
           }
         },
         "pl" : {
@@ -3694,7 +3694,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tryck så lyssnar din mochi-kompis direkt. Berätta om din dag högt, utan att skriva."
+            "value" : "Tryck så lyssnar Mochi direkt. Berätta om din dag högt, utan att skriva."
           }
         },
         "th" : {
