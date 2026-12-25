@@ -9,6 +9,7 @@
 //  털어놓은 것이 어디로 사라지지 않았다는 게 눈에 보인다 (§7).
 //
 
+import Combine
 import SwiftUI
 
 // MARK: - 말풍선

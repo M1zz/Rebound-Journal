@@ -9,6 +9,7 @@
 //   2. 비밀번호 잠금. 막힌 얘기를 적어두는 앱이라 이건 오히려 더 중요하다.
 //
 
+import CoreData
 import SwiftUI
 import SwiftData
 import LeeoKit
