@@ -268,13 +268,14 @@ struct MochimoShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: LogStepIntent(),
-            phrases: ["Log \(\.$goal) in \(.applicationName)", "Log today’s step in \(.applicationName)"],
+            phrases: ["Save my step for today in \(.applicationName)", "Log \(\.$goal) in \(.applicationName)", "Log today’s step in \(.applicationName)"],
             shortTitle: "Log Today’s Step",
             systemImageName: "figure.walk"
         )
         AppShortcut(
             intent: NextPlanIntent(),
             phrases: [
+                "What’s my next step in \(.applicationName)",
                 "What’s my next step for \(\.$goal) in \(.applicationName)",
                 "What did I plan to try next in \(.applicationName)"
             ],
