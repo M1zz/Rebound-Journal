@@ -17,6 +17,10 @@ mkdir -p "$OUT"
 xcrun simctl ui "$D" appearance light
 xcrun simctl status_bar "$D" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 >/dev/null 2>&1 || true
 
+# 한 주 화면은 이번 주만 보인다. 일요일에 찍으면 월요일부터 세어 일곱 칸이 다 찬다(토요일은 일요일 시작인 언어가 그대로 찬다)
+WEEK=""
+[ "$(date +%u)" = 7 ] && WEEK="@fw=mon"
+
 for loc in "$@"; do
   lang="$loc"; [ "$loc" = "en-US" ] && lang="en"
   echo "── $loc"
@@ -27,7 +31,7 @@ for loc in "$@"; do
   xcrun simctl spawn "$D" defaults write $BID leeo.celebration.done -array welcome tier.pro
   launch() {
     xcrun simctl launch --terminate-running-process "$D" $BID -shot "$1" -LeeoSaleOff YES \
-      -AppleLanguages "($lang)" -AppleLocale "${lang//-/_}" >/dev/null
+      -AppleLanguages "($lang)" -AppleLocale "${lang//-/_}$WEEK" >/dev/null
   }
   # 한 번 켰다 끈다. 첫 실행의 준비 동작이 녹화에 섞이지 않게 한다
   launch home; sleep 8

@@ -46,8 +46,8 @@ SKIP = [0.0, 2.3, 0.6]
 LAST_HOLD = 3.3          # 마지막 장면이 실제로 바뀐 뒤 보여 줄 길이
 # 글이 짧은 언어는 대화가 일찍 끝나 마무리 카드가 몇 초씩 멈춰 있다(중국어 8초). 자동 재생에서 멈춘 화면은
 # 보는 사람을 놓치므로, 이 언어들은 장면 안에서 멈춘 구간을 STILL_KEEP 초만 남긴다. 언어마다 길이가 달라진다.
-# 영어는 승인한 초안 그대로 두려고 넣지 않는다.
-TRIM_STILL = {"ko", "zh-Hans"}
+# 먼저 만든 영어 · 일본어 · 스페인어는 승인한 그대로 둔다.
+TRIM_STILL = LANG not in {"en-US", "ja", "es"}
 STILL_KEEP = 1.5
 END_CARD = 2.2
 MIN_TOTAL = 15.4         # App Store 는 15초 미만을 받지 않는다. 장면이 짧게 잡히면 끝 화면을 늘린다
@@ -76,6 +76,82 @@ COPY = {
            # 스페인은 주가 월요일에 시작해 토요일에 찍으면 일요일 칸이 빈다. '일곱 개' 라고 하지 않는다
            "Cada día de tu semana, un mochi",
            ("Mochimo", "Tu diario de emociones más blandito")],
+    "de": ["Dein Mochi-Freund fragt zuerst",
+           "Er freut sich mit, wenn es klappt",
+           "Deine Woche als sieben Mochis",
+           ("Mochimo", "Tagebuch mit knuddeligem Freund")],
+    "fr": ["Votre ami mochi parle le premier",
+           "Il fête chaque réussite avec vous",
+           "Votre semaine en sept petits mochis",
+           ("Mochimo", "Un ami moelleux à qui parler")],
+    "it": ["Il tuo amico mochi parla per primo",
+           "Festeggia con te ogni traguardo",
+           "La tua settimana in sette mochi",
+           ("Mochimo", "Parla con un amico morbidoso")],
+    "pt-BR": ["Seu amigo mochi fala primeiro",
+              "Comemora com você cada conquista",
+              "Sua semana em sete mochis",
+              ("Mochimo", "Converse com um amigo fofinho")],
+    "ru": ["Друг-моти начнёт разговор первым",
+           "Радуется с вами в удачные дни",
+           "Ваша неделя в семи моти",
+           ("Mochimo", "Разбор дня с мягким другом")],
+    "th": ["เพื่อนโมจิทักก่อนเสมอ",
+           "วันที่ทำได้ ก็ดีใจไปด้วยกัน",
+           "ทั้งสัปดาห์เป็นโมจิเจ็ดลูก",
+           ("Mochimo", "คุยกับเพื่อนโมจินุ่มนิ่ม")],
+    "vi": ["Bạn mochi luôn mở lời trước",
+           "Cùng bạn vui những ngày làm được",
+           "Một tuần là bảy viên mochi",
+           ("Mochimo", "Nhìn lại ngày cùng bé mochi")],
+    "zh-Hant": ["麻糬小夥伴會先開口",
+                "做到的日子，陪你一起開心",
+                "一週時光，化作七顆麻糬",
+                ("Mochimo", "和軟Q麻糬好友一起回顧每一天")],
+    "cs": ["Mochi kamarád promluví první",
+           "Raduje se s vámi, když se daří",
+           "Váš týden jako sedm mochi",
+           ("Mochimo", "Den s měkoučkým kamarádem")],
+    "da": ["Din mochi-ven taler først",
+           "Glæder sig med dig, når det lykkes",
+           "Din uge som syv små mochi",
+           ("Mochimo", "Se tilbage med en blød ven")],
+    "el": ["Ο φίλος σου mochi μιλά πρώτος",
+           "Χαίρεται μαζί σου για κάθε βήμα",
+           "Η εβδομάδα σου σε επτά mochi",
+           ("Mochimo", "Κουβέντα με έναν αφράτο φίλο")],
+    "fi": ["Mochi-ystävä puhuu ensin",
+           "Iloitsee kanssasi, kun onnistut",
+           "Viikkosi seitsemänä mochina",
+           ("Mochimo", "Päivä pehmeän ystävän kanssa")],
+    "id": ["Teman mochi menyapa lebih dulu",
+           "Ikut senang saat Anda berhasil",
+           "Seminggu jadi tujuh mochi mungil",
+           ("Mochimo", "Ngobrol dengan teman mochi")],
+    "nb": ["Mochi-vennen snakker først",
+           "Gleder seg med deg når det lykkes",
+           "Uka di som sju små mochi",
+           ("Mochimo", "Se tilbake med en myk venn")],
+    "nl": ["Uw mochivriendje praat als eerste",
+           "Viert elk succes met u mee",
+           "Uw week als zeven mochi's",
+           ("Mochimo", "Terugblik met een zacht maatje")],
+    "pl": ["Przyjaciel mochi pyta pierwszy",
+           "Cieszy się z tobą w udane dni",
+           "Twój tydzień w siedmiu mochi",
+           ("Mochimo", "Dzień z mięciutkim kumplem")],
+    "sv": ["Din mochivän pratar först",
+           "Gläds med dig när det går vägen",
+           "Din vecka som sju små mochi",
+           ("Mochimo", "Se tillbaka med en mjuk vän")],
+    "tr": ["Mochi dostunuz ilk o konuşur",
+           "Başardığınızda sizinle sevinir",
+           "Haftanız yedi küçük mochi",
+           ("Mochimo", "Yumuşacık bir dostla sohbet")],
+    "ar": ["صديقك الموتشي يبدأ الحديث أولًا",
+           "يفرح معك بالأيام التي نجحت فيها",
+           "أسبوعك في سبع قطع موتشي",
+           ("Mochimo", "راجع يومك مع صديق طريّ ولطيف")],
 }
 
 # 자막 띠: 상태 막대 아래 머리 줄(제목 · 단추) 자리를 덮는다
@@ -174,10 +250,12 @@ html, body {{ margin:0; width:{W}px; height:{H}px; background:transparent; overf
 """
 # ⚠️ 헤드리스 Chrome 은 -apple-system 을 못 찾아 다음 글꼴(Apple SD Gothic Neo)로 그린다. 거기엔 á · ñ 같은 악센트 글자가
 #    없어 그 글자만 다른 글꼴로 튀고, 한자 · 가나도 한국어 모양으로 섞인다. 언어마다 그 언어 글꼴을 앞에 둔다(영어 · 한국어는 그대로).
-LEAD_FONT = {"ja": "Hiragino Sans", "zh-Hans": "PingFang SC", "zh-Hant": "PingFang TC", "th": "Thonburi"}.get(
+LEAD_FONT = {"ja": "Hiragino Sans", "zh-Hans": "PingFang SC", "zh-Hant": "PingFang TC", "th": "Thonburi", "ar": "Geeza Pro"}.get(
     LANG, None if LANG in ("en-US", "ko") else "Helvetica Neue")
 if LEAD_FONT:
     BASE_CSS += f'html, body {{ font-family:"{LEAD_FONT}", sans-serif; }}\n'
+if LANG == "ar":      # 오른쪽부터 쓰고, 자간을 주면 이어 쓰는 글자가 끊긴다
+    BASE_CSS += "html, body { direction:rtl; } .line, .name { letter-spacing:0 !important; }\n"
 
 
 def caption_html(line: str) -> str:
@@ -218,7 +296,7 @@ def main():
         cuts = [start] + [snap(cfr, start + s) for s in SCENES[1:]]
         scenes = [(c + k, e) for c, k, e in zip(cuts, SKIP, cuts[1:] + [cuts[-1] + SKIP[-1] + LAST_HOLD])]
         # 장면마다 조각 하나. 멈춘 구간을 덜어 내는 언어는 장면 하나가 여러 조각이 된다(마지막 장면은 그대로)
-        groups = [drop_still(cfr, a, b) if LANG in TRIM_STILL and i < len(scenes) - 1 else [(a, b)]
+        groups = [drop_still(cfr, a, b) if TRIM_STILL and i < len(scenes) - 1 else [(a, b)]
                   for i, (a, b) in enumerate(scenes)]
         pieces = [p for g in groups for p in g]
         marks, clip = [], 0.0
