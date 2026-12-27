@@ -37,7 +37,6 @@
 		586F22902A33861D004C7410 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 586F228F2A33861D004C7410 /* Assets.xcassets */; };
 		586F22932A33861D004C7410 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 586F22922A33861D004C7410 /* Preview Assets.xcassets */; };
 		586F229B2A3387AF004C7410 /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 586F229A2A3387AF004C7410 /* DataManager.swift */; };
-		586F22A02A338990004C7410 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 586F229F2A338990004C7410 /* AppConfig.swift */; };
 		5878968440883284892A95D6 /* PebbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51F995B506A6AF31E454ED76 /* PebbleView.swift */; };
 		589DCCB02D04B887003F86E5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 589DCCAF2D04B887003F86E5 /* AppDelegate.swift */; };
 		58D6706D2BD01BBE00F581E2 /* String+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58D6706C2BD01BBE00F581E2 /* String+Extension.swift */; };
@@ -164,7 +163,6 @@
 		586F228F2A33861D004C7410 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		586F22922A33861D004C7410 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		586F229A2A3387AF004C7410 /* DataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataManager.swift; sourceTree = "<group>"; };
-		586F229F2A338990004C7410 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		589DCCAF2D04B887003F86E5 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		58D6706C2BD01BBE00F581E2 /* String+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extension.swift"; sourceTree = "<group>"; };
 		58D6706E2BD01BDE00F581E2 /* Date+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extension.swift"; sourceTree = "<group>"; };
@@ -803,7 +801,6 @@
 		D94A8AA9A7E2EDD3AD4B7FE1 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				586F229F2A338990004C7410 /* AppConfig.swift */,
 				589DCCAF2D04B887003F86E5 /* AppDelegate.swift */,
 				586F228B2A33861C004C7410 /* MochimoApp.swift */,
 				A8CEB7F55F0C4DBCA5F58161 /* MochimoSpec.swift */,
@@ -1037,7 +1034,6 @@
 				58FAF68D2D01F0C8008BE152 /* SettingsView.swift in Sources */,
 				58D6706D2BD01BBE00F581E2 /* String+Extension.swift in Sources */,
 				C3A07BE92DBBF7120057D3C3 /* Database.xcdatamodeld in Sources */,
-				586F22A02A338990004C7410 /* AppConfig.swift in Sources */,
 				58D670772BD01F0400F581E2 /* Binding+Extension.swift in Sources */,
 				58FAF68F2D01F2C4008BE152 /* PasscodeView.swift in Sources */,
 				C3423FD02DD8F385000F2E4D /* SubGoalData.swift in Sources */,
@@ -1546,7 +1542,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.100.3;
+				minimumVersion = 4.2.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

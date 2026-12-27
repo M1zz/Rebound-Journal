@@ -70,18 +70,3 @@ extension MochimoSpec {
               detail: String(localized: "펼치는 아이폰에서 넓은 화면을 두 쪽으로 나눠 써요.", comment: "Roadmap item detail: foldable iPhone layout")),
     ]}
 }
-
-// MARK: - 화면
-
-/// 설정 ▸ 앞으로 만들 기능. "이런 기능이 있으면 좋겠어요" 는 기능 제안으로 시작하는 피드백 화면을 연다.
-struct RoadmapScreen: View {
-    @State private var showFeedback = false
-
-    var body: some View {
-        LeeoRoadmapView<MochimoSpec>(onSuggest: { showFeedback = true })
-            .leeoStyle(.pebble)
-            .navigationDestination(isPresented: $showFeedback) {
-                LeeoFeedbackView<MochimoSpec>(initialType: .feature)
-            }
-    }
-}

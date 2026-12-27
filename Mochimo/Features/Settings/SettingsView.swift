@@ -14,6 +14,7 @@ import LeeoKit
 struct SettingsView: View {
     @EnvironmentObject private var manager: DataManager
     @EnvironmentObject private var store: LeeoStore
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @Environment(\.modelContext) private var modelContext
     @Query private var journals: [JournalData]
@@ -50,11 +51,38 @@ struct SettingsView: View {
     private let speechStyleTip = SpeechStyleSettingTip()
 
     var body: some View {
-        // LeeoKit 지원 섹션과 사용 통계는 NavigationLink 로 열리므로 스택이 필요하다
         NavigationStack {
-            content
-                .background(PebbleTheme.canvas.ignoresSafeArea())
+            // 요금제와 응원 · 지원 · 정보 칸은 LeeoKit 이 모든 앱에서 같은 순서로 그린다. 여기는 이 앱만의 설정이다.
+            LeeoSettingsList(MochimoSpec.self) {
+                planSection
+            } content: {
+                buddySection
+                if AppLanguage.isKorean {
+                    // 존댓말·반말은 한국어에만 있는 구분이다. 다른 언어에서는
+                    // 고를 것이 없으므로 아예 내보내지 않는다.
+                    speechStyleSection
+                }
+                companionFeedbackSection
+                recordsSection
+                passcodeSection
+                dailyRemindersSection
+                usageSharingSection
+                if devMode { usageStatsSection }
+            }
+            .scrollContentBackground(.hidden)
+            .background(PebbleTheme.canvas.ignoresSafeArea())
+            .navigationTitle("설정")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("닫기", systemImage: "xmark") { dismiss() }
+                }
+            }
         }
+        .leeoStyle(.pebble)
+        .tint(PebbleTheme.key)
         .proPaywall(isPresented: $isShowingPaywall, feature: paywallFeature)
         .coverScreen(isPresented: $isSettingPasscode) {
             PasscodeView(setupMode: true)
@@ -112,123 +140,26 @@ struct SettingsView: View {
         }
     }
 
-    private var content: some View {
-        VStack(alignment: .center, spacing: 0) {
-            Capsule()
-                .frame(width: 50, height: 5)
-                .padding(12)
-                .foregroundStyle(.secondary)
-            ScrollView(.vertical, showsIndicators: false) {
-                Spacer(minLength: 5)
-                VStack {
-                    // 설정 화면에서 요금제와 응원은 언제나 맨 위다. 친구는 그 바로 아래에서 반긴다.
-                    sectionHeader(LeeoTipText.planSection)
-                    proSection
-                    sectionHeader(String(localized: "친구"))
-                    buddySection
-                    if AppLanguage.isKorean {
-                        // 존댓말·반말은 한국어에만 있는 구분이다. 다른 언어에서는
-                        // 고를 것이 없으므로 아예 내보내지 않는다.
-                        speechStyleSection
-                    }
-                    skinSection
-                    companionFeedbackSection
-                    sectionHeader(String(localized: "기록"))
-                    recordsSection
-                    sectionHeader(String(localized: "앱 비밀번호"))
-                    passcodeSection
-                    sectionHeader(String(localized: "매일 알림"))
-                    dailyRemindersSection
-                    sectionHeader(String(localized: "사용 통계"))
-                    usageSharingSection
-                    sectionHeader(String(localized: "소식을 퍼뜨리세요"))
-                    ratingShareSection
-                    sectionHeader(String(localized: "지원 및 개인정보 보호"))
-                    leeoSupportSection
-                }
-                .padding(.horizontal, 20)
-                Spacer(minLength: 100)
-            }
-        }
-        .padding(.top, 5)
-        .onAppear {
-            if !didConfigureTime {
-                didConfigureTime = true
-                if let storedTime = manager.reminderTime.time {
-                    remindersTime = storedTime
-                }
-            }
-        }
-    }
-
     // MARK: - 공용 조각
 
-    private func sectionHeader(_ title: String) -> some View {
-        HStack {
-            Text(title)
-                .font(.system(.body, weight: .medium))
-                .foregroundStyle(PebbleTheme.ink)
-                .accessibilityAddTraits(.isHeader)
-            Spacer()
-        }
-    }
-
-    private func card<Content: View>(bottomPadding: CGFloat = 40, @ViewBuilder _ content: () -> Content) -> some View {
-        VStack { content() }
-            .padding([.top, .bottom], 5)
-            .background(PebbleTheme.surface
-                .clipShape(RoundedRectangle(cornerRadius: PebbleTheme.cardRadius, style: .continuous))
-                .shadow(color: Color(red: 0.65, green: 0.44, blue: 0.16).opacity(0.09), radius: 14, y: 6))
-            .padding(.bottom, bottomPadding)
-    }
-
-    private func row(_ title: String, icon: String, locked: Bool = false, action: @escaping () -> Void) -> some View {
+    /// 눌러서 무언가를 하는 줄. 프로 전용이면 오른쪽에 '프로' 를 단다.
+    private func row(_ title: LocalizedStringKey, icon: String, locked: Bool = false, action: @escaping () -> Void) -> some View {
         Button {
             UIImpactFeedbackGenerator().impactOccurred()
             action()
         } label: {
             HStack {
-                rowIcon(icon)
-                Text(title).font(.body)
+                LeeoRowLabel(title, systemImage: icon)
                 Spacer()
-                if locked {
-                    proBadge
-                }
-                Image(systemName: "chevron.forward")
+                if locked { proBadge }
             }
-            .foregroundStyle(.primary)
-            .padding()
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-    }
-
-    private func toggleRow(_ title: String, icon: String, isOn: Binding<Bool>) -> some View {
-        HStack {
-            rowIcon(icon)
-            Text(title).font(.body)
-            Spacer()
-            // 제목은 옆 글자가 보여 주므로 감추되, VoiceOver 에는 읽히게 넘긴다.
-            Toggle(title, isOn: isOn).labelsHidden()
-        }
-        .foregroundStyle(.primary)
-        .padding()
-    }
-
-    private func rowIcon(_ name: String) -> some View {
-        Image(systemName: name)
-            .resizable()
-            .aspectRatio(contentMode: .fit)
-            .frame(width: 22, height: 22, alignment: .center)
     }
 
     private var proBadge: some View {
         Text("프로")
-            .font(PebbleTheme.label(11))
+            .font(.body)
             .foregroundStyle(PebbleTheme.key)
-            .padding(.horizontal, 7)
-            .padding(.vertical, 3)
-            .overlay(Capsule().strokeBorder(PebbleTheme.key.opacity(0.6), lineWidth: 1))
     }
 
     private func openPaywall(for feature: ProFeature?) {
@@ -236,106 +167,21 @@ struct SettingsView: View {
         isShowingPaywall = true
     }
 
-    // MARK: - 요금제와 응원 (모찌모 프로 → 내 회원 카드 → 개발자 응원하기 → 선물하기 → 구매 복원)
+    // MARK: - 요금제와 응원
 
-    private var proSection: some View {
-        card {
-            proRows
-            MemberCardRow(hasPro: store.hasPro)
-            if let tipJar = store.tipJar {
-                TipRow(tipJar: tipJar)
-            }
-            if let gift = store.gift, let last = store.gifts.last {
-                GiftRows(gift: gift, last: last, gifts: store.gifts, hasPro: store.hasPro)
-            }
-            Divider().padding(.horizontal)
-            restoreRow
+    private var planSection: some View {
+        LeeoPlanSection<MochimoSpec>(tiers: [LeeoPlan.mochimoPro.name], plan: store.hasPro ? .mochimoPro : nil,
+                                     tipJar: store.tipJar, gifts: giftsForSale) {
+            ProPaywall()
+        } manage: {
+            Button("구독 관리") { openSubscriptionManagement() }
         }
     }
 
-    @ViewBuilder
-    private var proRows: some View {
-        if store.hasPro {
-            // 프로를 쓰는 중에도 요금제를 다시 보고, 구독을 관리하고, 복원할 수 있어야 한다.
-            // 이 길이 없으면 이미 구독한 계정(심사용 샌드박스 계정 포함)으로는 요금제 화면에 닿을 수 없다.
-            HStack(spacing: 12) {
-                Image(systemName: "leaf.fill")
-                    .foregroundStyle(PebbleTheme.key)
-                Text("모찌모 프로를 쓰고 있어요. 고마워요.")
-                    .font(.body)
-                Spacer()
-            }
-            .padding()
-
-            Divider().padding(.horizontal)
-            proRow(icon: "list.bullet.rectangle", title: "요금제 보기") {
-                openPaywall(for: nil)
-            }
-
-            Divider().padding(.horizontal)
-            proRow(icon: "creditcard", title: "구독 관리") {
-                openSubscriptionManagement()
-            }
-        } else {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("모찌모 프로")
-                    .font(PebbleTheme.title(20))
-                    .foregroundStyle(PebbleTheme.ink)
-                Text("목표를 제한 없이 적고, 친구 색을 고르고, 기록을 파일로 간직해요. 한 번 사면 계속 써요.")
-                    .font(.subheadline)
-                    .foregroundStyle(PebbleTheme.inkSoft)
-                    .fixedSize(horizontal: false, vertical: true)
-                Button {
-                    openPaywall(for: nil)
-                } label: {
-                    Text("알아보기")
-                        .font(PebbleTheme.label(15))
-                        .foregroundStyle(PebbleTheme.onKey)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 9)
-                        .background(PebbleTheme.key, in: Capsule())
-                }
-                .buttonStyle(.plain)
-                .padding(.top, 4)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
-        }
-    }
-
-    private var restoreRow: some View {
-        Button {
-            Task { await store.restore() }
-        } label: {
-            HStack {
-                rowIcon("arrow.clockwise")
-                Text("구매 복원").font(.body)
-                Spacer()
-                if store.isRestoring { ProgressView() }
-            }
-            .foregroundStyle(.primary)
-            .padding()
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .disabled(store.isRestoring)
-    }
-
-    private func proRow(icon: String, title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack {
-                rowIcon(icon)
-                Text(title).font(.body)
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.body)
-                    .foregroundStyle(.tertiary)
-            }
-            .foregroundStyle(.primary)
-            .padding()
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
+    /// 파는 선물, 싼 것부터 (1개월 · 1년 · 평생). 선물 화면은 이 순서로 줄을 세우고 마지막 것을 골라 둔다.
+    private var giftsForSale: [LeeoGiftStore] {
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        return store.gifts.sorted { (terms.firstIndex(of: $0.config.term) ?? 0) < (terms.firstIndex(of: $1.config.term) ?? 0) }
     }
 
     private func openSubscriptionManagement() {
@@ -353,16 +199,10 @@ struct SettingsView: View {
     // 골라보기 전에 접는 사람이 있다. 조약돌이 실제로 하는 말을 밑에 깔아 두면
     // 고르기 전에 확인할 수 있다.
     private var speechStyleSection: some View {
-        card {
+        Section("말투") {
             VStack(alignment: .leading, spacing: 12) {
                 TipView(speechStyleTip)
                     .tipBackground(PebbleTheme.surface)
-
-                HStack {
-                    rowIcon("quote.bubble")
-                    Text("말투").font(.body)
-                    Spacer()
-                }
 
                 Picker("말투", selection: $speechStyle) {
                     ForEach(SpeechStyle.allCases) { style in
@@ -373,13 +213,11 @@ struct SettingsView: View {
 
                 // 고른 말투로 조약돌이 한마디 한다.
                 Text(speechStyle.sample)
-                    .font(.system(.subheadline, design: .serif))
+                    .font(.system(.body, design: .serif))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .animation(.easeOut(duration: 0.18), value: speechStyle)
             }
-            .foregroundStyle(.primary)
-            .padding()
         }
         // 저장소가 UserDefaults라 관찰 대상이 아니다. 아래 소리·촉감 토글과
         // 같은 이유로 화면 상태를 따로 들고 바뀔 때 옮겨 적는다.
@@ -394,29 +232,26 @@ struct SettingsView: View {
     // MARK: - 친구 (누구나)
 
     private var buddySection: some View {
-        card {
-            VStack(alignment: .leading, spacing: 12) {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 12) {
-                    ForEach(PebbleBuddy.allCases) { option in
-                        let isSelected = (PebbleBuddy(rawValue: chosenBuddy) ?? .default) == option
-                        Button {
-                            chosenBuddy = option.rawValue
-                            TypingFeedback.shared.tap()
-                        } label: {
-                            optionTile(isSelected: isSelected) {
-                                PebbleView(mood: .resting, size: 46)
-                                    .environment(\.pebbleBuddy, option)
-                            } caption: {
-                                Text(option.name).font(PebbleTheme.label(12))
-                            }
+        Section("친구") {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 12) {
+                ForEach(PebbleBuddy.allCases) { option in
+                    let isSelected = (PebbleBuddy(rawValue: chosenBuddy) ?? .default) == option
+                    Button {
+                        chosenBuddy = option.rawValue
+                        TypingFeedback.shared.tap()
+                    } label: {
+                        optionTile(isSelected: isSelected) {
+                            PebbleView(mood: .resting, size: 46)
+                                .environment(\.pebbleBuddy, option)
+                        } caption: {
+                            Text(option.name)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                 }
             }
-            .foregroundStyle(.primary)
-            .padding()
+            skinPicker
         }
     }
 
@@ -431,6 +266,9 @@ struct SettingsView: View {
             picture()
                 .frame(height: 62, alignment: .bottom)
             caption()
+                .font(.body)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .foregroundStyle(isSelected ? PebbleTheme.key : PebbleTheme.inkSoft)
         }
         .frame(maxWidth: .infinity)
@@ -450,24 +288,18 @@ struct SettingsView: View {
     //
     // 잠긴 결도 **그대로 보여 준다.** 무엇을 고를 수 있는지 봐야 고르고 싶어진다.
     // 눌렀을 때만 페이월이 뜨고, 고른 결은 기억해 둔다 — 산 뒤에 다시 고르지 않아도 된다.
-    private var skinSection: some View {
-        card {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    rowIcon("paintpalette")
-                    Text("색 고르기").font(.body)
-                    Spacer()
-                    if !store.hasPro { proBadge }
-                }
-
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 12) {
-                    ForEach(PebbleSkin.allCases) { option in
-                        skinOption(option)
-                    }
+    private var skinPicker: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("색 고르기")
+                Spacer()
+                if !store.hasPro { proBadge }
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 12) {
+                ForEach(PebbleSkin.allCases) { option in
+                    skinOption(option)
                 }
             }
-            .foregroundStyle(.primary)
-            .padding()
         }
     }
 
@@ -490,10 +322,9 @@ struct SettingsView: View {
             } caption: {
                 HStack(spacing: 3) {
                     if isLocked {
-                        Image(systemName: "lock.fill").font(.system(size: 9))
+                        Image(systemName: "lock.fill").imageScale(.small)
                     }
                     Text(option.name)
-                        .font(PebbleTheme.label(12))
                 }
             }
         }
@@ -507,10 +338,9 @@ struct SettingsView: View {
     // 소리와 진동을 따로 둔다. 늦은 밤처럼 소리는 껐지만 촉감은 남기고 싶은
     // 자리가 이 앱에서는 오히려 흔하다.
     private var companionFeedbackSection: some View {
-        card {
-            toggleRow(String(localized: "말할 때 소리"), icon: "speaker.wave.2", isOn: $voiceOn)
-            Divider().padding(.horizontal)
-            toggleRow(String(localized: "말할 때 진동"), icon: "hand.tap", isOn: $hapticOn)
+        Section {
+            Toggle(isOn: $voiceOn) { Label("말할 때 소리", systemImage: "speaker.wave.2") }
+            Toggle(isOn: $hapticOn) { Label("말할 때 진동", systemImage: "hand.tap") }
         }
         // 저장소가 UserDefaults라 관찰 대상이 아니다. 화면 상태를 따로 들고
         // 바뀔 때 옮겨 적는다. 계산 프로퍼티에 직접 Binding을 걸면 토글이
@@ -532,15 +362,12 @@ struct SettingsView: View {
     // MARK: - 기록 내보내기 (프로)
 
     private var recordsSection: some View {
-        card {
-            row(String(localized: "기록 내보내기"),
-                icon: "square.and.arrow.up",
-                locked: !store.hasPro) {
+        Section("기록") {
+            row("기록 내보내기", icon: "square.and.arrow.up", locked: !store.hasPro) {
                 exportRecords()
             }
-            Divider().padding(.horizontal)
-            row(String(localized: "모든 기록 지우기"), icon: "trash") {
-                isConfirmingErase = true
+            Button(role: .destructive) { isConfirmingErase = true } label: {
+                Label("모든 기록 지우기", systemImage: "trash").foregroundStyle(.red)
             }
         }
     }
@@ -576,25 +403,25 @@ struct SettingsView: View {
     // MARK: - 매일 알림
 
     private var dailyRemindersSection: some View {
-        card {
-            toggleRow(String(localized: "알림 켜기"), icon: "bell",
-                      isOn: $manager.enableReminders.onChange { _ in
-                          manager.scheduleDailyReminderIfNeeded()
-                      })
+        Section("매일 알림") {
+            Toggle(isOn: $manager.enableReminders.onChange { _ in
+                manager.scheduleDailyReminderIfNeeded()
+            }) { Label("알림 켜기", systemImage: "bell") }
             if manager.enableReminders {
-                Divider().padding(.horizontal)
-                HStack {
-                    rowIcon("clock")
-                    Text("시간").font(.body)
-                    Spacer()
-                    DatePicker(String(localized: "시간"), selection: $remindersTime.onChange { date in
-                        manager.reminderTime = date.reminderTimeStorage
-                        manager.scheduleDailyReminderIfNeeded()
-                    }, displayedComponents: .hourAndMinute)
-                    .labelsHidden()
+                DatePicker(selection: $remindersTime.onChange { date in
+                    manager.reminderTime = date.reminderTimeStorage
+                    manager.scheduleDailyReminderIfNeeded()
+                }, displayedComponents: .hourAndMinute) {
+                    Label("시간", systemImage: "clock")
                 }
-                .foregroundStyle(.primary)
-                .padding()
+            }
+        }
+        .onAppear {
+            if !didConfigureTime {
+                didConfigureTime = true
+                if let storedTime = manager.reminderTime.time {
+                    remindersTime = storedTime
+                }
             }
         }
     }
@@ -604,235 +431,41 @@ struct SettingsView: View {
     // **무엇을 보내는지 먼저 말하고, 그 옆에서 끌 수 있게 한다.** 기본은 보냄이다.
 
     private var usageSharingSection: some View {
-        card {
-            VStack(alignment: .leading, spacing: 0) {
-                toggleRow(String(localized: "익명 사용 통계 보내기"), icon: "chart.bar",
-                          isOn: Binding(get: { !usageOptOut }, set: { usageOptOut = !$0 }))
-                Text("앱을 연 날, 대화를 끝낸 날, 목표를 만든 것 같은 행동의 종류, 기록과 목표의 개수, 구매 화면을 본 것만 보냅니다. 적으신 내용은 한 글자도 나가지 않고, 누가 보냈는지는 이 기기에서 만든 무작위 번호로만 구분합니다.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding([.horizontal, .bottom])
+        Section {
+            Toggle(isOn: Binding(get: { !usageOptOut }, set: { usageOptOut = !$0 })) {
+                Label("익명 사용 통계 보내기", systemImage: "chart.bar")
             }
+        } header: {
+            Text("사용 통계")
+        } footer: {
+            Text("앱을 연 날, 대화를 끝낸 날, 목표를 만든 것 같은 행동의 종류, 기록과 목표의 개수, 구매 화면을 본 것만 보냅니다. 적으신 내용은 한 글자도 나가지 않고, 누가 보냈는지는 이 기기에서 만든 무작위 번호로만 구분합니다.")
+                .font(.body)
         }
     }
 
     // MARK: - 비밀번호
 
     private var passcodeSection: some View {
-        card {
-            row(String(localized: "비밀번호 설정"), icon: "circle.grid.3x3") {
+        Section("앱 비밀번호") {
+            row("비밀번호 설정", icon: "circle.grid.3x3") {
                 isSettingPasscode = true
             }
             if manager.savedPasscode.count == 4 {
-                Divider().padding(.horizontal)
-                row(String(localized: "비밀번호 삭제"), icon: "lock.slash") {
+                row("비밀번호 삭제", icon: "lock.slash") {
                     isConfirmingPasscodeRemoval = true
                 }
             }
         }
     }
 
-    // MARK: - 평점과 공유
-
-    private var ratingShareSection: some View {
-        card {
-            ShareLink(item: AppConfig.appStoreURL) {
-                HStack {
-                    rowIcon("square.and.arrow.up")
-                    Text(String(localized: "앱 공유하기")).font(.body)
-                    Spacer()
-                    Image(systemName: "chevron.forward")
-                }
-                .foregroundStyle(.primary)
-                .padding()
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-        }
-    }
-
-    // MARK: - LeeoKit 지원 (피드백·리뷰 + 사용 통계)
-
-    private var leeoSupportSection: some View {
-        VStack {
-            LeeoSupportSection<MochimoSpec>()
-                .foregroundColor(Color("TextColor"))
-                .padding()
-            NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
-                .foregroundColor(Color("TextColor"))
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-            if devMode {
-                usageStatsRow
-                    .foregroundColor(Color("TextColor"))
-                    .padding()
-            }
-        }
-        .padding([.top, .bottom], 5)
-        .background(PebbleTheme.surface.cornerRadius(PebbleTheme.cardRadius)
-            .shadow(color: Color.primary.opacity(0.07), radius: 10))
-    }
-
     /// FeedbackHub 로 올라간 사용 통계 대시보드 (개발자 모드에서만 보인다)
-    private var usageStatsRow: some View {
-        NavigationLink {
-            LeeoUsageStatsView<MochimoSpec>()
-        } label: {
-            Label(String(localized: "사용 통계 (개발자)"), systemImage: "chart.bar.doc.horizontal")
-        }
-    }
-}
-
-// MARK: - 프로 선물
-
-/// 프로 선물 보내기 · 선물 코드 넣기. 요금제와 응원 카드 안, 응원하기 줄 아래에 선다.
-/// 받는 사람은 평생 이용권을 산 것과 같아진다(`MochimoSpec.monetization` 의 `gift`).
-///
-/// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`) — 상품을 만들기 전에 빌드가 나가도 눌러도 안 되는 줄은 없다.
-///    단, 이미 결제했거나 주고받은 선물이 있는 사람에게는 늘 보인다(코드를 다시 보거나 문의까지 갈 길이 있어야 한다).
-/// ⚠️ 문구는 LeeoKit 카탈로그(`LeeoGiftText`)에 24개 언어로 이미 있다.
-/// 보내는 선물은 평생 이용권과 구독(1개월 · 1년)을 한 화면에서 고른다(`LeeoGiftPickerView`).
-/// ⚠️ 선물 엔진은 따로 관찰한다 — 상품은 앱이 뜬 뒤에 오는데 그 변화가 `LeeoStore` 로 전해지지 않는다.
-///    첫 선물(받기 · 예전 기록)과 마지막 선물을 지켜본다. 상품은 적힌 순서대로 불러오므로 마지막이 오면 다 온 것이다.
-private struct GiftRows: View {
-    @ObservedObject var gift: LeeoGiftStore
-    @ObservedObject var last: LeeoGiftStore
-    let gifts: [LeeoGiftStore]
-    let hasPro: Bool
-    @State private var showSupport = false
-
-    /// 보낼 수 있는 선물 — 판매가 열렸거나 보낸 · 보내는 중인 선물이 있는 것. 1개월 · 1년 · 평생 순서.
-    private var senders: [LeeoGiftStore] {
-        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
-        return gifts
-            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
-            .sorted { (terms.firstIndex(of: $0.config.term) ?? 0) < (terms.firstIndex(of: $1.config.term) ?? 0) }
-    }
-
-    var body: some View {
-        let senders = self.senders
-        if !senders.isEmpty || gift.redeemed != nil {
-            Group {
-                if !senders.isEmpty {
-                    Divider().padding(.horizontal)
-                    NavigationLink {
-                        // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
-                        LeeoGiftPickerView<MochimoSpec>(gifts: senders, showsRedeemLink: false,
-                                                        onContactSupport: { showSupport = true })
-                            .leeoStyle(.pebble)
-                    } label: {
-                        giftRow(LeeoGiftText.sendEntry, icon: "gift.fill")
-                    }
-                }
-                // 이미 프로인 사람은 받을 것이 없다 — 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
-                if !hasPro || gift.redeemed != nil {
-                    Divider().padding(.horizontal)
-                    NavigationLink {
-                        LeeoGiftRedeemView<MochimoSpec>(gift: gift,
-                                                           onContactSupport: { showSupport = true })
-                            .leeoStyle(.pebble)
-                    } label: {
-                        giftRow(LeeoGiftText.redeemEntry, icon: "giftcard")
-                    }
-                }
-            }
-            .buttonStyle(.plain)
-            .sheet(isPresented: $showSupport) {
-                NavigationStack {
-                    LeeoFeedbackView<MochimoSpec>(initialType: .bug, extraInfo: gifts.flatMap(\.supportLines),
-                                                     initialCategory: .purchase)
-                        .leeoStyle(.pebble)
-                }
-                .arabicLayout()
-            }
-        }
-    }
-
-    private func giftRow(_ title: String, icon: String) -> some View {
-        HStack {
-            Image(systemName: icon)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 22, height: 22, alignment: .center)
-            Text(title).font(.body)
-            Spacer()
-            Image(systemName: "chevron.forward")
-        }
-        .foregroundStyle(.primary)
-        .padding()
-        .contentShape(Rectangle())
-    }
-}
-
-/// 개발자 응원하기(팁). 요금제와 응원 카드 안, 프로 줄 아래에 선다. 아무것도 열지 않는다.
-/// ⚠️ 상품이 App Store 에서 와야 줄이 선다(`isAvailable`). 문구는 LeeoKit 카탈로그(`LeeoTipText`)에 있다.
-/// ⚠️ 팁 엔진은 따로 관찰한다 — 상품이 앱이 뜬 뒤에 오는 것을 `LeeoStore` 는 알리지 않는다.
-/// 내 회원 카드 — 요금제를 산 사람에게만 선다. 응원하기 줄과 같은 모양.
-private struct MemberCardRow: View {
-    let hasPro: Bool
-    @ObservedObject private var membership = LeeoMembership.shared
-
-    var body: some View {
-        if hasPro, let grade = LeeoCardGrade.of(planID: LeeoPlan.mochimoPro.id, supporter: membership.supporter) {
-            Divider().padding(.horizontal)
+    private var usageStatsSection: some View {
+        Section {
             NavigationLink {
-                LeeoMemberCardView<MochimoSpec>(.mochimoPro) { ProPaywall() }
-                    .leeoStyle(.pebble)
+                LeeoUsageStatsView<MochimoSpec>()
             } label: {
-                HStack {
-                    Image(systemName: "creditcard.fill")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 22, height: 22, alignment: .center)
-                        .foregroundStyle(grade.tint)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: LeeoPlan.mochimoPro.name).font(.body)
-                        Text(LeeoMemberCardText.entry)
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.forward")
-                }
-                .foregroundStyle(.primary)
-                .padding()
-                .contentShape(Rectangle())
+                Label("사용 통계 (개발자)", systemImage: "chart.bar.doc.horizontal")
             }
-            .buttonStyle(.plain)
-        }
-    }
-}
-
-private struct TipRow: View {
-    @ObservedObject var tipJar: LeeoTipJar
-
-    var body: some View {
-        if tipJar.isAvailable {
-            Divider().padding(.horizontal)
-            NavigationLink {
-                LeeoTipJarView<MochimoSpec>(tipJar: tipJar)
-                    .leeoStyle(.pebble)
-            } label: {
-                HStack {
-                    Image(systemName: "heart.fill")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 22, height: 22, alignment: .center)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(LeeoTipText.entry).font(.body)
-                        Text(LeeoTipText.entrySubtitle)
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.forward")
-                }
-                .foregroundStyle(.primary)
-                .padding()
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
         }
     }
 }

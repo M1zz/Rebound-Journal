@@ -22,7 +22,7 @@ enum MochimoSpec: LeeoAppSpec {
         appIdentifier: "com.leeo.ReboundJournal"
     )
 
-    /// App Store 숫자 ID — 리뷰 딥링크, 공유 링크(`AppConfig.appStoreURL`).
+    /// App Store 숫자 ID — 리뷰 딥링크, 공유 링크.
     static let appStoreID: String? = "6450388408"
 
     /// ⚠️ 개인정보 처리방침 주소는 App Store Connect 에 등록한 것과 같아야 한다.
