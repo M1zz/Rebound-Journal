@@ -4,6 +4,108 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.53.1
+
+### App Store (en)
+
+See this month's recorded days at once
+
+### 앱스토어 (한국어)
+
+지나온 길에서 이번 달 기록한 날을 바로 봐요
+
+### App Store (en-GB)
+
+See this month's recorded days at once
+
+### App Store (zh-Hans)
+
+在回顾页直接看到本月记录了几天
+
+### App Store (zh-Hant)
+
+在回顧頁直接看到本月記錄了幾天
+
+### App Store (ja)
+
+今月記録した日数がふりかえりですぐ見えます
+
+### App Store (Russian)
+
+Дни с записями за месяц видны сразу
+
+### App Store (Spanish)
+
+Los días anotados del mes, de un vistazo
+
+### App Store (German)
+
+Monatstage mit Eintrag auf einen Blick
+
+### App Store (French)
+
+Vos jours notés du mois en un coup d’œil
+
+### App Store (Italian)
+
+Vedi subito i giorni annotati del mese
+
+### App Store (pt-BR)
+
+Veja logo os dias registrados no mês
+
+### App Store (Thai)
+
+เห็นจำนวนวันที่บันทึกในเดือนนี้ได้ทันที
+
+### App Store (Vietnamese)
+
+Xem ngay số ngày đã ghi trong tháng
+
+### App Store (Czech)
+
+Dny se záznamem v měsíci vidíte hned
+
+### App Store (Danish)
+
+Se straks månedens dage med notater
+
+### App Store (Greek)
+
+Δες αμέσως τις μέρες με σημείωση
+
+### App Store (Finnish)
+
+Näet kuun merkintäpäivät heti
+
+### App Store (Indonesian)
+
+Lihat langsung hari tercatat bulan ini
+
+### App Store (Norwegian Bokmål)
+
+Se straks månedens dager med notater
+
+### App Store (Dutch)
+
+Zie direct de dagen met een notitie
+
+### App Store (Polish)
+
+Dni z wpisem w miesiącu widać od razu
+
+### App Store (Swedish)
+
+Se månadens antecknade dagar direkt
+
+### App Store (Turkish)
+
+Bu ay kayıt tutulan günleri hemen görün
+
+### App Store (Arabic)
+
+شاهد فورًا أيام التدوين في هذا الشهر
+
 ## 2026.52.2
 
 ### App Store (en)
