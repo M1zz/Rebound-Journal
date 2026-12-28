@@ -208,6 +208,10 @@ struct TodayView: View {
         .sheet(isPresented: $isShowingSettings) {
             SettingsView()
                 .arabicLayout()
+                #if os(macOS)
+                // 맥의 시트는 내용 크기를 따르는데 목록은 제 높이가 없다. 정해 주지 않으면 제목과 닫기만 남고 접힌다.
+                .frame(width: 520, height: 640)
+                #endif
         }
         .sheet(isPresented: $isShowingAllRecords) {
             AllRecordsView()
