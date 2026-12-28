@@ -71,6 +71,11 @@ struct LookBackView: View {
     //
     // 무료로 쓰는 사람에게는 이 카드를 눌렀을 때만 결제 화면이 뜬다. 스스로 손을 뻗은 자리다.
 
+    /// 이번 달에 기록을 남긴 날 수. 잠긴 카드의 맛보기 한 줄에 쓴다 (셈은 한 달 돌아보기와 같다).
+    private var recordedDaysThisMonth: Int {
+        MonthReview.make(journals: journals, month: Date()).recordedDays
+    }
+
     private var monthReviewCard: some View {
         Button {
             TypingFeedback.shared.tap()
@@ -79,9 +84,17 @@ struct LookBackView: View {
             HStack(spacing: 12) {
                 Image(systemName: "calendar")
                     .foregroundStyle(PebbleTheme.key)
-                Text("한 달 돌아보기")
-                    .font(PebbleTheme.body(16))
-                    .foregroundStyle(PebbleTheme.ink)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("한 달 돌아보기")
+                        .font(PebbleTheme.body(16))
+                        .foregroundStyle(PebbleTheme.ink)
+                    // 맛보기: 잠겨 있어도 내 기록으로 센 숫자 하나는 보인다. 나머지는 프로에서 열린다.
+                    if !store.allows(.monthReview), recordedDaysThisMonth > 0 {
+                        Text("이번 달 기록한 날 \(recordedDaysThisMonth)일")
+                            .font(PebbleTheme.body(16))
+                            .foregroundStyle(PebbleTheme.inkSoft)
+                    }
+                }
                 Spacer(minLength: 8)
                 if !store.allows(.monthReview) {
                     Image(systemName: "lock.fill")
