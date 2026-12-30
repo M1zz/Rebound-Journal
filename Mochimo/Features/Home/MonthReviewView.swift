@@ -14,6 +14,7 @@
 
 import SwiftUI
 import SwiftData
+import LeeoKit
 
 /// 한 달 치 기록을 모은 것. 화면과 떨어진 순수 계산이라 시험이 같은 함수를 부른다.
 struct MonthReview: Equatable {
@@ -195,6 +196,8 @@ struct MonthReviewView: View {
             Text(value, format: .number)
                 .font(PebbleTheme.title(28))
                 .foregroundStyle(PebbleTheme.key)
+                // 달을 넘기면 숫자가 굴러서 바뀐다.
+                .leeoRolling(value)
             Text(label)
                 .font(PebbleTheme.label(12))
                 .foregroundStyle(PebbleTheme.inkFaint)

@@ -13,7 +13,8 @@ struct PasscodeView: View {
     
     @EnvironmentObject var manager: DataManager
     @Environment(\.presentationMode) var presentation
-    @State private var showWrongPasswordAnimation: Bool = false
+    /// 틀릴 때마다 하나씩 는다. 점 네 개가 이 값을 보고 흔들린다.
+    @State private var wrongAttempts = 0
     @State private var passcodeArray: [String] = [String]()
     @State private var setupPasscode: String = ""
     @State var setupMode: Bool = false
@@ -55,7 +56,7 @@ struct PasscodeView: View {
                         }
                     }.frame(width: 12, height: 12, alignment: .center)
                 }
-            }.offset(x: showWrongPasswordAnimation ? -20 : 0)
+            }.leeoShake(trigger: wrongAttempts)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("입력한 숫자"))
             .accessibilityValue(Text("4개 중 \(passcodeArray.count)개"))
@@ -150,13 +151,7 @@ struct PasscodeView: View {
         passcodeArray.removeAll()
         // 흔들림이 보이지 않는 사람에게도 틀렸다는 걸 알린다.
         AccessibilityNotification.Announcement(String(localized: "비밀번호가 맞지 않아요")).post()
-        let duration = 0.1
-        withAnimation(Animation.easeIn(duration: duration)) {
-            showWrongPasswordAnimation = true
-        }
-        withAnimation(Animation.easeIn(duration: duration).delay(duration)) {
-            showWrongPasswordAnimation = false
-        }
+        wrongAttempts += 1
     }
 }
 
