@@ -4,6 +4,158 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.53.2
+
+### App Store (en)
+
+Mochimo greets you with fresh words each day
+On quiet days, it brings back a past note
+Daily reminders now say something new each day
+
+### 앱스토어 (한국어)
+
+모찌모가 날마다 다른 말로 물어봐요
+오늘 얘기를 남긴 날엔 지난 기록을 하나 꺼내 줘요
+매일 알림이 요일마다 다른 말로 와요
+
+### App Store (en-GB)
+
+Mochimo greets you with fresh words each day
+On quiet days, it brings back a past note
+Daily reminders now say something new each day
+
+### App Store (zh-Hans)
+
+Mochimo 每天换着说法和你聊
+写完当天的记录后，会为你翻出一条旧记录
+每日提醒每天都是不同的一句话
+
+### App Store (zh-Hant)
+
+Mochimo 每天換著說法和你聊
+寫完當天的紀錄後，會為你翻出一則舊紀錄
+每日提醒每天都是不同的一句話
+
+### App Store (ja)
+
+Mochimo が毎日ちがう言葉で話しかけます
+今日の分を書いた日は、前の記録をひとつ見せてくれます
+毎日の通知が曜日ごとにちがう言葉で届きます
+
+### App Store (Russian)
+
+Mochimo каждый день говорит по-новому
+В тихие дни он напомнит одну из прошлых записей
+Ежедневные напоминания теперь разные
+
+### App Store (Spanish)
+
+Mochimo te habla con palabras nuevas cada día
+En los días tranquilos te trae una nota pasada
+Los recordatorios diarios cambian cada día
+
+### App Store (German)
+
+Mochimo begrüßt dich jeden Tag mit neuen Worten
+An ruhigen Tagen zeigt es dir eine alte Notiz
+Tägliche Erinnerungen klingen jeden Tag anders
+
+### App Store (French)
+
+Mochimo vous parle avec des mots nouveaux chaque jour
+Les jours calmes, il ressort une de vos anciennes notes
+Les rappels quotidiens changent chaque jour
+
+### App Store (Italian)
+
+Mochimo ti parla con parole nuove ogni giorno
+Nei giorni tranquilli ti ripropone una vecchia nota
+I promemoria quotidiani cambiano ogni giorno
+
+### App Store (pt-BR)
+
+Mochimo fala com você de um jeito novo a cada dia
+Nos dias tranquilos, ele traz de volta uma nota antiga
+Os lembretes diários mudam a cada dia
+
+### App Store (Thai)
+
+Mochimo ทักทายคุณด้วยคำใหม่ทุกวัน
+วันที่บันทึกแล้ว จะหยิบบันทึกเก่ามาให้ดูหนึ่งเรื่อง
+การแจ้งเตือนรายวันเปลี่ยนข้อความทุกวัน
+
+### App Store (Vietnamese)
+
+Mochimo trò chuyện bằng lời mới mỗi ngày
+Ngày yên ắng, Mochimo nhắc lại một ghi chép cũ
+Lời nhắc hằng ngày nay mỗi ngày một khác
+
+### App Store (Czech)
+
+Mochimo vás každý den osloví jinak
+V klidné dny připomene jeden starší zápis
+Denní připomínky zní každý den jinak
+
+### App Store (Danish)
+
+Mochimo hilser på dig med nye ord hver dag
+På stille dage finder den en gammel note frem
+Daglige påmindelser lyder forskelligt hver dag
+
+### App Store (Greek)
+
+Το Mochimo σάς μιλά με νέα λόγια κάθε μέρα
+Τις ήσυχες μέρες φέρνει πίσω μια παλιά σημείωση
+Οι καθημερινές υπενθυμίσεις αλλάζουν κάθε μέρα
+
+### App Store (Finnish)
+
+Mochimo tervehtii sinua joka päivä uusin sanoin
+Hiljaisina päivinä se nostaa esiin vanhan merkinnän
+Päivittäinen muistutus on joka päivä erilainen
+
+### App Store (Indonesian)
+
+Mochimo menyapa dengan kata-kata baru setiap hari
+Di hari yang tenang, ia menampilkan satu catatan lama
+Pengingat harian kini berbeda setiap hari
+
+### App Store (Norwegian Bokmål)
+
+Mochimo hilser på deg med nye ord hver dag
+På rolige dager henter den fram et gammelt notat
+Daglige påminnelser er forskjellige hver dag
+
+### App Store (Dutch)
+
+Mochimo begroet je elke dag met nieuwe woorden
+Op rustige dagen haalt hij een oude notitie terug
+Dagelijkse herinneringen klinken elke dag anders
+
+### App Store (Polish)
+
+Mochimo codziennie wita Cię innymi słowami
+W spokojne dni przypomina jedną z dawnych notatek
+Codzienne przypomnienia brzmią każdego dnia inaczej
+
+### App Store (Swedish)
+
+Mochimo hälsar på dig med nya ord varje dag
+Lugna dagar plockar den fram en gammal anteckning
+Dagliga påminnelser låter olika varje dag
+
+### App Store (Turkish)
+
+Mochimo her gün sizi yeni sözlerle karşılıyor
+Sakin günlerde eski bir notunuzu hatırlatıyor
+Günlük hatırlatmalar artık her gün farklı
+
+### App Store (Arabic)
+
+Mochimo يحدّثك بكلمات جديدة كل يوم
+في الأيام الهادئة يعيد إليك ملاحظة قديمة
+التذكير اليومي يأتي بعبارة مختلفة كل يوم
+
 ## 2026.53.1
 
 ### App Store (en)

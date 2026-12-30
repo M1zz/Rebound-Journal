@@ -83,12 +83,18 @@ struct GoalObservation: Equatable, Identifiable {
                     formal: [
                         String(localized: "오늘 '\(goal)' 했네요! 잘했어요."),
                         String(localized: "오늘 '\(goal)', 해냈네요."),
-                        String(localized: "'\(goal)' 오늘 했군요. 기분 좋겠어요.")
+                        String(localized: "'\(goal)' 오늘 했군요. 기분 좋겠어요."),
+                        String(localized: "'\(goal)', 오늘 해냈군요. 수고했어요."),
+                        String(localized: "오늘 '\(goal)' 했다는 소식, 반가워요."),
+                        String(localized: "오늘은 '\(goal)' 한 날이네요.")
                     ],
                     casual: [
                         String(localized: "오늘 '\(goal)' 했네! 잘했어."),
                         String(localized: "오늘 '\(goal)', 해냈네."),
-                        String(localized: "'\(goal)' 오늘 했구나. 기분 좋겠다.")
+                        String(localized: "'\(goal)' 오늘 했구나. 기분 좋겠다."),
+                        String(localized: "'\(goal)', 오늘 해냈구나. 수고했어."),
+                        String(localized: "오늘 '\(goal)' 했다는 소식, 반가워."),
+                        String(localized: "오늘은 '\(goal)' 한 날이네.")
                     ],
                     seed: Phrasing.today(with: goal)
                 )
@@ -112,12 +118,18 @@ struct GoalObservation: Equatable, Identifiable {
                     formal: [
                         String(localized: "'\(goal)'\(goal.particle("은", "는")) 오늘 아직 못 했네요."),
                         String(localized: "'\(goal)', 오늘은 아직이네요."),
-                        String(localized: "오늘 '\(goal)'\(goal.particle("은", "는")) 어떻게 됐어요?")
+                        String(localized: "오늘 '\(goal)'\(goal.particle("은", "는")) 어떻게 됐어요?"),
+                        String(localized: "'\(goal)', 오늘은 어땠어요?"),
+                        String(localized: "오늘 '\(goal)' 얘기 들려줄래요?"),
+                        String(localized: "'\(goal)', 오늘 해볼 틈이 있었어요?")
                     ],
                     casual: [
                         String(localized: "'\(goal)'\(goal.particle("은", "는")) 오늘 아직 못 했네."),
                         String(localized: "'\(goal)', 오늘은 아직이네."),
-                        String(localized: "오늘 '\(goal)'\(goal.particle("은", "는")) 어떻게 됐어?")
+                        String(localized: "오늘 '\(goal)'\(goal.particle("은", "는")) 어떻게 됐어?"),
+                        String(localized: "'\(goal)', 오늘은 어땠어?"),
+                        String(localized: "오늘 '\(goal)' 얘기 들려줄래?"),
+                        String(localized: "'\(goal)', 오늘 해볼 틈이 있었어?")
                     ],
                     seed: Phrasing.today(with: goal)
                 )
@@ -125,12 +137,18 @@ struct GoalObservation: Equatable, Identifiable {
                     formal: [
                         String(localized: "'\(goal)' 얘기 안 한 지 \(daysAgo)일 됐네요.", locale: AppLanguage.locale),
                         String(localized: "'\(goal)'\(goal.particle("은", "는")) \(daysAgo)일째 조용하네요.", locale: AppLanguage.locale),
-                        String(localized: "'\(goal)' 요즘 어때요? \(daysAgo)일 동안 소식이 없어서요.", locale: AppLanguage.locale)
+                        String(localized: "'\(goal)' 요즘 어때요? \(daysAgo)일 동안 소식이 없어서요.", locale: AppLanguage.locale),
+                        String(localized: "'\(goal)', 한동안 얘기를 못 들었네요."),
+                        String(localized: "'\(goal)' 소식이 궁금했어요."),
+                        String(localized: "그동안 '\(goal)' 어떻게 됐어요?")
                     ],
                     casual: [
                         String(localized: "'\(goal)' 얘기 안 한 지 \(daysAgo)일 됐네.", locale: AppLanguage.locale),
                         String(localized: "'\(goal)'\(goal.particle("은", "는")) \(daysAgo)일째 조용하네.", locale: AppLanguage.locale),
-                        String(localized: "'\(goal)' 요즘 어때? \(daysAgo)일 동안 소식이 없어서.", locale: AppLanguage.locale)
+                        String(localized: "'\(goal)' 요즘 어때? \(daysAgo)일 동안 소식이 없어서.", locale: AppLanguage.locale),
+                        String(localized: "'\(goal)', 한동안 얘기를 못 들었네."),
+                        String(localized: "'\(goal)' 소식이 궁금했어."),
+                        String(localized: "그동안 '\(goal)' 어떻게 됐어?")
                     ],
                     seed: Phrasing.today(with: goal)
                 )
@@ -140,12 +158,18 @@ struct GoalObservation: Equatable, Identifiable {
                 formal: [
                     "오늘은 그냥 옆에 있을게요.",
                     "오늘은 조용히 있을게요.",
-                    "딱히 할 말은 없어요. 그냥 여기 있어요."
+                    "딱히 할 말은 없어요. 그냥 여기 있어요.",
+                    "오늘 얘기는 잘 넣어뒀어요. 푹 쉬어요.",
+                    "오늘은 여기까지면 충분해요.",
+                    "들러줘서 반가워요."
                 ],
                 casual: [
                     "오늘은 그냥 옆에 있을게.",
                     "오늘은 조용히 있을게.",
-                    "딱히 할 말은 없어. 그냥 여기 있어."
+                    "딱히 할 말은 없어. 그냥 여기 있어.",
+                    "오늘 얘기는 잘 넣어뒀어. 푹 쉬어.",
+                    "오늘은 여기까지면 충분해.",
+                    "들러줘서 반가워."
                 ],
                 seed: Phrasing.today()
             )

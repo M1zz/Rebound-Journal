@@ -29,6 +29,7 @@ import LeeoKit
 struct TodayView: View {
 
     @Environment(\.modelContext) private var modelContext
+    @EnvironmentObject private var manager: DataManager
     @Environment(\.pebbleSkin) private var skin
     @Environment(\.pebbleBuddy) private var buddy
     @Environment(\.foldLayout) private var fold
@@ -48,6 +49,8 @@ struct TodayView: View {
     #endif
     @State private var isLookingBack = false
     @State private var isShowingAllRecords = false
+    /// 남긴 것들을 열 때 먼저 보여 줄 날. 모찌모가 꺼낸 기록의 날이다.
+    @State private var recordsFocusDay: Date?
     @State private var isShowingGoals = false
     /// 꿈을 찾아서가 옮겨 보낸 것. 있으면 가져올지 묻는다 (→ DreamImport.swift).
     @State private var dreamTransfer: DreamTransfer?
@@ -88,6 +91,12 @@ struct TodayView: View {
         } else {
             ProgressObserver.primaryObservation(goals: goals, journals: journals)
         }
+    }
+
+    /// 조용한 날 꺼낼 지난 기록 하나. 물을 것이 있는 날에는 꺼내지 않는다.
+    private var keepsake: Keepsake? {
+        guard selectedGoal == nil, case .quiet = observation.kind else { return nil }
+        return ProgressObserver.keepsake(journals: journals)
     }
 
     /// 창이 넓다(아이패드 · 맥). 대화 옆에 지나온 길을 늘 세워 둔다.
@@ -213,8 +222,8 @@ struct TodayView: View {
                 .frame(width: 520, height: 640)
                 #endif
         }
-        .sheet(isPresented: $isShowingAllRecords) {
-            AllRecordsView()
+        .sheet(isPresented: $isShowingAllRecords, onDismiss: { recordsFocusDay = nil }) {
+            AllRecordsView(focusDay: recordsFocusDay)
                 .arabicLayout()
         }
         #if DEBUG
@@ -504,6 +513,13 @@ struct TodayView: View {
         if case .noGoalYet = observation.kind {
             return [ReplyChoice(id: "addGoal", label: String(localized: "목표 하나 적어두기"), isPrimary: true)]
         }
+        if let keepsake {
+            // 꺼낸 말이 어느 날 것인지 보러 갈 수 있다. 안 눌러도 된다.
+            let label = keepsake.day == nil
+                ? Phrasing.say("남긴 것들 볼래요", "남긴 것들 볼래")
+                : Phrasing.say("그날 기록 볼래요", "그날 기록 볼래")
+            return [ReplyChoice(id: "keepsake", label: label)]
+        }
         return []
     }
 
@@ -528,6 +544,9 @@ struct TodayView: View {
         )
         PebbleSnapshot.save(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
+        // 알림도 지금 얘기하는 목표를 부른다. 없으면 가장 최근에 적은 목표.
+        let newest = goals.max { ($0.date ?? .distantPast) < ($1.date ?? .distantPast) }?.goalText
+        manager.setReminderGoal(current.goal ?? newest)
     }
 
     /// 위젯을 눌러 들어왔을 때.
@@ -589,6 +608,9 @@ struct TodayView: View {
         case "postponed": handle(answer: .postponed, label: choice.label)
         case "later": handle(answer: .later)
         case "start", "addGoal": isAddingGoal = true
+        case "keepsake":
+            recordsFocusDay = keepsake?.day
+            isShowingAllRecords = true
         case "release":
             releasing = goals.first { $0.goalText == observation.goal }
         default: startConversation(observation, answered: choice.label)
@@ -615,7 +637,8 @@ struct TodayView: View {
         greeting = HomeGreeting.lines(
             observation: observation,
             followUp: followUp,
-            goalCount: goals.count
+            goalCount: goals.count,
+            keepsake: keepsake
         )
     }
 
@@ -689,7 +712,8 @@ struct TodayView: View {
         greeting.append(contentsOf: HomeGreeting.lines(
             observation: observation,
             followUp: nil,
-            goalCount: goals.count
+            goalCount: goals.count,
+            keepsake: keepsake
         ))
     }
 

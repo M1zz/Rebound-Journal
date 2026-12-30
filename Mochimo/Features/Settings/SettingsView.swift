@@ -135,6 +135,8 @@ struct SettingsView: View {
         ) {
             Button(String(localized: "비밀번호 삭제"), role: .destructive) {
                 manager.savedPasscode = ""
+                // 잠금을 풀었으니 알림이 다시 목표를 불러도 된다.
+                manager.refreshDailyReminders()
             }
             Button(String(localized: "취소"), role: .cancel) { }
         }
