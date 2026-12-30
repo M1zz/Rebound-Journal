@@ -93,7 +93,7 @@ extension Phrasing {
     /// 자리도 같아서, 말투를 바꿔도 "몇 번째 표현"이 그대로 유지된다. 사용자
     /// 입장에서는 하던 말이 말투만 바뀐 것으로 읽히고, 내용까지 통째로
     /// 갈아치운 것처럼 보이지 않는다.
-    static func pick(formal: [String], casual: [String], seed: String) -> String {
+    static func pick(formal: [String], casual: [String], seed: Seed) -> String {
         assert(
             formal.count == casual.count,
             "말투별 표현 수가 다르면 말투를 바꿀 때 내용까지 바뀐다"

@@ -89,7 +89,8 @@ enum HomeGreeting {
     static func lines(
         observation: GoalObservation,
         followUp: FollowUp?,
-        goalCount: Int
+        goalCount: Int,
+        keepsake: Keepsake? = nil
     ) -> [GreetingLine] {
         var lines: [GreetingLine] = []
 
@@ -100,6 +101,12 @@ enum HomeGreeting {
         if let followUp {
             lines.append(GreetingLine(text: followUp.context))
             lines.append(GreetingLine(text: followUp.question))
+            return lines
+        }
+
+        // 물을 것이 없는 날에는 지난 기록 하나를 꺼낸다 (→ Keepsake.swift). 없으면 조용히 있는다.
+        if case .quiet = observation.kind, let keepsake {
+            lines.append(GreetingLine(text: keepsake.line))
             return lines
         }
 
@@ -206,12 +213,18 @@ enum HomeGreeting {
                 formal: [
                     "그건 어떻게 됐어요?",
                     "그 뒤로는 어떻게 됐어요?",
-                    "지금은 어떤가요?"
+                    "지금은 어떤가요?",
+                    "그 뒤 얘기가 궁금해요.",
+                    "그 일은 그 뒤에 어땠어요?",
+                    "그 얘기, 이어서 들려줄래요?"
                 ],
                 casual: [
                     "그건 어떻게 됐어?",
                     "그 뒤로는 어떻게 됐어?",
-                    "지금은 어때?"
+                    "지금은 어때?",
+                    "그 뒤 얘기가 궁금해.",
+                    "그 일은 그 뒤에 어땠어?",
+                    "그 얘기, 이어서 들려줄래?"
                 ],
                 seed: Phrasing.today(with: goal)
             )

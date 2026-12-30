@@ -62,7 +62,43 @@ final class DataManager: NSObject, ObservableObject {
 
 // MARK: - 매일 알림
 
+/// 매일 알림에 적을 말.
+///
+/// 예전에는 한 문장이 날마다 왔다. 같은 글이 매일 오면 읽지 않고 넘기게 된다.
+/// 지금은 요일마다 다른 문장을 걸고, 지금 붙들고 있는 목표를 이름으로 부른다.
+///
+/// 재촉하지 않는다. "실패"를 꺼내지도, 미루지 말라고 다그치지도 않는다(§4·§5).
+enum ReminderLines {
+
+    /// 한 주 치(일요일부터) 문장. `week` 가 바뀌면 같은 요일에도 다른 문장이 온다.
+    ///
+    /// `goal` 이 없으면 목표를 부르지 않는 문장만 쓴다. 앱을 암호로 잠근 사람에게는
+    /// 부르는 쪽에서 `goal` 을 주지 않는다 — 잠금 화면에 목표가 적혀 나오면 안 된다.
+    static func week(goal: String?, week: Int) -> [String] {
+        let plain = [
+            Phrasing.say("오늘 어땠는지, 잠깐 같이 볼까요?", "오늘 어땠는지, 잠깐 같이 볼까?"),
+            Phrasing.say("오늘 하루, 한 줄만 들려줄래요?", "오늘 하루, 한 줄만 들려줄래?"),
+            Phrasing.say("오늘은 어떤 날이었어요?", "오늘은 어떤 날이었어?"),
+            Phrasing.say("잠깐 들렀다 갈래요? 여기 있을게요.", "잠깐 들렀다 갈래? 여기 있을게.")
+        ]
+        var lines = plain
+        if let goal = goal?.trimmingCharacters(in: .whitespacesAndNewlines), !goal.isEmpty {
+            let named = [
+                Phrasing.say(String(localized: "'\(goal)', 오늘은 어땠어요?"), String(localized: "'\(goal)', 오늘은 어땠어?")),
+                Phrasing.say(String(localized: "'\(goal)' 얘기, 오늘 들려줄래요?"), String(localized: "'\(goal)' 얘기, 오늘 들려줄래?")),
+                Phrasing.say(String(localized: "오늘 '\(goal)' 해봤어요? 어땠는지 궁금해요."), String(localized: "오늘 '\(goal)' 해봤어? 어땠는지 궁금해."))
+            ]
+            // 부르는 날과 안 부르는 날을 번갈아 둔다. 날마다 이름을 부르면 그것도 채근이다.
+            lines = [plain[0], named[0], plain[1], named[1], plain[2], named[2], plain[3]]
+        }
+        return (0..<7).map { lines[($0 + max(week, 0)) % lines.count] }
+    }
+}
+
 extension DataManager {
+
+    /// 알림에서 부를 목표를 적어 두는 자리. 오늘 화면이 지금 얘기하는 목표를 여기 남긴다.
+    static let reminderGoalKey = "reminder.goal"
 
     /// 알림을 켜면 그때 허락을 묻는다. 거절하면 스위치를 다시 끈다 — 켜져 있는데
     /// 알림이 오지 않으면 고장 난 것처럼 보인다.
@@ -78,42 +114,54 @@ extension DataManager {
                     self.enableReminders = false
                     return
                 }
-                self.addDailyReminder()
+                self.addDailyReminders()
             }
         }
     }
 
-    /// 알림을 켜 두었는데 걸린 것이 없거나 다음에 울릴 때가 없으면 다시 건다. 앱을 열 때마다 본다.
+    /// 알림을 켜 두었으면 한 주 치를 다시 건다. 앱을 열 때, 얘기하는 목표가 바뀔 때, 잠금을 바꿀 때 부른다.
     ///
-    /// 예전 판은 처음 값 "9:00 AM" 을 한국어 · 일본어 기기에서 읽지 못해 빈 시각으로 걸었다. 그렇게
-    /// 걸린 알림은 영영 울리지 않는데, 스위치는 켜져 있어 사용자는 고장인 줄도 모른다. 읽는 법을
-    /// 고친 것만으로는 이미 걸린 것이 낫지 않으므로 여기서 한 번 다시 건다.
+    /// 다시 거는 까닭이 셋이다. 주가 바뀌면 같은 요일에도 다른 문장이 오게 하고, 부르는 목표를
+    /// 지금 것으로 맞추고, 예전 판이 잘못 건 알림(읽지 못한 시각으로 걸려 영영 울리지 않던 것)을 고친다.
     ///
     /// 허락을 새로 묻지 않는다 — 이미 받은 사람 것만 고친다. 묻는 것은 스위치를 켤 때의 일이다.
-    func repairDailyReminderIfNeeded() {
+    func refreshDailyReminders() {
         guard enableReminders else { return }
         let center = UNUserNotificationCenter.current()
         center.getNotificationSettings { settings in
             guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else { return }
-            center.getPendingNotificationRequests { requests in
-                let reminder = requests.first { $0.identifier == "reminder" }
-                let fires = (reminder?.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate() != nil
-                guard !fires else { return }
-                DispatchQueue.main.async { self.addDailyReminder() }
-            }
+            DispatchQueue.main.async { self.addDailyReminders() }
         }
     }
 
-    private func addDailyReminder() {
-        let center = UNUserNotificationCenter.current()
+    /// 알림에서 부를 목표를 바꾼다. 바뀌었을 때만 다시 건다.
+    func setReminderGoal(_ goal: String?) {
+        let defaults = UserDefaults.standard
+        guard defaults.string(forKey: Self.reminderGoalKey) != goal else { return }
+        defaults.set(goal, forKey: Self.reminderGoalKey)
+        refreshDailyReminders()
+    }
 
-        let content = UNMutableNotificationContent()
-        content.title = String(localized: "모찌모")
-        // 재촉하지 않는다. "실패"를 꺼내지도, 미루지 말라고 다그치지도 않는다(§4·§5).
-        content.body = String(localized: "오늘 어땠는지, 잠깐 같이 볼까요?")
-        content.sound = .default
-        let trigger = UNCalendarNotificationTrigger(dateMatching: reminderTime.dateComponents, repeats: true)
-        center.add(UNNotificationRequest(identifier: "reminder", content: content, trigger: trigger)) { _ in }
+    /// 요일마다 하나씩, 매주 되풀이되게 건다. 앱을 오래 열지 않아도 알림은 끊기지 않는다.
+    private func addDailyReminders() {
+        let center = UNUserNotificationCenter.current()
+        center.removeAllPendingNotificationRequests()
+
+        // 잠근 사람의 목표는 잠금 화면에 올리지 않는다.
+        let goal = savedPasscode.count == 4 ? nil : UserDefaults.standard.string(forKey: Self.reminderGoalKey)
+        let week = Calendar.current.component(.weekOfYear, from: Date())
+        let time = reminderTime.dateComponents
+
+        for (offset, body) in ReminderLines.week(goal: goal, week: week).enumerated() {
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "모찌모")
+            content.body = body
+            content.sound = .default
+            var when = DateComponents(hour: time.hour, minute: time.minute)
+            when.weekday = offset + 1
+            let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
+            center.add(UNNotificationRequest(identifier: "reminder.\(offset + 1)", content: content, trigger: trigger)) { _ in }
+        }
     }
 }
 

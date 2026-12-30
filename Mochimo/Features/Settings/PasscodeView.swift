@@ -134,6 +134,8 @@ struct PasscodeView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
             if setupPasscode == passcodeArray.joined() {
                 manager.savedPasscode = setupPasscode
+                // 잠갔으니 알림에서 목표 이름을 뺀다.
+                manager.refreshDailyReminders()
                 presentation.wrappedValue.dismiss()
             } else {
                 if setupPasscode.count == 0 {

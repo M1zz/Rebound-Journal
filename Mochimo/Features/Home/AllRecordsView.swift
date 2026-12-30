@@ -26,6 +26,9 @@ struct AllRecordsView: View {
     @State private var editing: JournalData?
     @State private var pendingDelete: JournalData?
 
+    /// 열자마자 보여 줄 날. 모찌모가 꺼낸 기록을 보러 왔을 때 그날에서 시작한다.
+    var focusDay: Date? = nil
+
     private var days: [RecordedDay] {
         ProgressObserver.allDays(journals: journals)
     }
@@ -40,6 +43,7 @@ struct AllRecordsView: View {
                 if days.isEmpty {
                     empty
                 } else {
+                    ScrollViewReader { proxy in
                     ScrollView {
                         LazyVStack(alignment: .leading, spacing: 26, pinnedViews: [.sectionHeaders]) {
                             ForEach(days) { day in
@@ -61,6 +65,11 @@ struct AllRecordsView: View {
                         .padding(.top, 8)
                     }
                     .scrollIndicators(.hidden)
+                    .onAppear {
+                        guard let focusDay else { return }
+                        proxy.scrollTo(Calendar.current.startOfDay(for: focusDay), anchor: .top)
+                    }
+                    }
                 }
             }
         }

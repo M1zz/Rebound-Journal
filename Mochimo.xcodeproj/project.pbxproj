@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D40FA0A1070F4FC397D5C5AB /* Keepsake.swift in Sources */ = {isa = PBXBuildFile; fileRef = F58B721B910105BE006B2CD3 /* Keepsake.swift */; };
 		01F995C513311A6681E79643 /* PebbleMood.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F66578D4FD73232F8D9F4B1 /* PebbleMood.swift */; };
 		02B879B28F710B2B44CCD68A /* AllRecordsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12B7A8A52995BD59714800CA /* AllRecordsView.swift */; };
 		04DF9B8401B3D56EEAB084DB /* AppCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31426DD095CE5E8470BD382B /* AppCommands.swift */; };
@@ -135,6 +136,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		F58B721B910105BE006B2CD3 /* Keepsake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keepsake.swift; sourceTree = "<group>"; };
 		008D539F940765D19E5B644C /* MochimoWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MochimoWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		02E9DA94B94CF352275DBE84 /* LifeGoalView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LifeGoalView.swift; sourceTree = "<group>"; };
 		0573D9A38B692215DBBA001C /* RecordPhotos.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecordPhotos.swift; sourceTree = "<group>"; };
@@ -372,7 +374,8 @@
 			children = (
 				277B21196696E9C4AA400EB7 /* ProgressObserver.swift */,
 				A7F45927CE9303F8C2824F89 /* WeekStones.swift */,
-			);
+			
+				F58B721B910105BE006B2CD3 /* Keepsake.swift */,);
 			path = Observation;
 			sourceTree = "<group>";
 		};
@@ -1097,7 +1100,8 @@
 				B9F9F2963C637E279C4731D2 /* ObjCGuard.m in Sources */,
 				DFDE5B8078B281CBBA040629 /* OnboardingView.swift in Sources */,
 				1A059689AA9126B509BB31DB /* MonthReviewView.swift in Sources */,
-			);
+			
+				D40FA0A1070F4FC397D5C5AB /* Keepsake.swift in Sources */,);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		734573FBFB8B530F0F9DA749 /* Sources */ = {
