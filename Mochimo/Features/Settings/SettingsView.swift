@@ -217,6 +217,8 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .animation(.easeOut(duration: 0.18), value: speechStyle)
+                    // 옆으로 돌리기: 말투를 바꾸면 한마디가 고른 쪽에서 들어온다.
+                    .leeoPan(SpeechStyle.allCases.firstIndex(of: speechStyle) ?? 0)
             }
         }
         // 저장소가 UserDefaults라 관찰 대상이 아니다. 아래 소리·촉감 토글과

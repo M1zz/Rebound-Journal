@@ -16,6 +16,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SwiftData
 
 struct GoalsView: View {
@@ -84,6 +85,8 @@ struct GoalsView: View {
                 }
             }
         }
+        // 피사계 심도: 목표를 적거나 삶의 목표를 여는 동안 목록이 뒤로 물러난다.
+        .leeoDepth(isAddingGoal || isAddingLifeGoal || openLifeGoal != nil)
         .presentationDragIndicator(.visible)
         #if DEBUG
         // 확인용: `-debug.open lifeGoal` 이면 첫 삶의 목표를 연다.
