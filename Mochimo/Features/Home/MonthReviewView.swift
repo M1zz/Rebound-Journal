@@ -92,23 +92,27 @@ struct MonthReviewView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         monthPicker
 
-                        if review.isEmpty {
-                            SoftCard(background: PebbleTheme.surfaceMuted) {
-                                Text("이달 기록 없음")
-                                    .font(PebbleTheme.body(16))
-                                    .foregroundStyle(PebbleTheme.inkSoft)
-                            }
-                        } else {
-                            counts(review)
-                            // 하나뿐이면 흐름이 아니다.
-                            if review.moods.count > 1 { MoodFlow(moods: review.moods) }
-                            if let goal = review.topGoal {
-                                block(title: String(localized: "가장 많이 붙든 목표"), text: goal)
-                            }
-                            if let line = review.line {
-                                block(title: String(localized: "이달의 한 줄"), text: line)
+                        VStack(alignment: .leading, spacing: 18) {
+                            if review.isEmpty {
+                                SoftCard(background: PebbleTheme.surfaceMuted) {
+                                    Text("이달 기록 없음")
+                                        .font(PebbleTheme.body(16))
+                                        .foregroundStyle(PebbleTheme.inkSoft)
+                                }
+                            } else {
+                                counts(review)
+                                // 하나뿐이면 흐름이 아니다.
+                                if review.moods.count > 1 { MoodFlow(moods: review.moods) }
+                                if let goal = review.topGoal {
+                                    block(title: String(localized: "가장 많이 붙든 목표"), text: goal)
+                                }
+                                if let line = review.line {
+                                    block(title: String(localized: "이달의 한 줄"), text: line)
+                                }
                             }
                         }
+                        // 옆으로 돌리기: 달을 넘기면 그달의 내용이 넘긴 쪽에서 들어온다.
+                        .leeoPan(monthIndex)
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 8)
@@ -166,6 +170,11 @@ struct MonthReviewView: View {
         }
         .font(.system(size: 15, weight: .semibold))
         .foregroundStyle(PebbleTheme.key)
+    }
+
+    /// 달의 차례. 옆으로 돌릴 때 어느 쪽에서 들어올지 정한다.
+    private var monthIndex: Int {
+        calendar.component(.year, from: month) * 12 + calendar.component(.month, from: month)
     }
 
     private var monthTitle: String {

@@ -16,6 +16,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SwiftData
 
 struct LifeGoalView: View {
@@ -104,6 +105,8 @@ struct LifeGoalView: View {
             }
             }
         }
+        // 조명 변화: 이룬 목표의 화면에는 따뜻한 빛이 든다.
+        .leeoWarmth(!lifeGoal.isGone && lifeGoal.isReached)
         .presentationDragIndicator(.visible)
         .sheet(item: Binding(
             get: { placingStone.map(StoneSheetItem.init) },

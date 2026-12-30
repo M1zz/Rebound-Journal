@@ -12,6 +12,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 struct StoneBridgeView: View {
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
@@ -26,6 +27,11 @@ struct StoneBridgeView: View {
 
     private let stoneWidth: CGFloat = 40
 
+    /// 주의 차례. 옆으로 돌릴 때 어느 쪽에서 들어올지 정한다.
+    private var weekIndex: Int {
+        Int(((days.first?.date.timeIntervalSinceReferenceDate ?? 0) / 604_800).rounded())
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             header
@@ -33,6 +39,8 @@ struct StoneBridgeView: View {
             ZStack {
                 stream
                 stones
+                    // 옆으로 돌리기: 주를 넘기면 그 주의 돌이 넘긴 쪽에서 들어온다.
+                    .leeoPan(weekIndex)
             }
             .frame(height: 106)
         }

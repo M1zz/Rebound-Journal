@@ -14,6 +14,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import SwiftData
 
 struct AllRecordsView: View {
@@ -46,6 +47,8 @@ struct AllRecordsView: View {
                                     VStack(spacing: 10) {
                                         ForEach(day.entries, id: \.persistentModelID) { entry in
                                             row(entry)
+                                                // 초점 이동: 한 기록을 고치는 동안 그 기록만 선명하다.
+                                                .leeoFocus(editing?.persistentModelID == entry.persistentModelID, active: editing != nil)
                                         }
                                     }
                                 } header: {
