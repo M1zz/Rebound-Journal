@@ -47,9 +47,24 @@ class QACase: XCTestCase {
 
     func settle(_ s: TimeInterval = 1.0) { Thread.sleep(forTimeInterval: s) }
 
+    /// 화면을 한 번만 떠서 조건에 맞는 버튼을 찾는다(요소마다 묻는 것보다 훨씬 빠르다). 눌리는지는 실제 요소로 다시 본다.
+    func buttonsOnScreen(_ ok: (XCUIElementSnapshot) -> Bool) -> [XCUIElement] {
+        guard let snap = try? app.snapshot() else { return [] }
+        var all: [XCUIElementSnapshot] = []
+        func walk(_ s: XCUIElementSnapshot) { if s.elementType == .button { all.append(s) }; s.children.forEach(walk) }
+        walk(snap)
+        return all.enumerated().filter { ok($0.element) }.compactMap { _, s in
+            let same = all.filter { $0.label == s.label && $0.identifier == s.identifier }
+            let i = same.firstIndex { $0.frame == s.frame } ?? 0
+            let q = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier == %@", s.label, s.identifier))
+            let el = same.count == 1 ? q.firstMatch : q.element(boundBy: i)
+            return el.exists && el.isHittable ? el : nil
+        }
+    }
+
     /// 대화에서 지금 고를 수 있는 답(화면 아래쪽의 넓은 버튼).
     func replyOptions() -> [XCUIElement] {
-        app.buttons.allElementsBoundByIndex.filter { $0.exists && $0.frame.minY > 420 && $0.frame.minY < 900 && $0.frame.width > 300 && $0.isHittable }
+        buttonsOnScreen { $0.frame.minY > 420 && $0.frame.minY < 900 && $0.frame.width > 300 }
     }
 
     func replyField() -> XCUIElement? {
@@ -110,8 +125,7 @@ class QACase: XCTestCase {
     func dismissTips() {
         for _ in 0..<3 {
             settle(0.8)
-            let cands = app.buttons.matching(NSPredicate(format: "identifier == 'xmark.circle.fill' OR identifier == 'xmark'")).allElementsBoundByIndex
-            guard let tip = cands.first(where: { $0.exists && $0.isHittable && $0.frame.width < 30 }) else { return }
+            guard let tip = buttonsOnScreen({ $0.identifier.hasPrefix("xmark") && $0.frame.width < 30 }).first else { return }
             tip.tap()
         }
     }
@@ -140,10 +154,17 @@ class QACase: XCTestCase {
         item.tap(); settle(1.5)
     }
 
+    /// 구매 화면의 닫기(큰 ✕). 뒤에 깔린 설정의 안내 풍선도 같은 그림의 작은 ✕ 를 가져서 크기로 가른다.
+    var paywallClose: XCUIElement? {
+        buttonsOnScreen { $0.identifier == "xmark.circle.fill" && $0.frame.width > 40 && $0.frame.minY < 200 }.first
+    }
+
     /// 열려 있는 시트를 닫는다.
     func closeSheet() {
-        let x = app.buttons["xmark"]
-        if x.waitForExistence(timeout: 3) { x.tap(); settle(1.0) }
+        // 시트가 겹쳐 있으면 닫기도 여럿이라, 맨 위 것(눌리는 것)을 누른다
+        guard app.buttons.matching(identifier: "xmark").firstMatch.waitForExistence(timeout: 3) else { return }
+        app.buttons.matching(identifier: "xmark").allElementsBoundByIndex.last { $0.exists && $0.isHittable }?.tap()
+        settle(1.0)
     }
 
     /// '내 목표' 목록의 목표 행(주간 찹쌀떡이 붙은 큰 행).
@@ -187,26 +208,64 @@ class QACase: XCTestCase {
         return false
     }
 
-    /// 깨끗한 시작: 한국어로 켜고, 지금 해보는 목표를 모두 내려놓는다(기록은 남는다).
+    /// 처음 깐 앱이면 첫 안내를 오른쪽 위 '건너뛰기' 로 넘긴다. 언어와 무관하게 자리로 찾는다.
+    func passOnboarding() {
+        let end = Date().addingTimeInterval(12)
+        while Date() < end, !isHome {
+            let wide = app.buttons.allElementsBoundByIndex.contains { $0.exists && $0.frame.minY > 780 && $0.frame.width > 300 }
+            let skip = app.buttons.allElementsBoundByIndex.first { $0.exists && $0.frame.maxY < 130 && $0.frame.maxX > 380 && $0.isHittable }
+            if wide, let skip { skip.tap(); settle(1); break }
+            settle(0.4)
+        }
+        XCTAssertTrue(waitHome(), "첫 안내를 넘겼는데 홈이 나오지 않음")
+        waitForTurn(timeout: 15)
+        dismissSystemAlerts(); dismissTips()
+    }
+
+    /// 목표가 하나도 없는 홈인가: ＋ 가 없고 고를 답이 하나('적어볼게요')뿐이다.
+    var homeIsEmpty: Bool {
+        !app.buttons.containing(.image, identifier: "plus").firstMatch.exists && replyOptions().count == 1
+    }
+
+    /// 깨끗한 시작: 켜고, 첫 안내를 넘기고, 지금 해보는 목표가 있으면 모두 내려놓는다(기록은 남는다).
     func freshStart(lang: String = "ko", locale: String = "ko_KR") {
         launch(lang: lang, locale: locale)
-        settle(5); dismissSystemAlerts(); dismissTips()
-        putDownAllGoals()
+        passOnboarding()
+        if !homeIsEmpty { putDownAllGoals() }
+    }
+
+    /// 설정처럼 긴 목록에서 el 이 가운데쯤 보일 때까지 내려간다. (화면 밖 줄은 아직 없는 요소라 내려가며 찾는다)
+    @discardableResult
+    func scrollTo(_ el: XCUIElement, max: Int = 14) -> Bool {
+        for _ in 0..<max {
+            if el.exists, el.frame.minY > 140, el.frame.maxY < 880, el.isHittable { return true }
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.70))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.45)))
+            settle(0.4)
+        }
+        return el.exists && el.isHittable
+    }
+
+    /// 설정 시트의 닫기(위쪽 귀퉁이의 36x36 단추)를 누른다.
+    func closeSettings() {
+        let x = app.buttons.allElementsBoundByIndex.first { $0.exists && $0.frame.maxY < 135 && $0.frame.width < 50 && $0.frame.height < 50 && $0.isHittable }
+        x?.tap(); settle(1)
     }
 
     func relaunch(lang: String = "ko", locale: String = "ko_KR") {
         app.terminate()
         launch(lang: lang, locale: locale)
-        settle(5); dismissSystemAlerts(); dismissTips()
+        settle(1); waitForTurn(timeout: 12); dismissSystemAlerts(); dismissTips()
     }
 
-    /// 홈의 '새 얘기'(＋) 로 목표를 적는다. 한도에 걸려 적는 칸이 안 나오면 false.
+    /// 첫 목표는 홈의 '적어볼게요' 로, 두 번째부터는 홈의 '새 얘기'(＋) 로 목표를 적는다. 한도에 걸려 적는 칸이 안 나오면 false.
     @discardableResult
     func createGoal(direction: String, step: String) -> Bool {
         dismissTips()
         let plus = app.buttons.containing(.image, identifier: "plus").firstMatch
-        XCTAssertTrue(plus.waitForExistence(timeout: 10), "홈에 새 얘기(＋) 버튼이 없음")
-        plus.tap()
+        waitForTurn()
+        if homeIsEmpty { replyOptions()[0].tap(); settle(1) }
+        else { XCTAssertTrue(plus.waitForExistence(timeout: 10), "홈에 새 얘기(＋) 버튼이 없음"); plus.tap() }
         let end = Date().addingTimeInterval(15)
         while Date() < end, replyField() == nil, replyOptions().count < 2 { settle(0.5) }
         guard let f = replyField() else { return false }

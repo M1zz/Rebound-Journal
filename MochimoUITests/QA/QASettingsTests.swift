@@ -4,17 +4,12 @@ import XCTest
 final class QASettingsTests: QACase {
     override func setUp() {
         super.setUp()
-        launch(); settle(5); dismissSystemAlerts(); dismissTips()
+        launch(); passOnboarding()
     }
 
-    /// 설정 시트에는 닫기 버튼이 없어 아래로 끌어 닫는다.
-    func closeSettings() {
-        if app.buttons["xmark"].exists { app.buttons["xmark"].tap(); settle(1); return }
-        for _ in 0..<2 where !isHome {
-            app.swipeDown(); settle(0.6)
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.075)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
-            settle(1.2)
-        }
+    /// 구매 화면의 사는 버튼. 체험을 받을 수 있으면 '7일 무료로 시작하기' 로 나온다.
+    var buyButton: XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label == '구매하기' OR label ENDSWITH '무료로 시작하기'")).firstMatch
     }
 
     func button(startsWith s: String) -> XCUIElement {
@@ -51,12 +46,13 @@ final class QASettingsTests: QACase {
     func testToneChoicePersists() {
         openMenu(.settings)
         let casual = app.buttons["반말"]
+        scrollTo(casual)
         XCTAssertTrue(casual.waitForExistence(timeout: 5), "설정에 말투가 없음")
         casual.tap(); settle(1)
         XCTAssertTrue(casual.isSelected, "반말을 눌렀는데 골라지지 않음")
         closeSettings()
         relaunch()
-        openMenu(.settings)
+        openMenu(.settings); scrollTo(app.buttons["반말"])
         XCTAssertTrue(app.buttons["반말"].waitForExistence(timeout: 5))
         let kept = app.buttons["반말"].isSelected
         shot("tone-after-relaunch")
@@ -69,6 +65,7 @@ final class QASettingsTests: QACase {
     func testSoundSwitchPersists() {
         openMenu(.settings)
         let sw = app.switches["말할 때 소리"].firstMatch
+        scrollTo(sw)
         XCTAssertTrue(sw.waitForExistence(timeout: 5), "설정에 '말할 때 소리' 가 없음")
         let before = sw.value as? String
         sw.switches.firstMatch.exists ? sw.switches.firstMatch.tap() : sw.tap()
@@ -79,6 +76,7 @@ final class QASettingsTests: QACase {
         relaunch()
         openMenu(.settings)
         let sw2 = app.switches["말할 때 소리"].firstMatch
+        scrollTo(sw2)
         XCTAssertTrue(sw2.waitForExistence(timeout: 5))
         let kept = sw2.value as? String
         if kept != before { sw2.switches.firstMatch.exists ? sw2.switches.firstMatch.tap() : sw2.tap() }   // 되돌려 놓기
@@ -90,28 +88,29 @@ final class QASettingsTests: QACase {
     func testProOnlyItemsLeadToPaywall() {
         openMenu(.settings)
         for (name, el) in [("친구 색(구름)", button(startsWith: "토끼, 구름")), ("기록 내보내기", button(startsWith: "기록 내보내기"))] {
-            for _ in 0..<5 where !(el.exists && el.isHittable) { app.swipeUp(); settle(0.6) }
+            scrollTo(el)
             XCTAssertTrue(el.waitForExistence(timeout: 5), "설정에 \(name) 가 없음")
             el.tap(); settle(3)
-            let close = app.buttons["xmark.circle.fill"]
-            let opened = app.buttons["구매하기"].waitForExistence(timeout: 6)
+            let opened = buyButton.waitForExistence(timeout: 6)
             if !opened { evidence("pro-gate-\(name)") }
             XCTAssertTrue(opened, "무료에서 \(name) 를 눌렀는데 구매 화면이 열리지 않음")
-            XCTAssertTrue(close.exists, "구매 화면에 닫기가 없음")
-            close.tap(); settle(1.5)
-            XCTAssertFalse(app.buttons["구매하기"].exists, "구매 화면이 닫히지 않음")
+            let close = paywallClose
+            XCTAssertNotNil(close, "구매 화면에 닫기가 없음")
+            close?.tap(); settle(1.5)
+            XCTAssertFalse(buyButton.exists, "구매 화면이 닫히지 않음")
         }
         closeSettings()
     }
 
     /// 지나온 길의 '한 달 돌아보기'(프로)도 무료에서 구매 화면으로 이어진다.
     func testMonthlyLookbackIsProGated() {
+        if homeIsEmpty { XCTAssertTrue(createGoal(direction: "달", step: "돌아보기")) }   // 주간 줄은 목표가 있어야 나온다
         let strip = app.buttons.matching(NSPredicate(format: "label CONTAINS '이번 주'")).firstMatch
         XCTAssertTrue(strip.waitForExistence(timeout: 5)); strip.tap(); settle(2)
         let month = button(startsWith: "한 달 돌아보기")
         XCTAssertTrue(month.waitForExistence(timeout: 5), "지나온 길에 한 달 돌아보기가 없음")
         month.tap(); settle(3)
-        let opened = app.buttons["구매하기"].waitForExistence(timeout: 6)
+        let opened = buyButton.waitForExistence(timeout: 6)
         if !opened { evidence("month-gate") }
         XCTAssertTrue(opened, "무료에서 한 달 돌아보기를 눌렀는데 구매 화면이 열리지 않음")
         app.buttons["xmark.circle.fill"].tap(); settle(1)
@@ -129,6 +128,7 @@ final class QASettingsTests: QACase {
         for (name, proof) in screens {
             openMenu(.settings)
             let b = app.buttons[name]
+            scrollTo(b)
             XCTAssertTrue(b.waitForExistence(timeout: 5), "설정에 '\(name)' 가 없음")
             b.tap(); settle(2)
             let ok = anyExists(proof, timeout: 5)
@@ -154,6 +154,7 @@ final class QASettingsTests: QACase {
     func testPasscodeLocksApp() {
         openMenu(.settings)
         let set = app.buttons["비밀번호 설정"]
+        scrollTo(set)
         XCTAssertTrue(set.waitForExistence(timeout: 5), "설정에 비밀번호 설정이 없음")
         set.tap(); settle(2)
         evidence("passcode-open")
@@ -165,27 +166,33 @@ final class QASettingsTests: QACase {
         evidence("passcode-set")
         closeSettings()
         relaunch()
-        let locked = app.buttons["1"].waitForExistence(timeout: 6) && !isHome
+        let locked = textExists("비밀번호 입력") && !isHome
         evidence("passcode-locked")
-        if locked { enter("1470") }
-        let opened = waitHome(8)
-        // 잠금 풀어 두기(다음 시험을 위해)
-        if opened {
-            openMenu(.settings)
-            let off = app.buttons.matching(NSPredicate(format: "label CONTAINS '비밀번호' AND (label CONTAINS '끄기' OR label CONTAINS '해제' OR label CONTAINS '없애')")).firstMatch
-            if off.waitForExistence(timeout: 4) { off.tap(); settle(1.5); if app.buttons["1"].exists { enter("1470") }
-                if app.sheets.buttons.firstMatch.exists { app.sheets.buttons.firstMatch.tap() } }
-            evidence("passcode-off")
-            closeSettings()
-        }
         XCTAssertTrue(locked, "비밀번호를 정했는데 다시 켜도 잠겨 있지 않음")
-        XCTAssertTrue(opened, "맞는 비밀번호를 넣었는데 열리지 않음")
+        enter("9999")
+        XCTAssertFalse(isHome, "틀린 비밀번호로 앱이 열림")
+        enter("1470")
+        XCTAssertTrue(waitHome(8), "맞는 비밀번호를 넣었는데 열리지 않음")
+        // 비밀번호를 지우면 다시 켜도 잠기지 않는다
+        dismissTips(); openMenu(.settings)
+        let off = app.buttons["비밀번호 삭제"]
+        XCTAssertTrue(scrollTo(off), "비밀번호를 정했는데 지우는 버튼이 없음")
+        off.tap(); settle(1.5)
+        evidence("passcode-delete")
+        if app.buttons["1"].exists { enter("1470") }
+        else if app.sheets.buttons.firstMatch.exists { app.sheets.buttons.firstMatch.tap() }
+        else if app.alerts.buttons.count > 0 { app.alerts.buttons.element(boundBy: app.alerts.buttons.count - 1).tap() }
+        settle(1); closeSettings()
+        app.terminate(); launch()
+        XCTAssertTrue(waitHome(10), "비밀번호를 지웠는데 다시 켜니 홈이 나오지 않음")
+        XCTAssertFalse(app.buttons["1"].exists, "비밀번호를 지웠는데 아직 잠겨 있음")
     }
 
     /// 매일 알림을 켜면 시간을 고를 수 있고, 껐다 켜도 켜져 있다. (알림이 실제로 오는지는 사람이 본다)
     func testDailyReminderSwitchPersists() {
         openMenu(.settings)
         let sw = app.switches["알림 켜기"].firstMatch
+        scrollTo(sw)
         XCTAssertTrue(sw.waitForExistence(timeout: 5), "설정에 알림 켜기가 없음")
         if (sw.value as? String) == "0" { sw.switches.firstMatch.exists ? sw.switches.firstMatch.tap() : sw.tap() }
         settle(1.5); dismissSystemAlerts(); settle(1.5)
@@ -196,6 +203,7 @@ final class QASettingsTests: QACase {
         relaunch()
         openMenu(.settings)
         let sw2 = app.switches["알림 켜기"].firstMatch
+        scrollTo(sw2)
         XCTAssertTrue(sw2.waitForExistence(timeout: 5))
         let kept = sw2.value as? String
         if kept == "1" { sw2.switches.firstMatch.exists ? sw2.switches.firstMatch.tap() : sw2.tap(); settle(1) }   // 되돌려 놓기
@@ -216,7 +224,7 @@ final class QASettingsTests: QACase {
 
     /// 말로 답하기: 마이크 버튼을 누르면 듣는 상태가 된다. (실제 말 알아듣기는 사람이 본다)
     func testVoiceAnswerButtonResponds() {
-        putDownAllGoals()
+        if !homeIsEmpty { putDownAllGoals() }
         let stamp = String(Int(Date().timeIntervalSince1970) % 1_000_000)
         XCTAssertTrue(createGoal(direction: "말\(stamp)", step: "말하기\(stamp)"))
         startTalk(goal: "말하기\(stamp)")
@@ -229,6 +237,6 @@ final class QASettingsTests: QACase {
         XCTAssertEqual(app.state, .runningForeground, "말로 답하기를 눌렀더니 앱이 꺼짐")
         let changed = !app.buttons["mic.fill"].exists || app.debugDescription.count != before
         XCTAssertTrue(changed, "말로 답하기를 눌렀는데 아무 반응이 없음")
-        app.terminate(); launch(); settle(4); dismissTips(); putDownAllGoals()
+        app.terminate()
     }
 }

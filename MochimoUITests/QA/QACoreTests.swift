@@ -15,12 +15,6 @@ final class QACoreTests: QACase {
         freshStart()
     }
 
-    override func tearDown() {
-        if app.state == .runningForeground, !isHome { app.terminate(); launch(); settle(4); dismissTips() }
-        if app.state == .runningForeground { putDownAllGoals() }
-        super.tearDown()
-    }
-
     /// 남긴 것들에서 그 글이 든 기록의 메뉴(…) 버튼: 글 바로 위, 가장 가까운 것.
     func entryMenu(for fact: String) -> XCUIElement? {
         let text = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", fact)).firstMatch
@@ -178,26 +172,80 @@ final class QACoreTests: QACase {
         closeSheet()
     }
 
-    /// 한도 안내가 알려 준 곳('지나온 길')에서 실제로 목표를 내려놓을 수 있다.
+    /// 한도 안내가 알려 준 곳에서 실제로 목표를 내려놓을 수 있고, 그러면 그 말대로 새 목표를 적을 수 있다.
     func testLimitGuidancePointsToWorkingPlace() {
         for i in 1...3 { XCTAssertTrue(createGoal(direction: "길\(i)\(stamp)", step: "할일\(i)\(stamp)")) }
         XCTAssertFalse(createGoal(direction: "길4\(stamp)", step: "할일4\(stamp)"))
-        XCTAssertTrue(textExists("지나온 길"), "한도 안내 문구가 바뀜 — 시험을 다시 볼 것")
-        app.terminate(); launch(); settle(5); dismissTips()
-        // 지나온 길 = 홈의 이번 주 찹쌀떡 줄을 누르면 열린다
-        let strip = app.buttons.matching(NSPredicate(format: "label CONTAINS '이번 주'")).firstMatch
-        XCTAssertTrue(strip.waitForExistence(timeout: 5)); strip.tap(); settle(2)
-        XCTAssertTrue(textExists("지나온 길"))
-        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "할일1\(stamp)")).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 5), "지나온 길에 목표가 없음")
-        // 보이는 버튼 · 밀기 · 길게 누르기 어느 쪽으로든 '내려놓기' 가 나오는가
-        var found = anyExists("내려놓", timeout: 1)
-        if !found { row.tap(); settle(1.5); app.swipeUp(); found = anyExists("내려놓", timeout: 1) }
-        if !found { app.swipeDown(); settle(0.5); row.swipeLeft(); settle(1); found = anyExists("내려놓", timeout: 1) || app.buttons["hand.raised.slash"].exists }
-        if !found { row.press(forDuration: 1.3); settle(1); found = anyExists("내려놓", timeout: 1) || app.buttons["hand.raised.slash"].exists }
-        if !found { evidence("path-no-putdown") }
-        XCTAssertTrue(found, "안내는 '지나온 길에서 내려놓으라' 는데 지나온 길에는 내려놓는 방법이 없음")
-        app.terminate(); launch(); settle(4); dismissTips()
+        let guide = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '내려놓으면'")).firstMatch
+        XCTAssertTrue(guide.waitForExistence(timeout: 6), "한도 안내가 어떻게 하면 되는지 말하지 않음")
+        print("QAINFO guide=\(guide.label)")
+        shot("limit-guidance")
+        let toGoals = guide.label.contains("'내 목표'"), toPath = guide.label.contains("'지나온 길'")
+        XCTAssertTrue(toGoals || toPath, "한도 안내가 가리키는 곳을 모르겠음: \(guide.label)")
+        replyOptions().last?.tap(); settle(1.5)       // 지금은 그냥 둘게요
+        XCTAssertTrue(waitHome(), "'그냥 둘게요' 를 눌렀는데 홈으로 돌아오지 않음")
+        // 안내가 말한 화면으로 간다
+        if toGoals { openMenu(.goals) }
+        else { app.buttons.matching(NSPredicate(format: "label CONTAINS '이번 주'")).firstMatch.tap(); settle(2) }
+        XCTAssertTrue(textExists(toGoals ? "내 목표" : "지나온 길"))
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "할일1\(stamp)")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "안내가 가리킨 화면에 목표가 없음")
+        // 밀기 · 길게 누르기 어느 쪽으로든 '내려놓기' 가 나오는가
+        let put = app.buttons.matching(NSPredicate(format: "label CONTAINS '내려놓' OR identifier == 'hand.raised.slash'")).firstMatch
+        row.swipeLeft(); settle(1)
+        if !put.exists { row.press(forDuration: 1.3); settle(1) }
+        if !put.exists { evidence("guided-place-no-putdown") }
+        XCTAssertTrue(put.exists, "안내가 가리킨 곳에 목표를 내려놓는 방법이 없음")
+        put.tap(); settle(1)
+        if app.sheets.buttons.firstMatch.waitForExistence(timeout: 2) { app.sheets.buttons.firstMatch.tap() }
+        else if app.alerts.buttons.count > 0 { app.alerts.buttons.element(boundBy: app.alerts.buttons.count - 1).tap() }
+        XCTAssertTrue(row.waitForNonExistence(timeout: 5), "내려놓았는데 목표가 그대로 있음")
+        closeSheet()
+        XCTAssertTrue(createGoal(direction: "길4\(stamp)", step: "할일4\(stamp)"), "안내대로 하나를 내려놓았는데도 새 목표를 적을 수 없음")
+        openMenu(.goals)
+        XCTAssertTrue(anyExists("할일4\(stamp)"), "내려놓고 새로 적은 목표가 내 목표에 없음")
+    }
+
+    /// 내려놓은 목표는 홈에서 다시 묻지 않는다. 빈자리 글('목표 없음')도 목표 이름처럼 말하지 않는다.
+    func testPutDownGoalIsNotAskedAgain() {
+        let old = "옛목표\(stamp)", new = "새목표\(stamp)"
+        XCTAssertTrue(createGoal(direction: "앞\(stamp)", step: old))
+        reflect(goal: old, fact: "했던일\(stamp)", pick: 1)
+        XCTAssertEqual(putDownAllGoals(matching: old), 1, "내 목표에서 목표를 내려놓을 수 없음")
+        func checkHome(_ when: String) {
+            waitForTurn(); settle(3)
+            compactDump("putdown-home-\(when)")
+            // 오늘 해낸 것을 축하하는 말은 묻는 것이 아니다. 묻는 말과, 그 목표로 이어가는 버튼을 본다
+            let asks = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS '?'", old)).firstMatch
+            XCTAssertFalse(asks.exists, "[\(when)] 내려놓은 목표를 홈에서 또 물어봄")
+            let chip = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", old)).firstMatch
+            XCTAssertFalse(chip.exists, "[\(when)] 내려놓은 목표로 이어가는 버튼이 홈에 있음")
+            XCTAssertFalse(anyExists("목표 없음", timeout: 1), "[\(when)] '목표 없음' 을 목표 이름처럼 말함")
+        }
+        checkHome("내려놓은 직후")
+        relaunch(); checkHome("껐다 켠 뒤")
+        XCTAssertTrue(createGoal(direction: "뒤\(stamp)", step: new))
+        checkHome("새 목표를 적은 뒤")
+        relaunch(); checkHome("새 목표를 적고 껐다 켠 뒤")
+        // 홈의 첫 답을 누르면 새 목표 얘기여야 한다(지난번엔 여기서 옛 목표에 기록이 쌓였다)
+        XCTAssertTrue(waitForTurn()); replyOptions().first?.tap(); settle(2); waitForTurn(); settle(1)
+        compactDump("putdown-talk")
+        XCTAssertTrue(anyExists(new, timeout: 3), "첫 답을 눌렀는데 새 목표 얘기가 아님")
+        XCTAssertFalse(anyExists(old, timeout: 1), "새 목표 얘기에서 내려놓은 목표가 나옴")
+    }
+
+    /// 아직 기록이 없는 목표를 내려놓아도, 내 목표를 닫고 돌아온 홈이 그 목표를 더 묻지 않는다.
+    func testPutDownUnloggedGoalIsNotAsked() {
+        let old = "안해본것\(stamp)"
+        XCTAssertTrue(createGoal(direction: "앞\(stamp)", step: old))
+        XCTAssertEqual(putDownAllGoals(matching: old), 1, "내 목표에서 목표를 내려놓을 수 없음")
+        XCTAssertTrue(waitHome()); settle(8)
+        compactDump("putdown-unlogged-home")
+        let asks = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", old)).firstMatch
+        let stale = asks.exists
+        relaunch(); compactDump("putdown-unlogged-relaunched")
+        XCTAssertFalse(asks.exists, "껐다 켜도 내려놓은 목표를 홈에서 또 물어봄")
+        XCTAssertFalse(stale, "목표를 내려놓고 홈으로 돌아왔는데 8초 뒤에도 그 목표를 물어봄")
     }
 
     /// 목표를 내려놓아도 남긴 얘기는 그대로다.

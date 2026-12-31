@@ -29,7 +29,7 @@ final class QAExplore: QACase {
                 if el.waitForExistence(timeout: 4) { el.press(forDuration: 1.2) } else { print("QASTEP-MISS \(raw)") }
             case "pick":
                 // 답 고르기: 화면 아래쪽의 넓은 버튼 중 N번째
-                let all = app.buttons.allElementsBoundByIndex.filter { $0.exists && $0.frame.minY > 560 && $0.frame.width > 300 && $0.frame.minY < 900 }
+                let all = app.buttons.allElementsBoundByIndex.filter { $0.exists && $0.frame.minY > 420 && $0.frame.width > 300 && $0.frame.minY < 900 }
                 let i = Int(arg) ?? 0
                 if i < all.count { print("QASTEP-PICK \(all[i].label)"); all[i].tap() } else { print("QASTEP-MISS \(raw) (\(all.count))") }
             case "field":
@@ -43,6 +43,11 @@ final class QAExplore: QACase {
                 let el = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", arg)).firstMatch
                 if el.waitForExistence(timeout: 4) { el.swipeLeft() } else { print("QASTEP-MISS \(raw)") }
             case "tips": dismissTips()
+            case "start": launch(); passOnboarding()
+            case "goal": print("QASTEP-GOAL \(createGoal(direction: "방향\(arg)", step: arg))")
+            case "menu": openMenu(["goals": .goals, "entries": .entries, "settings": .settings][arg]!)
+            case "find": print("QASTEP-FIND \(arg) \(scrollTo(app.buttons[arg]))")
+            case "closeSettings": closeSettings()
             case "putdown":
                 for i in 0..<(Int(arg) ?? 1) {
                     if !putDownOfferedGoal() { print("QASTEP-PUTDOWN stop at \(i)"); break }

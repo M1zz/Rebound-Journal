@@ -33,12 +33,24 @@ final class QALocaleTests: QACase {
 
     func tour(lang: String, locale: String, allowHangul: Bool) {
         let stamp = String(Int(Date().timeIntervalSince1970) % 1_000_000)
-        freshStart(lang: lang, locale: locale)
+        // 새로 깐 앱이면 첫 안내 세 장도 넘기며 본다
+        launch(lang: lang, locale: locale); settle(2)
+        if !isHome {
+            for i in 1...3 {
+                check("\(lang)-00-intro-\(i)", allowHangul: allowHangul)
+                guard let next = app.buttons.allElementsBoundByIndex.last(where: { $0.exists && $0.frame.minY > 700 && $0.frame.width > 300 }) else { break }
+                next.tap(); settle(1.5)
+            }
+            closeSheet()      // 마지막 장의 버튼은 목표 적기를 연다. 닫고 빈 홈부터 본다
+        }
+        passOnboarding()
+        if !homeIsEmpty { putDownAllGoals() }
         check("\(lang)-01-home-empty", allowHangul: allowHangul)
 
         // 목표 적기 → 얘기 한 바퀴
         let plus = app.buttons.containing(.image, identifier: "plus").firstMatch
-        XCTAssertTrue(plus.waitForExistence(timeout: 10)); plus.tap(); settle(3)
+        if homeIsEmpty { replyOptions()[0].tap() } else { XCTAssertTrue(plus.waitForExistence(timeout: 10)); plus.tap() }
+        settle(3)
         check("\(lang)-02-goal-form-1", allowHangul: allowHangul)
         XCTAssertNotNil(replyField(), "[\(lang)] 목표 적는 칸이 안 나옴")
         replyField()?.tap(); replyField()?.typeText("Health \(stamp)"); settle(0.8)
@@ -62,8 +74,7 @@ final class QALocaleTests: QACase {
         check("\(lang)-06-home-after", allowHangul: allowHangul)
 
         openMenu(.goals); check("\(lang)-07-goals", allowHangul: allowHangul); closeSheet()
-        // 남긴 것들에는 예전 사용자 글(한글)이 있을 수 있어 한글 검사는 하지 않고 그림만 남긴다
-        openMenu(.entries); check("\(lang)-08-entries", allowHangul: true)
+        openMenu(.entries); check("\(lang)-08-entries", allowHangul: allowHangul)
         XCTAssertTrue(textExists("Went fine \(stamp)"), "[\(lang)] 남긴 얘기가 남긴 것들에 없음"); closeSheet()
 
         // 지나온 길
@@ -73,18 +84,17 @@ final class QALocaleTests: QACase {
 
         // 설정 위에서 아래까지
         openMenu(.settings)
-        for i in 1...6 { check("\(lang)-10-settings-\(i)", allowHangul: allowHangul); app.swipeUp(); settle(0.8) }
-        for _ in 1...7 { app.swipeDown(); settle(0.3) }
-        // 구매 화면(설정 맨 위 버튼)
-        settle(1)
-        let learn = app.buttons.allElementsBoundByIndex.first { $0.exists && $0.isHittable && $0.frame.minY > 190 && $0.frame.minY < 262 && $0.frame.minX < 60 && $0.frame.width < 220 }
-        if let learn {
-            learn.tap(); settle(4); check("\(lang)-11-paywall", allowHangul: allowHangul)
-            app.swipeUp(); settle(1); check("\(lang)-12-paywall-2", allowHangul: allowHangul)
-            if app.buttons["xmark.circle.fill"].exists { app.buttons["xmark.circle.fill"].tap(); settle(1) }
-        } else { print("QAINFO L10N-SKIP [\(lang)] 구매 화면을 열 버튼을 못 찾음(시험 한계) — 구매 화면은 이 언어에서 보지 못함") }
+        for i in 1...5 { check("\(lang)-10-settings-\(i)", allowHangul: allowHangul); app.swipeUp(); settle(0.8) }
+        closeSettings(); XCTAssertTrue(waitHome(), "[\(lang)] 설정을 닫을 수 없음")
+        // 구매 화면(설정 맨 위 칸의 둘째 줄)
+        openMenu(.settings)
+        let plan = app.buttons.allElementsBoundByIndex.first { $0.exists && $0.frame.minY > 210 && $0.frame.minY < 250 && $0.frame.width > 380 }
+        XCTAssertNotNil(plan, "[\(lang)] 설정에서 프로 보기를 못 찾음")
+        plan?.tap(); settle(4); check("\(lang)-11-paywall", allowHangul: allowHangul)
+        app.swipeUp(); settle(1); check("\(lang)-12-paywall-2", allowHangul: allowHangul)
+        let close = paywallClose
+        XCTAssertNotNil(close, "[\(lang)] 구매 화면에 닫기가 없음"); close?.tap(); settle(1)
 
-        app.terminate(); launch(lang: lang, locale: locale); settle(4); dismissTips(); putDownAllGoals()
         for p in problems { print("QAINFO L10N \(p)") }
         XCTAssertTrue(problems.isEmpty, "[\(lang)] 번역 문제 \(problems.count)건: \(problems.prefix(6).joined(separator: " / "))")
     }
