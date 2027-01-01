@@ -49,6 +49,8 @@ struct MochimoApp: App {
         LeeoEngagement.shared.registerLaunch()
         // 페이월·구매 이벤트가 FeedbackHub 로 모이게 한다.
         LeeoAnalyticsCenter.register(MochimoSpec.self)
+        // 3D 장면 셋: 팁 감사 · 등급 승급 · 베타 초대 (LeeoKit 4.8). 나머지 순간은 예전 화면 그대로다.
+        LeeoStageSwitch.scenes = [.tipThanks, .gradeUp, .betaWelcome]
         // 베타 테스터 모집 — bootstrap 을 쓰지 않아 여기서 켠다.
         LeeoBeta.start(MochimoSpec.self)
         // 크래시·멈춤 진단(MetricKit)도 같은 곳으로. 설정에서 통계를 끄면 이것도 보내지 않는다.
