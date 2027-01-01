@@ -1,55 +1,37 @@
 {
   "date": "2027-01-01",
-  "commit": "724b90f",
+  "commit": "5c2e704",
   "verdict": "needs-human",
-  "passed": 31,
-  "failed": 5,
+  "passed": 36,
+  "failed": 2,
   "bugs": [
     {
-      "id": "QA-7",
-      "title": "삶의 목표에 더한 '가로막는 것'이 바로 끄면 사라진다",
-      "severity": "medium",
-      "locale": "ko",
-      "test": "MochimoUITests/QAMoreTests/testLifeGoalAndObstaclePersist"
-    },
-    {
-      "id": "QA-5",
-      "title": "기록 없는 목표를 내려놓으면 홈이 그 목표를 계속 묻는다(껐다 켜면 사라짐)",
-      "severity": "low",
-      "locale": "ko",
-      "test": "MochimoUITests/QACoreTests/testPutDownUnloggedGoalIsNotAsked"
-    },
-    {
-      "id": "QA-8",
-      "title": "반말인데 첫 답 '지금 얘기해볼래요'가 존댓말이다",
-      "severity": "low",
-      "locale": "ko",
-      "test": "MochimoUITests/QAMoreTests/testCasualToneIsUsedInTalk"
-    },
-    {
-      "id": "QA-9",
-      "title": "영어 목표 적기 안내 글이 끝에서 잘린다",
-      "severity": "low",
-      "locale": "en-US",
-      "test": "MochimoUITests/QALayoutTests/testEnglishGoalHintIsNotTruncated"
-    },
-    {
-      "id": "QA-10",
-      "title": "목표 적기 둘째 화면의 닫기(✕)가 위로 밀려 잘린다",
+      "id": "QA-11",
+      "title": "목표 적기 둘째 화면의 안내 글이 아래 단추에 밀려 보이지 않는다",
       "severity": "low",
       "locale": "ko,en-US",
-      "test": "MochimoUITests/QALayoutTests/testCloseStaysVisibleOnSecondGoalStep"
+      "test": "MochimoUITests/QALifeGoalTests/testGoalHintIsReadableEnglish"
+    },
+    {
+      "id": "QA-12",
+      "title": "반말인데 삶의 목표의 '치웠어요' 단추가 존댓말이다",
+      "severity": "low",
+      "locale": "ko",
+      "test": "MochimoUITests/QALifeGoalTests/testCasualToneOnLifeGoalScreen"
     }
   ],
   "notChecked": [
     "말로 남기기: 시뮬레이터에서는 말을 알아듣지 못해 실제 말 알아듣기와 문장 다듬기를 보지 못했다",
-    "위젯과 알림 도착: 홈 화면 위젯의 한마디와 정한 시간의 알림, 요일마다 다른 문장을 보지 못했다",
+    "위젯과 알림 도착: 위젯의 한마디와 정한 시간의 알림 도착을 보지 못했다",
     "실제 결제와 프로 기능: 결제 확정은 누르지 않아 프로가 열린 뒤의 기능과 선물 보내기를 보지 못했다",
-    "iCloud와 백업: 시뮬레이터에 iCloud 계정이 없어 기기 사이 동기화와 백업 · 복원을 보지 못했다",
-    "날마다 다른 말 · 지난 기록 꺼내기: 날짜를 바꿔야 볼 수 있어 새 버전의 두 약속을 확인하지 못했다",
-    "Siri로 남기기: Siri에게 말해서 한 걸음 남기기를 보지 못했다",
+    "iCloud와 백업: 시뮬레이터에 iCloud 계정이 없어 동기화와 백업 · 복원을 보지 못했다",
+    "날마다 다른 말 · 지난 기록 꺼내기: 날짜가 지나야 보여서 보지 못했다",
+    "Siri로 남기기: Siri에게 말해서 남기기를 보지 못했다",
+    "작은 화면의 답 단추: 이번 버전 약속이지만 iPhone 16 Plus 크기에서만 돌려 작은 화면을 보지 못했다",
+    "적자마자 끄기: 목표를 적고 1초 만에 끄는 시험이 시작 화면을 못 찾아 멈췄다. 시험은 고쳤고 다시 돌리지 못했다",
+    "돌 놓기: 화면이 열리는 것까지 봤다. 시험이 뒤쪽 칸을 찾아 멈춰 저장은 보지 못했다. 시험은 고쳤고 다시 돌리지 못했다",
+    "삶의 목표 '이뤘어요': 누르면 이룬 날짜가 보이는 것까지 봤다. 껐다 켠 뒤 지나온 길에 남는지는 보지 못했다. 시험은 고쳤고 다시 돌리지 못했다",
     "나머지 23개 언어: 이번 실행 범위가 아니라 보지 못했다(ar 좌우 뒤집힘 포함)",
-    "반말의 모든 문구, 삶의 목표 '돌 놓기' · '이뤘어요', 바깥 링크, 모든 기록 지우기 확정",
     "아이패드 · 맥, 다크 모드, 큰 글씨, VoiceOver"
   ],
   "suspects": [
@@ -103,324 +85,322 @@
   ],
   "failures": [
     {
-      "feature": "삶의 목표에 '가로막는 것' 더하기",
-      "what": "'가로막는 것'을 더하고 3초 뒤 앱을 껐다 켰더니 더한 것이 사라졌다",
-      "test": "MochimoUITests/QAMoreTests/testLifeGoalAndObstaclePersist",
-      "locale": "ko"
-    },
-    {
-      "feature": "기록 없는 목표 내려놓기",
-      "what": "한 번도 얘기하지 않은 목표를 내려놓고 홈으로 돌아왔는데 8초 뒤에도 그 목표를 계속 물었다",
-      "test": "MochimoUITests/QACoreTests/testPutDownUnloggedGoalIsNotAsked",
-      "locale": "ko"
-    },
-    {
-      "feature": "반말로 얘기하기",
-      "what": "말투를 반말로 바꿨는데 홈의 첫 답 '지금 얘기해볼래요'가 존댓말로 남았다",
-      "test": "MochimoUITests/QAMoreTests/testCasualToneIsUsedInTalk",
-      "locale": "ko"
-    },
-    {
       "feature": "목표 적기 안내 글",
-      "what": "목표 적기 둘째 화면의 영어 안내 글이 \"We'll figur…\"에서 잘렸다",
-      "test": "MochimoUITests/QALayoutTests/testEnglishGoalHintIsNotTruncated",
+      "what": "둘째 화면에서 \"떠오르지 않으면 비워도 된다\"는 안내 글이 아래 단추에 밀려 화면에 보이지 않았다",
+      "test": "MochimoUITests/QALifeGoalTests/testGoalHintIsReadableEnglish",
       "locale": "en-US"
     },
     {
-      "feature": "목표 적기 닫기",
-      "what": "목표 적기 둘째 화면에서 자판이 올라오면 닫기(✕)가 위로 밀려 거의 안 보였다",
-      "test": "MochimoUITests/QALayoutTests/testCloseStaysVisibleOnSecondGoalStep",
-      "locale": "ko,en-US"
+      "feature": "반말로 삶의 목표 보기",
+      "what": "반말로 바꿨는데 삶의 목표 화면의 '치웠어요' 단추만 존댓말로 남았다",
+      "test": "MochimoUITests/QALifeGoalTests/testCasualToneOnLifeGoalScreen",
+      "locale": "ko"
     }
   ],
   "checks": [
     {
       "area": "저장",
-      "feature": "남긴 얘기 지우기",
-      "what": "얘기를 지우고 껐다 켰더니 지운 얘기가 돌아오지 않았다(지난번 실패 → 통과)",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testDeleteEntryPersists",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "남긴 얘기 지우기",
-      "what": "두 개를 남겨 하나를 지운 직후 바로 껐다 켜도 지운 것은 없고 남긴 것은 그대로였다",
-      "result": "pass",
-      "test": "MochimoUITests/FirstRecordUITests/testDeletedRecordStaysDeletedAfterKill",
-      "locale": "ko"
-    },
-    {
-      "area": "핵심 기능",
-      "feature": "앱 비밀번호로 잠그기",
-      "what": "비밀번호를 정하고 다시 켜니 잠겨 있고, 틀린 번호로는 안 열리고 맞는 번호로 열렸다. 삭제하면 잠기지 않았다(지난번 실패 → 통과)",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testPasscodeLocksApp",
-      "locale": "ko"
-    },
-    {
-      "area": "핵심 기능",
-      "feature": "목표 한도 안내",
-      "what": "안내가 말한 '내 목표'에서 하나를 내려놓으니 그 말대로 새 목표를 적을 수 있었다(지난번 실패 → 통과)",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testLimitGuidancePointsToWorkingPlace",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "목표 적기",
-      "what": "적은 목표와 '향하는 곳'이 내 목표에 보이고, 껐다 켜도 목표가 남았다(지난번 실패 → 통과)",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testGoalCreatedShowsInGoalsAndSurvivesRelaunch",
-      "locale": "ko"
-    },
-    {
-      "area": "핵심 기능",
-      "feature": "해낸 목표 내려놓기",
-      "what": "오늘 해낸 목표를 내려놓고 새 목표를 적으니 홈은 새 목표만 묻고, 첫 답도 새 목표 얘기로 이어졌다",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testPutDownGoalIsNotAskedAgain",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "얘기 남기기",
-      "what": "얘기를 끝까지 하니 남긴 것들과 오늘 칸에 보이고, 껐다 켜도 남았다",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testReflectionSavedListedAndSurvivesRelaunch",
-      "locale": "ko"
-    },
-    {
-      "area": "핵심 기능",
-      "feature": "해낸 날 표시",
-      "what": "했다고 답한 날이 '남기기만 한 날'과 다르게 표시됐다",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testMadeItDayIsMarkedDifferently",
-      "locale": "ko"
-    },
-    {
-      "area": "핵심 기능",
-      "feature": "지난 얘기 기억하기",
-      "what": "같은 목표로 다시 얘기하니 지난번에 적은 글을 꺼냈다",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testFriendRemembersLastTalk",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "남긴 얘기 고치기",
-      "what": "고친 글이 목록에 보이고 껐다 켜도 남았다",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testEditEntryPersists",
-      "locale": "ko"
-    },
-    {
-      "area": "핵심 기능",
-      "feature": "무료 목표 세 개",
-      "what": "세 개까지 적히고 네 번째는 프로 안내가 나왔으며, 구매 화면이 가격과 함께 열리고 닫혔다",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testFreeLimitIsThreeGoals",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "목표 내려놓기",
-      "what": "내려놓은 목표는 껐다 켜도 돌아오지 않고 남긴 얘기는 그대로였다",
-      "result": "pass",
-      "test": "MochimoUITests/QACoreTests/testPutDownGoalKeepsEntries",
-      "locale": "ko"
-    },
-    {
-      "area": "핵심 기능",
-      "feature": "첫 안내",
-      "what": "새로 깐 앱의 안내 세 장을 넘겨 첫 목표를 적으니 홈이 그 목표를 알고, 다시 켜도 안내가 또 나오지 않았다",
-      "result": "pass",
-      "test": "MochimoUITests/QAMoreTests/testFirstGuideLeadsToHomeOnce",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "목표 이름 고치기",
-      "what": "이름을 고치니 내 목표에 새 이름이 보이고 껐다 켜도 남았다",
-      "result": "pass",
-      "test": "MochimoUITests/QAMoreTests/testRenameGoalPersists",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "가로막는 것 더하기(여유 있게 나가기)",
-      "what": "화면을 닫고 10초 뒤 홈으로 나갔다가 끄니 더한 '가로막는 것'이 남았다",
-      "result": "pass",
-      "test": "MochimoUITests/QAMoreTests/testObstaclePersistsAfterLeavingCalmly",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "기록에 사진 붙이기",
-      "what": "얘기 끝에 사진을 골라 붙이니 껐다 켜도 남긴 것들에 사진이 있었다",
-      "result": "pass",
-      "test": "MochimoUITests/QAMoreTests/testPhotoButtonOpensPicker",
-      "locale": "ko"
-    },
-    {
-      "area": "핵심 기능",
-      "feature": "이번 달 기록한 날",
-      "what": "오늘 기록을 남기니 지나온 길에 '이번 달 기록한 날 1일'이 보였다",
-      "result": "pass",
-      "test": "MochimoUITests/QAMoreTests/testMonthCountAppearsOnPath",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "친구 고르기",
-      "what": "햄스터로 바꾸니 홈의 친구가 바뀌고 껐다 켜도 그대로였다",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testFriendChoicePersists",
-      "locale": "ko"
-    },
-    {
-      "area": "핵심 기능",
-      "feature": "친구 아홉",
-      "what": "설정에 친구 아홉이 모두 있었다",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testNineFriendsAreOffered",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "말투 고르기",
-      "what": "반말로 바꾼 것이 껐다 켜도 남았다",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testToneChoicePersists",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "소리 스위치",
-      "what": "끈 것이 껐다 켜도 꺼져 있었다",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testSoundSwitchPersists",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
-      "feature": "매일 알림 스위치",
-      "what": "켠 것이 껐다 켜도 켜져 있었다(실제 도착은 못 봄)",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testDailyReminderSwitchPersists",
-      "locale": "ko"
-    },
-    {
-      "area": "버튼",
-      "feature": "프로 전용 항목",
-      "what": "친구 색과 기록 내보내기를 누르면 구매 화면이 열리고 닫혔다",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testProOnlyItemsLeadToPaywall",
-      "locale": "ko"
-    },
-    {
-      "area": "버튼",
-      "feature": "한 달 돌아보기",
-      "what": "무료에서 누르면 구매 화면이 열리고, 이전 주로 넘어갔다",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testMonthlyLookbackIsProGated",
-      "locale": "ko"
-    },
-    {
-      "area": "버튼",
-      "feature": "설정 안쪽 화면",
-      "what": "Siri와 단축어 · 백업 및 복원 · 앞으로 만들 기능 · 개발자 응원하기가 열리고 돌아왔다",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testSettingsSubscreensOpenAndReturn",
-      "locale": "ko"
-    },
-    {
-      "area": "버튼",
-      "feature": "설정 안쪽 화면",
-      "what": "선물하기 · 내 데이터는 어디에 · 함께 쓰는 앱 · 피드백 보내기가 열리고 돌아왔다",
-      "result": "pass",
-      "test": "MochimoUITests/QAMoreTests/testRemainingSettingsScreensOpenAndReturn",
-      "locale": "ko"
-    },
-    {
-      "area": "버튼",
-      "feature": "소개하기 · 모든 기록 지우기",
-      "what": "소개하기는 공유 창이 뜨고, 모든 기록 지우기는 먼저 묻고 그만두면 목표가 그대로였다",
-      "result": "pass",
-      "test": "MochimoUITests/QAMoreTests/testShareAndEraseAllAskFirst",
-      "locale": "ko"
-    },
-    {
-      "area": "버튼",
-      "feature": "친구 만지기",
-      "what": "콕 찌르고 꾹 누르고 끌어도 앱이 멀쩡했다",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testPokingFriendKeepsAppAlive",
-      "locale": "ko"
-    },
-    {
-      "area": "버튼",
-      "feature": "말로 답하기 버튼",
-      "what": "누르면 '지금은 듣기가 어려워요. 적어주셔도 괜찮아요.'라고 알려 주고 글로 이어 갈 수 있었다(시뮬레이터라 듣기는 안 됨)",
-      "result": "pass",
-      "test": "MochimoUITests/QASettingsTests/testVoiceAnswerButtonResponds",
-      "locale": "ko"
-    },
-    {
-      "area": "다국어",
-      "feature": "영어 화면 돌아보기",
-      "what": "첫 안내부터 구매 화면까지 한글이나 키 이름이 보이지 않았다",
-      "result": "pass",
-      "test": "MochimoUITests/QALocaleTests/testEnglishTour",
-      "locale": "en-US"
-    },
-    {
-      "area": "다국어",
-      "feature": "한국어 화면 돌아보기",
-      "what": "첫 안내부터 구매 화면까지 키 이름이 보이지 않았다",
-      "result": "pass",
-      "test": "MochimoUITests/QALocaleTests/testKoreanTour",
-      "locale": "ko"
-    },
-    {
-      "area": "저장",
       "feature": "삶의 목표에 '가로막는 것' 더하기",
-      "what": "'가로막는 것'을 더하고 3초 뒤 앱을 껐다 켰더니 더한 것이 사라졌다",
-      "result": "fail",
+      "what": "더하고 몇 초 뒤 바로 껐다 켰는데 그대로 있었다(지난번 실패 → 통과)",
+      "result": "pass",
       "locale": "ko",
       "test": "MochimoUITests/QAMoreTests/testLifeGoalAndObstaclePersist"
     },
     {
       "area": "핵심 기능",
       "feature": "기록 없는 목표 내려놓기",
-      "what": "한 번도 얘기하지 않은 목표를 내려놓고 홈으로 돌아왔는데 8초 뒤에도 그 목표를 계속 물었다",
-      "result": "fail",
+      "what": "한 번도 얘기하지 않은 목표를 내려놓으니 홈이 더 묻지 않았다(지난번 실패 → 통과)",
+      "result": "pass",
       "locale": "ko",
       "test": "MochimoUITests/QACoreTests/testPutDownUnloggedGoalIsNotAsked"
     },
     {
       "area": "핵심 기능",
       "feature": "반말로 얘기하기",
-      "what": "말투를 반말로 바꿨는데 홈의 첫 답 '지금 얘기해볼래요'가 존댓말로 남았다",
-      "result": "fail",
+      "what": "목표 네 개와 얘기 한 바퀴에서 모찌의 말과 답이 모두 반말이었다(지난번 실패 → 통과)",
+      "result": "pass",
       "locale": "ko",
       "test": "MochimoUITests/QAMoreTests/testCasualToneIsUsedInTalk"
     },
     {
-      "area": "다국어",
-      "feature": "목표 적기 안내 글",
-      "what": "목표 적기 둘째 화면의 영어 안내 글이 \"We'll figur…\"에서 잘렸다",
-      "result": "fail",
-      "locale": "en-US",
-      "test": "MochimoUITests/QALayoutTests/testEnglishGoalHintIsNotTruncated"
+      "area": "버튼",
+      "feature": "목표 적기 닫기",
+      "what": "둘째 화면에서 자판이 올라와도 닫기(✕)가 다 보였다(지난번 실패 → 통과)",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QALayoutTests/testCloseStaysVisibleOnSecondGoalStep"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "첫 안내",
+      "what": "새로 깐 앱의 안내 세 장을 넘겨 첫 목표를 적으니 홈이 그 목표를 알고, 다시 켜도 안내가 또 나오지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QAMoreTests/testFirstGuideLeadsToHomeOnce"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "해낸 목표 내려놓기",
+      "what": "내려놓고 새 목표를 적으니 홈은 새 목표만 묻고 첫 답도 새 목표 얘기로 이어졌다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testPutDownGoalIsNotAskedAgain"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "해낸 날 표시",
+      "what": "했다고 답한 날이 '남기기만 한 날'과 다르게 표시됐다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testMadeItDayIsMarkedDifferently"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "지난 얘기 기억하기",
+      "what": "같은 목표로 다시 얘기하니 지난번에 적은 글을 꺼냈다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testFriendRemembersLastTalk"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "무료 목표 세 개",
+      "what": "세 개까지 적히고 네 번째는 프로 안내가 나왔으며, 구매 화면이 가격과 함께 열리고 닫혔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testFreeLimitIsThreeGoals"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "목표 한도 안내",
+      "what": "안내가 말한 '내 목표'에서 하나를 내려놓으니 새 목표를 적을 수 있었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testLimitGuidancePointsToWorkingPlace"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "앱 비밀번호로 잠그기",
+      "what": "다시 켜니 잠겨 있고, 틀린 번호는 거절하고 맞는 번호로 열렸다. 삭제하면 잠기지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testPasscodeLocksApp"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "친구 아홉",
+      "what": "설정에 친구 아홉이 모두 있었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testNineFriendsAreOffered"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "이번 달 기록한 날",
+      "what": "오늘 기록을 남기니 지나온 길에 '이번 달 기록한 날 1일'이 보였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QAMoreTests/testMonthCountAppearsOnPath"
+    },
+    {
+      "area": "저장",
+      "feature": "목표 적기",
+      "what": "목표와 '향하는 곳'이 내 목표에 보이고 껐다 켜도 목표가 남았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testGoalCreatedShowsInGoalsAndSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "얘기 남기기",
+      "what": "끝까지 한 얘기가 남긴 것들과 오늘 칸에 보이고 껐다 켜도 남았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testReflectionSavedListedAndSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "남긴 얘기 고치기",
+      "what": "고친 글이 목록에 보이고 껐다 켜도 남았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testEditEntryPersists"
+    },
+    {
+      "area": "저장",
+      "feature": "남긴 얘기 지우기",
+      "what": "지우고 껐다 켜도 돌아오지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testDeleteEntryPersists"
+    },
+    {
+      "area": "저장",
+      "feature": "남긴 얘기 하나만 지우기",
+      "what": "둘 중 하나를 지운 직후 껐다 켜도 지운 것은 없고 남긴 것은 그대로였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/FirstRecordUITests/testDeletedRecordStaysDeletedAfterKill"
+    },
+    {
+      "area": "저장",
+      "feature": "목표 내려놓기",
+      "what": "내려놓은 목표는 껐다 켜도 돌아오지 않고 남긴 얘기는 그대로였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QACoreTests/testPutDownGoalKeepsEntries"
+    },
+    {
+      "area": "저장",
+      "feature": "목표 이름 고치기",
+      "what": "새 이름이 내 목표에 보이고 껐다 켜도 남았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QAMoreTests/testRenameGoalPersists"
+    },
+    {
+      "area": "저장",
+      "feature": "가로막는 것 더하기(여유 있게 나가기)",
+      "what": "화면을 닫고 홈으로 나갔다가 꺼도 남았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QAMoreTests/testObstaclePersistsAfterLeavingCalmly"
+    },
+    {
+      "area": "저장",
+      "feature": "가로막는 것 '치웠어요'",
+      "what": "누르니 줄이 그어진 넘은 것으로 바뀌고 껐다 켜도 그대로였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QALifeGoalTests/testClearedObstaclePersists"
+    },
+    {
+      "area": "저장",
+      "feature": "기록에 사진 붙이기",
+      "what": "사진을 골라 붙이니 껐다 켜도 남긴 것들에 있었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QAMoreTests/testPhotoButtonOpensPicker"
+    },
+    {
+      "area": "저장",
+      "feature": "친구 고르기",
+      "what": "햄스터로 바꾸니 홈의 친구가 바뀌고 껐다 켜도 그대로였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testFriendChoicePersists"
+    },
+    {
+      "area": "저장",
+      "feature": "말투 고르기",
+      "what": "반말로 바꾼 것이 껐다 켜도 남았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testToneChoicePersists"
+    },
+    {
+      "area": "저장",
+      "feature": "소리 스위치",
+      "what": "끈 것이 껐다 켜도 꺼져 있었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testSoundSwitchPersists"
+    },
+    {
+      "area": "저장",
+      "feature": "매일 알림 스위치",
+      "what": "켠 것이 껐다 켜도 켜져 있었다(실제 도착은 못 봄)",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testDailyReminderSwitchPersists"
     },
     {
       "area": "버튼",
-      "feature": "목표 적기 닫기",
-      "what": "목표 적기 둘째 화면에서 자판이 올라오면 닫기(✕)가 위로 밀려 거의 안 보였다",
+      "feature": "프로 전용 항목",
+      "what": "친구 색과 기록 내보내기를 누르면 구매 화면이 열리고 닫혔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testProOnlyItemsLeadToPaywall"
+    },
+    {
+      "area": "버튼",
+      "feature": "한 달 돌아보기",
+      "what": "무료에서 누르면 구매 화면이 열리고, 이전 주로 넘어갔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testMonthlyLookbackIsProGated"
+    },
+    {
+      "area": "버튼",
+      "feature": "설정 안쪽 화면 1",
+      "what": "Siri와 단축어 · 백업 및 복원 · 앞으로 만들 기능 · 개발자 응원하기가 열리고 돌아왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testSettingsSubscreensOpenAndReturn"
+    },
+    {
+      "area": "버튼",
+      "feature": "설정 안쪽 화면 2",
+      "what": "선물하기 · 내 데이터는 어디에 · 함께 쓰는 앱 · 피드백 보내기가 열리고 돌아왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QAMoreTests/testRemainingSettingsScreensOpenAndReturn"
+    },
+    {
+      "area": "버튼",
+      "feature": "소개하기 · 모든 기록 지우기",
+      "what": "소개하기는 공유 창이 뜨고, 모든 기록 지우기는 먼저 묻고 그만두면 목표가 그대로였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QAMoreTests/testShareAndEraseAllAskFirst"
+    },
+    {
+      "area": "버튼",
+      "feature": "친구 만지기",
+      "what": "콕 찌르고 꾹 누르고 끌어도 앱이 멀쩡했다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testPokingFriendKeepsAppAlive"
+    },
+    {
+      "area": "버튼",
+      "feature": "말로 답하기 버튼",
+      "what": "눌러도 막히지 않고 글로 이어 갈 수 있었다(시뮬레이터라 듣기는 안 됨)",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QASettingsTests/testVoiceAnswerButtonResponds"
+    },
+    {
+      "area": "다국어",
+      "feature": "영어 화면 돌아보기",
+      "what": "첫 안내부터 구매 화면까지 한글이나 키 이름이 보이지 않았다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "MochimoUITests/QALocaleTests/testEnglishTour"
+    },
+    {
+      "area": "다국어",
+      "feature": "한국어 화면 돌아보기",
+      "what": "첫 안내부터 구매 화면까지 키 이름이 보이지 않았다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "MochimoUITests/QALocaleTests/testKoreanTour"
+    },
+    {
+      "area": "다국어",
+      "feature": "목표 적기 안내 글",
+      "what": "둘째 화면에서 \"떠오르지 않으면 비워도 된다\"는 안내 글이 아래 단추에 밀려 화면에 보이지 않았다",
       "result": "fail",
-      "locale": "ko,en-US",
-      "test": "MochimoUITests/QALayoutTests/testCloseStaysVisibleOnSecondGoalStep"
+      "locale": "en-US",
+      "test": "MochimoUITests/QALifeGoalTests/testGoalHintIsReadableEnglish"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "반말로 삶의 목표 보기",
+      "what": "반말로 바꿨는데 삶의 목표 화면의 '치웠어요' 단추만 존댓말로 남았다",
+      "result": "fail",
+      "locale": "ko",
+      "test": "MochimoUITests/QALifeGoalTests/testCasualToneOnLifeGoalScreen"
     },
     {
       "area": "핵심 기능",
@@ -431,7 +411,7 @@
     {
       "area": "핵심 기능",
       "feature": "위젯과 알림 도착",
-      "what": "홈 화면 위젯의 한마디와 정한 시간의 알림, 요일마다 다른 문장을 보지 못했다",
+      "what": "위젯의 한마디와 정한 시간의 알림 도착을 보지 못했다",
       "result": "skip"
     },
     {
@@ -443,19 +423,43 @@
     {
       "area": "저장",
       "feature": "iCloud와 백업",
-      "what": "시뮬레이터에 iCloud 계정이 없어 기기 사이 동기화와 백업 · 복원을 보지 못했다",
+      "what": "시뮬레이터에 iCloud 계정이 없어 동기화와 백업 · 복원을 보지 못했다",
       "result": "skip"
     },
     {
       "area": "핵심 기능",
       "feature": "날마다 다른 말 · 지난 기록 꺼내기",
-      "what": "날짜를 바꿔야 볼 수 있어 새 버전의 두 약속을 확인하지 못했다",
+      "what": "날짜가 지나야 보여서 보지 못했다",
       "result": "skip"
     },
     {
       "area": "핵심 기능",
       "feature": "Siri로 남기기",
-      "what": "Siri에게 말해서 한 걸음 남기기를 보지 못했다",
+      "what": "Siri에게 말해서 남기기를 보지 못했다",
+      "result": "skip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "작은 화면의 답 단추",
+      "what": "이번 버전 약속이지만 iPhone 16 Plus 크기에서만 돌려 작은 화면을 보지 못했다",
+      "result": "skip"
+    },
+    {
+      "area": "저장",
+      "feature": "적자마자 끄기",
+      "what": "목표를 적고 1초 만에 끄는 시험이 시작 화면을 못 찾아 멈췄다. 시험은 고쳤고 다시 돌리지 못했다",
+      "result": "skip"
+    },
+    {
+      "area": "저장",
+      "feature": "돌 놓기",
+      "what": "화면이 열리는 것까지 봤다. 시험이 뒤쪽 칸을 찾아 멈춰 저장은 보지 못했다. 시험은 고쳤고 다시 돌리지 못했다",
+      "result": "skip"
+    },
+    {
+      "area": "저장",
+      "feature": "삶의 목표 '이뤘어요'",
+      "what": "누르면 이룬 날짜가 보이는 것까지 봤다. 껐다 켠 뒤 지나온 길에 남는지는 보지 못했다. 시험은 고쳤고 다시 돌리지 못했다",
       "result": "skip"
     },
     {

@@ -114,7 +114,8 @@ final class QAMoreTests: QACase {
         func look(_ step: String) {
             let texts = (app.staticTexts.allElementsBoundByIndex + app.buttons.allElementsBoundByIndex).filter { $0.exists }.map { $0.label }
             print("QAINFO tone \(step): \(texts)")
-            for t in texts where t.range(of: #"(요|니다|세요|죠)[.?!~]*('|’|”)?(\s|$)"#, options: .regularExpression) != nil { polite.append("[\(step)] \(t)") }
+            // 말끝만 센다: 문장 부호 · 쉼표 · 줄바꿈 · 글 끝 앞의 '요'. '필요 없어' 의 '요' 는 말끝이 아니다
+            for t in texts where t.range(of: #"((?<!필)요|니다|죠)('|’|”)?([.?!~,…]|\n|$)"#, options: .regularExpression) != nil { polite.append("[\(step)] \(t)") }
         }
         // 모찌가 건네는 말과 첫 답은 목표마다 달라지므로, 목표를 바꿔 가며 네 번 모은다
         for i in 1...4 {

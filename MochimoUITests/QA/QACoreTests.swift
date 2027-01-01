@@ -25,6 +25,14 @@ final class QACoreTests: QACase {
             .max { $0.frame.minY < $1.frame.minY }
     }
 
+    /// 내 목표에서 그 이름의 목표 행. 화면 아래로 밀려 있어도 찾는다.
+    func goalRow(_ goal: String) -> XCUIElement? {
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", goal)).firstMatch
+        if row.waitForExistence(timeout: 4) { return row }
+        for _ in 0..<5 where !row.exists { app.swipeUp(velocity: .slow); settle(0.8) }
+        return row.exists ? row : nil
+    }
+
     /// 목표를 적으면 내 목표에 보이고, 껐다 켜도 남는다.
     func testGoalCreatedShowsInGoalsAndSurvivesRelaunch() {
         let goal = "걷기\(stamp)"
@@ -40,6 +48,26 @@ final class QACoreTests: QACase {
         closeSheet()
     }
 
+    /// 목표를 적은 지 1초 만에 앱을 꺼도 남는다(2026.53.3 릴리즈 노트: 적는 즉시 저장).
+    func testGoalSurvivesImmediateKill() {
+        let goal = "바로끔\(stamp)"
+        waitForTurn(); settle(2)
+        if homeIsEmpty { replyOptions()[0].tap() } else { app.buttons.containing(.image, identifier: "plus").firstMatch.tap() }
+        settle(1)
+        for (i, text) in ["급함\(stamp)", goal].enumerated() {
+            waitForTurn()
+            guard let f = replyField() else { return XCTFail("목표 적는 칸이 안 나옴") }
+            f.tap(); f.typeText(text); settle(0.8)
+            guard let next = replyOptions().first else { return XCTFail("목표 적기에 다음 버튼이 없음") }
+            next.tap(); settle(i == 0 ? 3 : 1)
+        }
+        relaunch()
+        openMenu(.goals)
+        XCTAssertTrue(anyExists(goal), "목표를 적고 바로 껐더니 사라짐")
+        XCTAssertTrue(anyExists("급함\(stamp)"), "목표를 적고 바로 껐더니 '향하는 곳' 이 사라짐")
+        closeSheet()
+    }
+
     /// 얘기를 끝내면 남긴 것들 · 지나온 길에 보이고, 오늘 칸이 채워지고, 껐다 켜도 남는다.
     func testReflectionSavedListedAndSurvivesRelaunch() {
         let goal = "읽기\(stamp)", fact = "피곤해서못읽음\(stamp)"
@@ -51,7 +79,7 @@ final class QACoreTests: QACase {
         closeSheet()
 
         openMenu(.goals)
-        let row = goalRows().first { $0.label.contains(goal) }
+        let row = goalRow(goal)
         XCTAssertNotNil(row, "내 목표에 그 목표 행이 없음")
         print("QAINFO row(fail-path)=\(row?.label ?? "-")")
         XCTAssertFalse(row?.label.contains("\(todayKo), 남긴 기록 없음") ?? true, "얘기를 남겼는데 오늘 칸이 비어 있음")
@@ -69,7 +97,7 @@ final class QACoreTests: QACase {
         XCTAssertTrue(createGoal(direction: "몸\(stamp)", step: goal))
         reflect(goal: goal, fact: fact, pick: 1)   // 두 번째 답 = 했다는 쪽
         openMenu(.goals)
-        let row = goalRows().first { $0.label.contains(goal) }
+        let row = goalRow(goal)
         print("QAINFO row(made-path)=\(row?.label ?? "-")")
         XCTAssertNotNil(row)
         let l = row?.label ?? ""
@@ -189,6 +217,7 @@ final class QACoreTests: QACase {
         else { app.buttons.matching(NSPredicate(format: "label CONTAINS '이번 주'")).firstMatch.tap(); settle(2) }
         XCTAssertTrue(textExists(toGoals ? "내 목표" : "지나온 길"))
         let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "할일1\(stamp)")).firstMatch
+        if toGoals { _ = goalRow("할일1\(stamp)"); scrollTo(row, max: 4) }
         XCTAssertTrue(row.waitForExistence(timeout: 5), "안내가 가리킨 화면에 목표가 없음")
         // 밀기 · 길게 누르기 어느 쪽으로든 '내려놓기' 가 나오는가
         let put = app.buttons.matching(NSPredicate(format: "label CONTAINS '내려놓' OR identifier == 'hand.raised.slash'")).firstMatch

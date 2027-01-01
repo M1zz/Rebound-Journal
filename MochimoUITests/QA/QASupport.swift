@@ -121,8 +121,17 @@ class QACase: XCTestCase {
         return typed
     }
 
+    /// 베타 테스터 초대 카드가 떠 있으면 닫는다.
+    @discardableResult
+    func closeBetaCard() -> Bool {
+        guard let later = buttonsOnScreen({ ["다음에 할게요", "Maybe later", "Maybe Later", "Not now", "Not Now"].contains($0.label) }).first else { return false }
+        print("QAINFO beta-card closed: \(later.label)"); shot("beta-card"); later.tap(); settle(1)
+        return true
+    }
+
     /// 홈에 뜨는 안내 풍선(말투 · Siri 등)을 닫는다. 없으면 아무 일도 하지 않는다.
     func dismissTips() {
+        closeBetaCard()
         for _ in 0..<3 {
             settle(0.8)
             guard let tip = buttonsOnScreen({ $0.identifier.hasPrefix("xmark") && $0.frame.width < 30 }).first else { return }
@@ -150,6 +159,8 @@ class QACase: XCTestCase {
         XCTAssertTrue(more.waitForExistence(timeout: 10), "홈의 더 보기 버튼이 없음")
         more.tap()
         let item = app.buttons[m.rawValue]
+        // 누르는 순간 초대 카드가 끼어들었으면 닫고 한 번 더 연다
+        if !item.waitForExistence(timeout: 3), closeBetaCard() { more.tap() }
         XCTAssertTrue(item.waitForExistence(timeout: 5), "메뉴에 \(m) 항목이 없음")
         item.tap(); settle(1.5)
     }
@@ -178,8 +189,10 @@ class QACase: XCTestCase {
         openMenu(.goals)
         var n = 0
         for _ in 0..<14 {
-            var rows = goalRows()
-            if let name { rows = rows.filter { $0.label.contains(name) } }
+            func find() -> [XCUIElement] { goalRows().filter { name == nil || $0.label.contains(name!) } }
+            var rows = find()
+            // 삶의 목표가 쌓이면 목표 행이 화면 아래로 밀린다. 내려가며 찾는다
+            for _ in 0..<5 where rows.isEmpty { app.swipeUp(velocity: .slow); settle(0.8); rows = find() }
             guard let row = rows.first else { break }
             row.press(forDuration: 1.2)
             let item = app.buttons["hand.raised.slash"]
