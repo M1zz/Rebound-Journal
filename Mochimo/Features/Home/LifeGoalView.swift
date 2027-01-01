@@ -151,6 +151,7 @@ struct LifeGoalView: View {
             Button(Phrasing.say("네, 이뤘어요", "응, 이뤘어")) {
                 guard !lifeGoal.isGone else { return }
                 withAnimation { lifeGoal.reachedDate = Date() }
+                modelContext.saveNow()
                 UsageReporting.log(.lifeGoalReached)
             }
             Button(String(localized: "아직이에요"), role: .cancel) { }
@@ -193,6 +194,7 @@ struct LifeGoalView: View {
                 if lifeGoal.isActive {
                     Button {
                         lifeGoal.restingDate = Date()
+                        modelContext.saveNow()
                         dismiss()
                     } label: {
                         Label(String(localized: "잠시 내려놓기"), systemImage: "moon.zzz")
@@ -203,6 +205,7 @@ struct LifeGoalView: View {
                             lifeGoal.restingDate = nil
                             lifeGoal.reachedDate = nil
                         }
+                        modelContext.saveNow()
                     } label: {
                         Label(String(localized: "다시 꺼내기"), systemImage: "arrow.uturn.backward")
                     }
@@ -631,6 +634,7 @@ struct LifeGoalView: View {
         withAnimation(.easeInOut(duration: 0.2)) {
             modelContext.insert(ObstacleData(lifeGoalID: id, text: text))
         }
+        modelContext.saveNow()
         newObstacle = ""
         focus = .obstacle
     }
@@ -647,6 +651,7 @@ struct LifeGoalView: View {
             clearing.clearedDate = Date()
             clearing.clearedNote = note.isEmpty ? nil : note
         }
+        modelContext.saveNow()
         self.clearing = nil
     }
 

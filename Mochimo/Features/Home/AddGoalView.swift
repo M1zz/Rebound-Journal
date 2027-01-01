@@ -65,21 +65,30 @@ struct AddGoalView: View {
                     .accessibilityLabel(Text("닫기"))
                 }
 
-                InteractivePebble(mood: step == .direction ? .resting : .thinking, size: 96)
-                    .frame(maxWidth: .infinity)
+                // 자판이 올라와 자리가 모자라면 가운데만 밀어 본다. 닫기와 답 단추는 늘 제자리에 있다.
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 26) {
+                        InteractivePebble(mood: step == .direction ? .resting : .thinking, size: 96)
+                            .frame(maxWidth: .infinity)
 
-                Text(question)
-                    .font(PebbleTheme.companionFont(21))
-                    .foregroundStyle(PebbleTheme.ink)
-                    .lineSpacing(6)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .animation(.easeInOut(duration: 0.25), value: step)
+                        Text(question)
+                            .font(PebbleTheme.companionFont(21))
+                            .foregroundStyle(PebbleTheme.ink)
+                            .lineSpacing(6)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .animation(.easeInOut(duration: 0.25), value: step)
 
-                if step == .full {
-                    fullNotice
-                } else {
-                    writingArea
+                        if step == .full {
+                            fullNotice
+                        } else {
+                            writingArea
+                        }
+                    }
                 }
+                .scrollIndicators(.hidden)
+                .scrollBounceBehavior(.basedOnSize)
+
+                replies
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 16)
@@ -123,6 +132,7 @@ struct AddGoalView: View {
             ))
                 .font(PebbleTheme.label(13))
                 .foregroundStyle(PebbleTheme.inkFaint)
+                .fixedSize(horizontal: false, vertical: true)
         }
 
         if isLastFreeGoal && step == .direction {
@@ -134,14 +144,28 @@ struct AddGoalView: View {
             ))
             .font(PebbleTheme.label(12))
             .foregroundStyle(PebbleTheme.inkFaint)
+            .fixedSize(horizontal: false, vertical: true)
         }
 
-        Spacer()
+    }
 
-        // 다른 화면과 같은 말투. 여기도 조약돌이 묻고 내가 답하는 자리다.
-        if step == .direction && trimmed(direction).isEmpty {
-            EmptyView()
-        } else {
+    // MARK: 답하는 자리
+
+    // 다른 화면과 같은 말투. 여기도 조약돌이 묻고 내가 답하는 자리다.
+    @ViewBuilder
+    private var replies: some View {
+        if step == .full {
+            ReplyOptions(choices: [
+                ReplyChoice(id: "pro", label: Phrasing.say("프로로 더 적을래요", "프로로 더 적을래"), isPrimary: true),
+                ReplyChoice(id: "later", label: Phrasing.say("지금은 그냥 둘게요", "지금은 그냥 둘게"))
+            ]) { choice in
+                if choice.id == "pro" {
+                    isShowingPaywall = true
+                } else {
+                    dismiss()
+                }
+            }
+        } else if step == .smaller || !trimmed(direction).isEmpty {
             ReplyOptions(choices: [
                 ReplyChoice(id: "next", label: primaryLabel, isPrimary: true)
             ]) { _ in
@@ -156,29 +180,14 @@ struct AddGoalView: View {
     // 있는 길(하나 내려놓기)을 같이 알려 준다. 프로는 그중 하나의 길일 뿐이다.
 
     private var fullNotice: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text(Phrasing.say(
-                // 내려놓기는 '내 목표'에만 있다 (→ GoalsView). 지나온 길은 돌아보는 곳이라 두지 않는다.
-                "'내 목표'에서 목표 하나를 내려놓으면 새로 적을 수 있어요.",
-                "'내 목표'에서 목표 하나를 내려놓으면 새로 적을 수 있어."
-            ))
-            .font(PebbleTheme.body(15))
-            .foregroundStyle(PebbleTheme.inkSoft)
-            .fixedSize(horizontal: false, vertical: true)
-
-            Spacer()
-
-            ReplyOptions(choices: [
-                ReplyChoice(id: "pro", label: Phrasing.say("프로로 더 적을래요", "프로로 더 적을래"), isPrimary: true),
-                ReplyChoice(id: "later", label: Phrasing.say("지금은 그냥 둘게요", "지금은 그냥 둘게"))
-            ]) { choice in
-                if choice.id == "pro" {
-                    isShowingPaywall = true
-                } else {
-                    dismiss()
-                }
-            }
-        }
+        Text(Phrasing.say(
+            // 내려놓기는 '내 목표'에만 있다 (→ GoalsView). 지나온 길은 돌아보는 곳이라 두지 않는다.
+            "'내 목표'에서 목표 하나를 내려놓으면 새로 적을 수 있어요.",
+            "'내 목표'에서 목표 하나를 내려놓으면 새로 적을 수 있어."
+        ))
+        .font(PebbleTheme.body(15))
+        .foregroundStyle(PebbleTheme.inkSoft)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func checkRoom() {

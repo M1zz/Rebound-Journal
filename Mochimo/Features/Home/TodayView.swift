@@ -454,6 +454,11 @@ struct TodayView: View {
             .onChange(of: greeting.count) { _, _ in scrollToLatest(proxy, animated: true) }
             // 목표가 바뀌면 주제가 바뀐다. 다시 찍어서 바뀌었다는 걸 눈에 보이게 한다.
             .onChange(of: selectedGoal) { _, _ in rebuildForSelection() }
+            // '내 목표'에서 내려놓거나 이름을 고쳤으면 옛 이름으로 더 묻지 않는다.
+            .onChange(of: Set(goals.compactMap(\.goalText))) { _, texts in
+                if let selectedGoal, !texts.contains(selectedGoal) { self.selectedGoal = nil }
+                resetGreeting()
+            }
             // 말투가 바뀌면 처음부터 다시 인사한다.
             //
             // 이미 나온 말풍선의 글자만 조용히 갈아끼울 수도 있지만, 그러면
