@@ -195,7 +195,7 @@ struct GoalObservation: Equatable, Identifiable {
                     "잠깐 얘기해요"
                 ],
                 casual: [
-                    "무슨 일 있었는지 말해볼게요",
+                    "무슨 일 있었는지 말해볼게",
                     "그때 얘기 해볼래",
                     "잠깐 얘기하자"
                 ],
@@ -209,8 +209,8 @@ struct GoalObservation: Equatable, Identifiable {
                     "잊기 전에 적어둘래요"
                 ],
                 casual: [
-                    "어떻게 했는지 말해줄게요",
-                    "뭐가 잘 됐는지 얘기할래요",
+                    "어떻게 했는지 말해줄게",
+                    "뭐가 잘 됐는지 얘기할래",
                     "잊기 전에 적어둘래"
                 ],
                 seed: Phrasing.today(with: goal)
@@ -222,7 +222,7 @@ struct GoalObservation: Equatable, Identifiable {
                     "여기서부터 얘기해요"
                 ],
                 casual: [
-                    "지금 얘기해볼래요",
+                    "지금 얘기해볼래",
                     "여기서부터 얘기하자"
                 ],
                 seed: Phrasing.today(with: goal)
