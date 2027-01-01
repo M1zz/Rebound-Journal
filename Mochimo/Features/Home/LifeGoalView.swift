@@ -129,7 +129,7 @@ struct LifeGoalView: View {
         )) {
             TextField(String(localized: "한 줄이면 충분해요"), text: $clearedNote)
             Button(String(localized: "취소"), role: .cancel) { clearing = nil }
-            Button(String(localized: "치웠어요")) { commitClear() }
+            Button(Phrasing.say("치웠어요", "치웠어")) { commitClear() }
         } message: {
             Text(Phrasing.say("나중에 다시 보면 힘이 돼요.", "나중에 다시 보면 힘이 될 거야."))
         }
@@ -404,7 +404,7 @@ struct LifeGoalView: View {
                             placingStone = .init(lifeGoalID: id, obstacleID: obstacleID, toward: obstacle.textUnwrapped)
                         }
                     }
-                    smallButton(String(localized: "치웠어요"), systemImage: "checkmark") {
+                    smallButton(Phrasing.say("치웠어요", "치웠어"), systemImage: "checkmark") {
                         clearedNote = ""
                         clearing = obstacle
                     }

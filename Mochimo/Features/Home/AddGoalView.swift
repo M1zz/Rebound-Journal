@@ -68,7 +68,7 @@ struct AddGoalView: View {
                 // 자판이 올라와 자리가 모자라면 가운데만 밀어 본다. 닫기와 답 단추는 늘 제자리에 있다.
                 ScrollView {
                     VStack(alignment: .leading, spacing: 26) {
-                        InteractivePebble(mood: step == .direction ? .resting : .thinking, size: 96)
+                        InteractivePebble(mood: step == .direction ? .resting : .thinking, size: step == .smaller ? 80 : 96)
                             .frame(maxWidth: .infinity)
 
                         Text(question)
@@ -88,7 +88,10 @@ struct AddGoalView: View {
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize)
 
-                replies
+                VStack(alignment: .leading, spacing: 12) {
+                    note
+                    replies
+                }
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 16)
@@ -123,7 +126,13 @@ struct AddGoalView: View {
                 .focused($isFocused)
                 .submitLabel(.done)
         }
+    }
 
+    // MARK: 단추 위 한마디
+
+    // 단추가 무슨 뜻인지 알려 주는 글이라 밀리는 자리에 두지 않는다 — 자판이 올라오면 단추에 밀려 안 보였다.
+    @ViewBuilder
+    private var note: some View {
         if step == .smaller {
             // 쪼개기를 강요하지 않는다. 지금 못 쪼개는 상태일 수도 있다.
             Text(Phrasing.say(
@@ -146,7 +155,6 @@ struct AddGoalView: View {
             .foregroundStyle(PebbleTheme.inkFaint)
             .fixedSize(horizontal: false, vertical: true)
         }
-
     }
 
     // MARK: 답하는 자리
