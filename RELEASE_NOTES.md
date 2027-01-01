@@ -4,6 +4,158 @@ DeployBar 가 배포할 때 이 파일의 최신 버전 절을 읽어
 App Store Connect 의 "이 버전의 새로운 기능" 칸에 올린다.
 스토어에 나가는 글은 스토어 표시가 붙은 `###` 절에만 쓴다.
 
+## 2026.53.3
+
+### App Store (en)
+
+Goals and obstacles save as soon as you write them
+Answer buttons stay in view on smaller screens
+Let go of a goal and the greeting updates right away
+
+### 앱스토어 (한국어)
+
+목표와 가로막는 것을 적는 즉시 저장해요
+작은 화면에서도 답 단추가 늘 보여요
+목표를 내려놓으면 홈 인사도 바로 바뀌어요
+
+### App Store (en-GB)
+
+Goals and obstacles save as soon as you write them
+Answer buttons stay in view on smaller screens
+Let go of a goal and the greeting updates right away
+
+### App Store (zh-Hans)
+
+写下目标和阻碍后会立即保存
+小屏幕上也能一直看到回答按钮
+放下目标后，首页问候会马上更新
+
+### App Store (zh-Hant)
+
+寫下目標和阻礙後會立即儲存
+小螢幕上也能一直看到回答按鈕
+放下目標後，首頁問候會馬上更新
+
+### App Store (ja)
+
+目標と妨げになるものを書いたらすぐ保存します
+小さな画面でも答えるボタンがいつも見えます
+目標を手放すとホームのあいさつもすぐ変わります
+
+### App Store (Russian)
+
+Цели и препятствия сохраняются сразу
+Кнопки ответа видны и на небольших экранах
+Отпустите цель, и приветствие сразу изменится
+
+### App Store (Spanish)
+
+Las metas y los obstáculos se guardan al instante
+Los botones de respuesta se ven en pantallas pequeñas
+Al soltar una meta, el saludo cambia enseguida
+
+### App Store (German)
+
+Ziele und Hindernisse werden sofort gesichert
+Antworttasten bleiben auch auf kleinen Displays sichtbar
+Lässt du ein Ziel los, ändert sich der Gruß sofort
+
+### App Store (French)
+
+Objectifs et obstacles sont enregistrés aussitôt
+Les boutons de réponse restent visibles sur petit écran
+Lâchez un objectif et l'accueil change aussitôt
+
+### App Store (Italian)
+
+Obiettivi e ostacoli si salvano subito
+I pulsanti di risposta restano visibili sui display piccoli
+Se lasci andare un obiettivo, il saluto cambia subito
+
+### App Store (pt-BR)
+
+Metas e obstáculos são salvos na hora
+Os botões de resposta ficam visíveis em telas menores
+Ao deixar uma meta, a saudação muda na hora
+
+### App Store (Thai)
+
+บันทึกเป้าหมายและอุปสรรคทันทีที่เขียน
+ปุ่มตอบมองเห็นได้เสมอแม้บนหน้าจอเล็ก
+เมื่อวางเป้าหมายลง คำทักทายจะเปลี่ยนทันที
+
+### App Store (Vietnamese)
+
+Mục tiêu và trở ngại được lưu ngay khi bạn viết
+Nút trả lời luôn hiện trên cả màn hình nhỏ
+Khi buông một mục tiêu, lời chào đổi ngay
+
+### App Store (Czech)
+
+Cíle a překážky se ukládají hned po zapsání
+Tlačítka odpovědí jsou vidět i na menších displejích
+Když cíl opustíte, pozdrav se hned změní
+
+### App Store (Danish)
+
+Mål og forhindringer gemmes med det samme
+Svarknapperne er altid synlige på små skærme
+Når du slipper et mål, skifter hilsenen straks
+
+### App Store (Greek)
+
+Στόχοι και εμπόδια αποθηκεύονται αμέσως
+Τα κουμπιά απάντησης φαίνονται και σε μικρές οθόνες
+Αν αφήσετε έναν στόχο, ο χαιρετισμός αλλάζει αμέσως
+
+### App Store (Finnish)
+
+Tavoitteet ja esteet tallentuvat heti
+Vastauspainikkeet näkyvät myös pienillä näytöillä
+Kun luovut tavoitteesta, tervehdys vaihtuu heti
+
+### App Store (Indonesian)
+
+Tujuan dan hambatan langsung tersimpan
+Tombol jawaban selalu terlihat di layar kecil
+Lepaskan tujuan dan sapaan langsung berubah
+
+### App Store (Norwegian Bokmål)
+
+Mål og hindringer lagres med en gang
+Svarknappene er alltid synlige på små skjermer
+Når du gir slipp på et mål, endres hilsenen straks
+
+### App Store (Dutch)
+
+Doelen en obstakels worden meteen bewaard
+Antwoordknoppen blijven zichtbaar op kleine schermen
+Laat je een doel los, dan verandert de groet meteen
+
+### App Store (Polish)
+
+Cele i przeszkody zapisują się od razu
+Przyciski odpowiedzi widać też na małych ekranach
+Gdy odpuścisz cel, powitanie od razu się zmieni
+
+### App Store (Swedish)
+
+Mål och hinder sparas direkt när du skriver
+Svarsknapparna syns alltid på små skärmar
+När du släpper ett mål ändras hälsningen direkt
+
+### App Store (Turkish)
+
+Hedefler ve engeller yazdığın anda kaydedilir
+Yanıt düğmeleri küçük ekranlarda da hep görünür
+Bir hedefi bırakınca karşılama hemen değişir
+
+### App Store (Arabic)
+
+تُحفظ الأهداف والعوائق فور كتابتها
+تبقى أزرار الإجابة ظاهرة على الشاشات الصغيرة
+عند التخلي عن هدف تتغير التحية فورًا
+
 ## 2026.53.2
 
 ### App Store (en)
