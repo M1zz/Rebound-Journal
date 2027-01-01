@@ -108,7 +108,7 @@ Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 ### 키워드
 
-diary,setbacks,failure,mistakes,resilience,emotions,feelings,mindfulness,selfcare,mental,health,cute
+voice,talking,daily,reflection,tracker,diary,setbacks,self care,emotions,feelings,mindful,cute
 
 ### 지원 URL
 
