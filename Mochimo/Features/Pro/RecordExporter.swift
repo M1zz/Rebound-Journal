@@ -42,7 +42,8 @@ enum RecordExporter {
 
     /// 공유 시트에 넘길 파일. 임시 폴더에 쓰고 그 주소를 돌려준다.
     static func file(journals: [JournalData], now: Date = Date()) throws -> URL {
-        let stamp = now.formatted(.iso8601.year().month().day())
+        // 시간대를 적지 않은 `.iso8601` 은 세계 표준시의 날짜라, 한국 새벽에는 하루 전이 된다.
+        let stamp = now.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
         let name = String(localized: "모찌모 기록") + " \(stamp).txt"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
         try text(journals: journals, now: now).write(to: url, atomically: true, encoding: .utf8)
