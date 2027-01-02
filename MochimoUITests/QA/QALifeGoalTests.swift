@@ -86,6 +86,7 @@ final class QALifeGoalTests: QACase {
         done.tap(); settle(1.5); evidence("achieve-tapped"); confirmIfAsked(); settle(2); evidence("achieve-after")
         app.terminate(); launch(); XCTAssertTrue(waitHome()); settle(3); dismissTips()
         // 앱이 "이룬 목표는 지나온 길에 남아요" 라고 말한다. 그 말대로 지나온 길에서 찾는다
+        waitForTurn(); settle(2)      // 모찌가 말하는 동안에는 답이 없어 빈 홈인지 알 수 없다
         if homeIsEmpty { XCTAssertTrue(createGoal(direction: "길\(stamp)", step: "열기\(stamp)")) }   // 주간 줄은 목표가 있어야 나온다
         button(contains: "이번 주").tap(); settle(2)
         var seen = anyExists(life, timeout: 3)
