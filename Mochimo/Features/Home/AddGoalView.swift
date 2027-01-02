@@ -51,7 +51,7 @@ struct AddGoalView: View {
         ZStack {
             PebbleTheme.canvas.ignoresSafeArea()
 
-            VStack(alignment: .leading, spacing: 26) {
+            VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     Spacer()
                     Button {
@@ -68,7 +68,7 @@ struct AddGoalView: View {
                 // 자판이 올라와 자리가 모자라면 가운데만 밀어 본다. 닫기와 답 단추는 늘 제자리에 있다.
                 ScrollView {
                     VStack(alignment: .leading, spacing: 26) {
-                        InteractivePebble(mood: step == .direction ? .resting : .thinking, size: step == .smaller ? 80 : 96)
+                        InteractivePebble(mood: step == .direction ? .resting : .thinking, size: step == .smaller ? 64 : 96)
                             .frame(maxWidth: .infinity)
 
                         Text(question)
@@ -85,6 +85,9 @@ struct AddGoalView: View {
                         }
                     }
                 }
+                // 질문이 길어 그래도 넘치면 위(조약돌)가 밀리고, 적는 칸은 늘 통째로 보인다.
+                .defaultScrollAnchor(.bottom, for: .initialOffset)
+                .defaultScrollAnchor(.bottom, for: .sizeChanges)
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize)
 
