@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/M1zz/LeeoKit.git",
       "state" : {
-        "revision" : "e77302de1664d1186af4b1959342f36e6f266c82",
-        "version" : "4.9.0"
+        "revision" : "eddc81f8803a1c44e25ca5517992a294091bae8b",
+        "version" : "4.10.0"
       }
     }
   ],
